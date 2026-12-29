@@ -28,7 +28,7 @@ include-after-body:
 </section>
 
 <section class="wrap intro">
-  <img src="assets/portrait.jpg" width="720" height="875" alt="Jokhrof Ahmed Doha">
+  <img src="assets/jokhrof-ahmed-doha.jpg" width="400" height="400" alt="Jokhrof Ahmed Doha">
   <div>
     <h2>The people an average leaves out</h2>
     <p>My academic journey began in Faridpur, at Faridpur Zilla School and Government Rajendra College, and it led me to the University of Dhaka. Today I continue my studies there, as an M.S. student at the Institute of Applied Statistics and Data Science (IASDS, formerly ISRT).</p>
