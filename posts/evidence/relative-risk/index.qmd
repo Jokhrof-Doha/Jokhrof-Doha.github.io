@@ -108,6 +108,8 @@ So a small absolute benefit is not always a small matter. If a million men like 
 
 > A relative risk tells us how strong a drug is. An absolute risk tells us how much it matters.
 
+**Next in the series:** [Better in every group, worse overall](../better-in-every-group/index.qmd)
+
 ## Notes
 
 The risks above are simple proportions from the published counts, so they differ slightly from the paper's time-based estimates.

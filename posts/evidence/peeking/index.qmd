@@ -1,0 +1,169 @@
+---
+title: "Why nobody should peek at a clinical trial"
+description: "Checking the results early feels responsible. Done carelessly, it can make a useless drug look effective."
+date: 2026-12-29
+order: 3
+categories: [Clinical trials, Biostatistics]
+image: thumbnail.png
+image-alt: "Lines showing the test statistic of forty simulated trials of a useless drug. Several cross the significance limit."
+---
+
+```{r}
+#| include: false
+source("../_common.R")
+```
+
+A company is testing a new drug on 1,000 patients. After the first 200, someone asks a natural question: "Can we have a quick look? If it already works, we could stop early and help people sooner."
+
+It sounds kind, and in one sense it is. But every extra look gives chance another opportunity to deceive us.
+
+## A useless drug, watched closely
+
+Imagine a drug that does nothing at all. We compare it with a placebo and test the difference at the usual 5% level. If we test once, at the end, we will wrongly declare a difference in about 5% of such trials. That is the risk we agreed to accept.
+
+Now suppose we test again and again as patients arrive, and stop as soon as the result is significant.
+
+```{r}
+#| label: paths
+set.seed(2026)
+
+# z statistics at K equally spaced looks, for B trials.
+# drift is the expected z at the final look (0 for a useless drug).
+trials <- function(B, K, drift = 0) {
+  total <- numeric(B)
+  z <- matrix(0, B, K)
+  for (k in seq_len(K)) {
+    total  <- total + rnorm(B, drift / sqrt(K))
+    z[, k] <- total / sqrt(k)
+  }
+  z
+}
+```
+
+```{r}
+#| label: fig-paths
+#| fig-cap: "Forty simulated trials of a drug that does nothing, each tested after every 50 patients. Orange trials crossed the 5% limit at least once."
+#| fig-alt: "Line chart of forty test statistics over time. Most stay between minus 1.96 and 1.96, but several cross a limit at some point and later return."
+#| code-fold: true
+few <- trials(40, 20)
+crossed <- apply(abs(few) > 1.96, 1, any)
+long <- data.frame(patients = rep(50 * (1:20), each = 40), z = as.vector(few), id = rep(1:40, 20), crossed = rep(crossed, 20))
+paths_plot <- ggplot(long, aes(patients, z, group = id)) +
+  geom_line(data = subset(long, !crossed), colour = "#4a6288", linewidth = .5) +
+  geom_line(data = subset(long, crossed), colour = orange, linewidth = .8) +
+  geom_hline(yintercept = c(-1.96, 1.96), linetype = "dashed", colour = ink, linewidth = .4) +
+  scale_y_continuous(breaks = c(-1.96, 0, 1.96), labels = c("\u22121.96", "0", "1.96")) +
+  scale_x_continuous(breaks = seq(200, 1000, 200)) + labs(x = "Patients so far", y = "Test statistic (z)") + theme_blog
+paths_plot
+```
+
+In this picture `r sum(crossed)` of the 40 useless drugs were "significant" at some moment, and only `r sum(abs(few[, 20]) > 1.96)` at the end. A sponsor who stopped at the right moment would have had a result to announce.
+
+## How bad does it get?
+
+```{r}
+#| label: inflation
+looks <- c(1, 2, 3, 5, 10, 20)
+false_alarm <- sapply(looks, function(K) mean(rowSums(abs(trials(50000, K)) > 1.96) > 0))
+```
+
+```{r}
+#| label: fig-inflation
+#| fig-cap: "Chance that a useless drug is declared effective or harmful, by number of looks at the usual 5% level. The dashed line marks 5%."
+#| fig-alt: "Bar chart. The false alarm rate rises from 5 percent with one look to about 14 percent with five looks and about 25 percent with twenty."
+#| fig-height: 3.7
+#| code-fold: true
+ggplot(data.frame(looks = factor(looks), rate = 100 * false_alarm), aes(looks, rate)) +
+  geom_col(width = .6, fill = blue) + geom_hline(yintercept = 5, linetype = "dashed", colour = ink, linewidth = .4) +
+  geom_text(aes(label = paste0(formatC(rate, format = "f", digits = 1), "%")), vjust = -.6, colour = ink, size = 4.2) +
+  scale_y_continuous(labels = function(v) paste0(v, "%"), limits = c(0, 28)) +
+  labs(x = "Number of looks at the data", y = "False alarms") + theme_blog
+```
+
+With five looks the risk is `r pct(false_alarm[4], 0)`, not 5%. With twenty it is about one in four. This has been known since at least 1969, when Armitage, McPherson and Rowe worked out the same pattern.
+
+## A better way to look
+
+We cannot simply forbid looking. If a drug is clearly saving lives, it would be wrong to keep giving patients a placebo. If it is causing harm, we must know quickly.
+
+The solution is to decide the rules *before* the trial begins, and to demand much stronger evidence early on. One well-known rule, from O'Brien and Fleming, sets the limit at look $k$ of $K$ to
+
+$$|z_k| \ge c\,\sqrt{K/k},$$
+
+where $c$ is chosen so that the total risk of a false alarm, over all the looks together, is 5%. We can find $c$ by simulation.
+
+```{r}
+#| label: obf
+K <- 5
+null_trials <- trials(200000, K)
+scaled  <- sweep(abs(null_trials), 2, sqrt(K / (1:K)), "/")
+c_limit <- quantile(do.call(pmax, as.data.frame(scaled)), 0.95)
+limits  <- c_limit * sqrt(K / (1:K))
+```
+
+| Look | Patients | Limit for z | Two-sided p-value needed |
+|:--|--:|--:|--:|
+```{r}
+#| output: asis
+#| echo: false
+p <- 2 * pnorm(-limits)
+cat(sprintf("| %d | %s | %.2f | %s |\n", 1:5, format(200 * (1:5), big.mark = ",", trim = TRUE), limits, ifelse(p < .0001, "less than 0.0001", formatC(p, format = "f", digits = 4))), sep = "")
+```
+
+After 200 patients, only an overwhelming result is enough. At the end, the limit is `r num(limits[5])`, barely stricter than the familiar 1.96.
+
+## What we gain, and what it costs
+
+Suppose now that the drug really works, and that a trial of 1,000 patients with a single test would detect it 90% of the time.
+
+```{r}
+#| label: gain
+drift <- qnorm(0.975) + qnorm(0.90)
+works <- trials(200000, K, drift)
+
+stop_at <- function(z, limit) {                      # first look that crosses the limit
+  hit <- sweep(abs(z), 2, limit, ">=")
+  ifelse(rowSums(hit) > 0, max.col(hit, ties.method = "first"), NA)
+}
+estimate <- function(z, look) z[cbind(seq_len(nrow(z)), look)] / (drift * sqrt(look / K))   # 1 = the truth
+
+planned  <- stop_at(works, limits)
+careless <- stop_at(works, rep(1.96, K))
+
+power_planned <- mean(!is.na(planned))
+mean_size     <- 1000 * mean(ifelse(is.na(planned), K, planned)) / K
+early         <- which(planned <= 2)
+success_p     <- which(!is.na(planned))
+success_c     <- which(!is.na(careless))
+```
+
+With the O'Brien–Fleming rule, the trial still succeeds `r pct(power_planned, 0)` of the time. It needs only about `r round(mean_size, -1)` patients on average, because many trials can stop early with a clear answer. That is a remarkable bargain.
+
+There is one cost that deserves to be better known. **Trials that stop early tend to exaggerate.** They stop precisely because the results so far look unusually good. In this simulation, trials that stopped at the first or second planned look overestimated the benefit by `r pct(mean(estimate(works[early, ], planned[early])) - 1, 0)` on average.
+
+Fortunately, the strict early limits make this uncommon: only `r pct(length(early) / nrow(works), 0)` of the trials stopped so soon. Averaged over all successful trials, the exaggeration was `r pct(mean(estimate(works[success_p, ], planned[success_p])) - 1, 0)` with the planned rule, and `r pct(mean(estimate(works[success_c, ], careless[success_c])) - 1, 0)` with the careless one.
+
+## How it works in practice
+
+In large trials, the people who run the study usually do not see the results as they arrive. An independent **data monitoring committee** looks at them in private, using rules fixed in the protocol. Lan and DeMets later showed how to "spend" the 5% gradually, so that the timing of the looks can change without breaking the promise.
+
+This is biostatistics at its best. The mathematics exists to protect two groups at the same time: the patients inside the trial, and the patients who will one day depend on its answer.
+
+> The question is not whether we may look. It is whether we decided how to look before we saw anything.
+
+**Next in the series:** [The drug worked in phase II. Will it work in phase III?](../phase-three/index.qmd)
+
+## Notes
+
+The simulations use a normal approximation with equally spaced looks. The published constant for five looks is about 2.04; the simulation gives `r formatC(c_limit, format = "f", digits = 3)`.
+
+Armitage, P., McPherson, C. K., & Rowe, B. C. (1969). Repeated significance tests on accumulating data. *Journal of the Royal Statistical Society, Series A*, 132(2), 235–244. [doi:10.2307/2343787](https://doi.org/10.2307/2343787)
+
+Lan, K. K. G., & DeMets, D. L. (1983). Discrete sequential boundaries for clinical trials. *Biometrika*, 70(3), 659–663. [doi:10.1093/biomet/70.3.659](https://doi.org/10.1093/biomet/70.3.659)
+
+O'Brien, P. C., & Fleming, T. R. (1979). A multiple testing procedure for clinical trials. *Biometrics*, 35(3), 549–556. [doi:10.2307/2530245](https://doi.org/10.2307/2530245)
+
+```{r}
+#| include: false
+save_thumb(paths_plot + theme(axis.title = element_blank()))
+```

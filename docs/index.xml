@@ -493,6 +493,7 @@ Figure&nbsp;2: Number needed to treat for one person to benefit, if the relative
 <blockquote class="blockquote">
 <p>A relative risk tells us how strong a drug is. An absolute risk tells us how much it matters.</p>
 </blockquote>
+<p><strong>Next in the series:</strong> <a href="../../../posts/evidence/better-in-every-group/index.html">Better in every group, worse overall</a></p>
 </section>
 <section id="notes" class="level2">
 <h2 class="anchored" data-anchor-id="notes">Notes</h2>
@@ -509,6 +510,3282 @@ Figure&nbsp;2: Number needed to treat for one person to benefit, if the relative
   <guid>https://jokhrof-doha.github.io/posts/evidence/relative-risk/</guid>
   <pubDate>Mon, 28 Dec 2026 18:00:00 GMT</pubDate>
   <media:content url="https://jokhrof-doha.github.io/posts/evidence/relative-risk/thumbnail.png" medium="image" type="image/png" height="85" width="144"/>
+</item>
+<item>
+  <title>Better in every group, worse overall</title>
+  <dc:creator>Jokhrof Ahmed Doha</dc:creator>
+  <link>https://jokhrof-doha.github.io/posts/evidence/better-in-every-group/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>Here is a real puzzle from a British hospital. Doctors compared two treatments for kidney stones, with 350 patients in each group.</p>
+<ul>
+<li><strong>Open surgery</strong> succeeded in 78% of patients.</li>
+<li><strong>Keyhole surgery</strong> (percutaneous nephrolithotomy) succeeded in 83%.</li>
+</ul>
+<p>Keyhole surgery looks better. Now separate the patients by the size of their stone.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1">stones <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(</span>
+<span id="cb1-2">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">treatment =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Open surgery"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Open surgery"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Keyhole surgery"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Keyhole surgery"</span>),</span>
+<span id="cb1-3">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size      =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Small"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Large"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Small"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Large"</span>),</span>
+<span id="cb1-4">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">success   =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>( <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">81</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">192</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">234</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">55</span>),</span>
+<span id="cb1-5">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">patients  =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>( <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">87</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">263</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">270</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">80</span>)</span>
+<span id="cb1-6">)</span>
+<span id="cb1-7">stones<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>rate <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> stones<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>success <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> stones<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>patients</span>
+<span id="cb1-8">overall <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aggregate</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">cbind</span>(success, patients) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> treatment, stones, sum)</span>
+<span id="cb1-9">overall<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>rate <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> overall<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>success <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> overall<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>patients</span></code></pre></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1">d <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rbind</span>(stones[<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"treatment"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"size"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"rate"</span>)], <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">cbind</span>(overall[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"treatment"</span>], <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"All"</span>, overall[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"rate"</span>]))</span>
+<span id="cb2-2">d<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>row <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">factor</span>(d<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>size, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"All"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Large"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Small"</span>), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"All patients"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Large stones"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Small stones"</span>))</span>
+<span id="cb2-3">paradox_plot <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggplot</span>(d, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> rate, row)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_line</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">group =</span> row), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#4a5f80"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linewidth =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.2</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb2-4">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_point</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> treatment), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb2-5">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_text</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">label =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">paste0</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> rate), <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"%"</span>)), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">vjust =</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.3</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> ink, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb2-6">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_colour_manual</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">values =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Open surgery"</span> <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">=</span> orange, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Keyhole surgery"</span> <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">=</span> blue)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb2-7">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_x_continuous</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">labels =</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(v) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">paste0</span>(v, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"%"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">limits =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">66</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">96</span>)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_y_discrete</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">expand =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">expansion</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">add =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(.<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>, .<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">7</span>))) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb2-8">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Treatments that succeeded"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NULL</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> theme_blog <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">theme</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">axis.text.y =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_text</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> ink, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">12</span>))</span>
+<span id="cb2-9">paradox_plot</span></code></pre></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-paradox" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dot plot. Open surgery has the higher success rate for small stones and for large stones, but keyhole surgery has the higher rate for all patients together.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-paradox-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://jokhrof-doha.github.io/posts/evidence/better-in-every-group/index_files/figure-html/fig-paradox-1.png" class="img-fluid figure-img" alt="Dot plot. Open surgery has the higher success rate for small stones and for large stones, but keyhole surgery has the higher rate for all patients together." width="1480">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-paradox-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Success rate by stone size, and for all patients together.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>For small stones, open surgery did better: 93% against 87%. For large stones it also did better: 73% against 69%. Every stone is either small or large. So how can keyhole surgery win overall?</p>
+<section id="look-at-who-received-what" class="level2">
+<h2 class="anchored" data-anchor-id="look-at-who-received-what">Look at who received what</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Small stones</th>
+<th style="text-align: right;">Large stones</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Open surgery</td>
+<td style="text-align: right;">87 patients</td>
+<td style="text-align: right;">263 patients</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Keyhole surgery</td>
+<td style="text-align: right;">270 patients</td>
+<td style="text-align: right;">80 patients</td>
+</tr>
+</tbody>
+</table>
+<p>Open surgery was given mostly to patients with large stones, which are harder to treat by any method. Keyhole surgery was given mostly to the easier cases.</p>
+<p>The overall figures therefore compare two things at once: two treatments, and two very different groups of patients. This is known as <strong>Simpson’s paradox</strong>. The arithmetic is not mistaken. The comparison is.</p>
+<p>Epidemiologists call this particular form <strong>confounding by indication</strong>: the reason a patient receives a treatment is also a reason for how well that patient does. It appears wherever doctors use good judgement, which is to say almost everywhere outside a randomised trial.</p>
+</section>
+<section id="making-the-comparison-fair" class="level2">
+<h2 class="anchored" data-anchor-id="making-the-comparison-fair">Making the comparison fair</h2>
+<p>We can ask a better question. What would the success rate be if <em>all</em> 700 patients had received open surgery, and what if they had all received keyhole surgery?</p>
+<p>If stone size were the only difference between the groups, we could answer by taking the success rate within each stone size and averaging over the stone sizes of all patients:</p>
+<p><img src="https://latex.codecogs.com/png.latex?P(%5Ctext%7Bsuccess%20if%20all%20receive%20%7D%20t)%20=%20%5Csum_%7Bz%7D%20P(%5Ctext%7Bsuccess%7D%20%5Cmid%20t,%20z)%5C,P(z)"></p>
+<p>This is called <strong>standardisation</strong>.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">share <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">tapply</span>(stones<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>patients, stones<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>size, sum) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(stones<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>patients)</span>
+<span id="cb3-2"></span>
+<span id="cb3-3">standardised <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sapply</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">split</span>(stones, stones<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>treatment), <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(g)</span>
+<span id="cb3-4">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(g<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>rate <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> share[g<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>size]))</span>
+<span id="cb3-5"></span>
+<span id="cb3-6">variance <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sapply</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">split</span>(stones, stones<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>treatment), <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(g)</span>
+<span id="cb3-7">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(share[g<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>size]<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> g<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>rate <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> (<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> g<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>rate) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> g<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>patients))</span>
+<span id="cb3-8"></span>
+<span id="cb3-9">difference <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> standardised[[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Open surgery"</span>]] <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> standardised[[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Keyhole surgery"</span>]]</span>
+<span id="cb3-10">interval   <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> difference <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.96</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sqrt</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(variance))</span></code></pre></div>
+</details>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Raw</th>
+<th style="text-align: right;">Standardised</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Open surgery</td>
+<td style="text-align: right;">78.0%</td>
+<td style="text-align: right;">83.3%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Keyhole surgery</td>
+<td style="text-align: right;">82.6%</td>
+<td style="text-align: right;">77.9%</td>
+</tr>
+</tbody>
+</table>
+<p>The order is reversed. Open surgery is now ahead by 5.4 percentage points.</p>
+<p>We should not celebrate too soon. The 95% confidence interval runs from −1.2 to 11.9 points, so these data do not settle which treatment is better. They do show that the first answer could not be trusted.</p>
+</section>
+<section id="should-we-always-split-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="should-we-always-split-the-data">Should we always split the data?</h2>
+<p>It is tempting to conclude that the smaller groups always tell the truth. They do not.</p>
+<p>Stone size is known <em>before</em> treatment, and it affects both the choice of treatment and the result. That is why we should adjust for it. Suppose instead we split patients by blood loss <em>during</em> surgery. Blood loss is a consequence of the treatment. Adjusting for it could hide part of the very effect we want to measure.</p>
+<p>The numbers alone cannot tell us which case we are in. A table with stone size and a table with blood loss could look identical. The difference lies in how the data came to exist, and we learn that from doctors and from the design of the study, not from software.</p>
+</section>
+<section id="why-this-matters-beyond-kidney-stones" class="level2">
+<h2 class="anchored" data-anchor-id="why-this-matters-beyond-kidney-stones">Why this matters beyond kidney stones</h2>
+<p>Companies and regulators increasingly study medicines using hospital records and insurance claims, often called real-world evidence. In such data nobody tossed a coin to decide who was treated. Sicker patients may receive the newer drug, or the older one, for reasons that never reach the database.</p>
+<p>Standardisation can correct for the differences we measured. It can do nothing about the ones we did not. Randomisation is so valuable because it balances both, on average, without needing to know what they are.</p>
+<blockquote class="blockquote">
+<p>Before asking which treatment did better, ask who was given each one, and why.</p>
+</blockquote>
+<p><strong>Next in the series:</strong> <a href="../../../posts/evidence/peeking/index.html">Why nobody should peek at a clinical trial</a></p>
+</section>
+<section id="notes" class="level2">
+<h2 class="anchored" data-anchor-id="notes">Notes</h2>
+<p>The interval treats the shares of small and large stones as fixed. The original study also included other treatments, which are left out here.</p>
+<p>Charig, C. R., Webb, D. R., Payne, S. R., &amp; Wickham, J. E. (1986). Comparison of treatment of renal calculi by open surgery, percutaneous nephrolithotomy, and extracorporeal shockwave lithotripsy. <em>BMJ</em>, 292(6524), 879–882. <a href="https://doi.org/10.1136/bmj.292.6524.879">doi:10.1136/bmj.292.6524.879</a></p>
+<p>Julious, S. A., &amp; Mullee, M. A. (1994). Confounding and Simpson’s paradox. <em>BMJ</em>, 309(6967), 1480–1481. <a href="https://doi.org/10.1136/bmj.309.6967.1480">doi:10.1136/bmj.309.6967.1480</a></p>
+
+
+</section>
+
+ ]]></description>
+  <category>Epidemiology</category>
+  <category>Causal inference</category>
+  <guid>https://jokhrof-doha.github.io/posts/evidence/better-in-every-group/</guid>
+  <pubDate>Mon, 28 Dec 2026 18:00:00 GMT</pubDate>
+  <media:content url="https://jokhrof-doha.github.io/posts/evidence/better-in-every-group/thumbnail.png" medium="image" type="image/png" height="85" width="144"/>
+</item>
+<item>
+  <title>Why nobody should peek at a clinical trial</title>
+  <dc:creator>Jokhrof Ahmed Doha</dc:creator>
+  <link>https://jokhrof-doha.github.io/posts/evidence/peeking/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>A company is testing a new drug on 1,000 patients. After the first 200, someone asks a natural question: “Can we have a quick look? If it already works, we could stop early and help people sooner.”</p>
+<p>It sounds kind, and in one sense it is. But every extra look gives chance another opportunity to deceive us.</p>
+<section id="a-useless-drug-watched-closely" class="level2">
+<h2 class="anchored" data-anchor-id="a-useless-drug-watched-closely">A useless drug, watched closely</h2>
+<p>Imagine a drug that does nothing at all. We compare it with a placebo and test the difference at the usual 5% level. If we test once, at the end, we will wrongly declare a difference in about 5% of such trials. That is the risk we agreed to accept.</p>
+<p>Now suppose we test again and again as patients arrive, and stop as soon as the result is significant.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">set.seed</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2026</span>)</span>
+<span id="cb1-2"></span>
+<span id="cb1-3"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># z statistics at K equally spaced looks, for B trials.</span></span>
+<span id="cb1-4"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># drift is the expected z at the final look (0 for a useless drug).</span></span>
+<span id="cb1-5">trials <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(B, K, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">drift =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>) {</span>
+<span id="cb1-6">  total <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">numeric</span>(B)</span>
+<span id="cb1-7">  z <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">matrix</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, B, K)</span>
+<span id="cb1-8">  <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> (k <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">seq_len</span>(K)) {</span>
+<span id="cb1-9">    total  <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> total <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rnorm</span>(B, drift <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sqrt</span>(K))</span>
+<span id="cb1-10">    z[, k] <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> total <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sqrt</span>(k)</span>
+<span id="cb1-11">  }</span>
+<span id="cb1-12">  z</span>
+<span id="cb1-13">}</span></code></pre></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1">few <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">trials</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">40</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">20</span>)</span>
+<span id="cb2-2">crossed <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">apply</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">abs</span>(few) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.96</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, any)</span>
+<span id="cb2-3">long <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">patients =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rep</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">50</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> (<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">20</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">each =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">40</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">z =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">as.vector</span>(few), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">id =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rep</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">40</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">20</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">crossed =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rep</span>(crossed, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">20</span>))</span>
+<span id="cb2-4">paths_plot <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggplot</span>(long, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(patients, z, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">group =</span> id)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb2-5">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_line</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">subset</span>(long, <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">!</span>crossed), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#4a6288"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linewidth =</span> .<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb2-6">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_line</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">subset</span>(long, crossed), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> orange, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linewidth =</span> .<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">8</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb2-7">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_hline</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">yintercept =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.96</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.96</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linetype =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"dashed"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> ink, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linewidth =</span> .<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb2-8">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_y_continuous</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">breaks =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.96</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.96</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">labels =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"\u22121.96"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"0"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"1.96"</span>)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb2-9">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_x_continuous</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">breaks =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">seq</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">200</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1000</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">200</span>)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Patients so far"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Test statistic (z)"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> theme_blog</span>
+<span id="cb2-10">paths_plot</span></code></pre></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-paths" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Line chart of forty test statistics over time. Most stay between minus 1.96 and 1.96, but several cross a limit at some point and later return.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-paths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://jokhrof-doha.github.io/posts/evidence/peeking/index_files/figure-html/fig-paths-1.png" class="img-fluid figure-img" alt="Line chart of forty test statistics over time. Most stay between minus 1.96 and 1.96, but several cross a limit at some point and later return." width="1480">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-paths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Forty simulated trials of a drug that does nothing, each tested after every 50 patients. Orange trials crossed the 5% limit at least once.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>In this picture 10 of the 40 useless drugs were “significant” at some moment, and only 2 at the end. A sponsor who stopped at the right moment would have had a result to announce.</p>
+</section>
+<section id="how-bad-does-it-get" class="level2">
+<h2 class="anchored" data-anchor-id="how-bad-does-it-get">How bad does it get?</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">looks <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">20</span>)</span>
+<span id="cb3-2">false_alarm <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sapply</span>(looks, <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(K) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rowSums</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">abs</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">trials</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">50000</span>, K)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.96</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>))</span></code></pre></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggplot</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">looks =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">factor</span>(looks), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">rate =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> false_alarm), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(looks, rate)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb4-2">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_col</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">width =</span> .<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">6</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> blue) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_hline</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">yintercept =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linetype =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"dashed"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> ink, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linewidth =</span> .<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb4-3">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_text</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">label =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">paste0</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">formatC</span>(rate, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">format =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"f"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">digits =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>), <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"%"</span>)), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">vjust =</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>.<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">6</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> ink, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4.2</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb4-4">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_y_continuous</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">labels =</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(v) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">paste0</span>(v, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"%"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">limits =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">28</span>)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb4-5">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Number of looks at the data"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"False alarms"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> theme_blog</span></code></pre></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-inflation" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Bar chart. The false alarm rate rises from 5 percent with one look to about 14 percent with five looks and about 25 percent with twenty.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-inflation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://jokhrof-doha.github.io/posts/evidence/peeking/index_files/figure-html/fig-inflation-1.png" class="img-fluid figure-img" alt="Bar chart. The false alarm rate rises from 5 percent with one look to about 14 percent with five looks and about 25 percent with twenty." width="1480">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-inflation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Chance that a useless drug is declared effective or harmful, by number of looks at the usual 5% level. The dashed line marks 5%.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>With five looks the risk is 14%, not 5%. With twenty it is about one in four. This has been known since at least 1969, when Armitage, McPherson and Rowe worked out the same pattern.</p>
+</section>
+<section id="a-better-way-to-look" class="level2">
+<h2 class="anchored" data-anchor-id="a-better-way-to-look">A better way to look</h2>
+<p>We cannot simply forbid looking. If a drug is clearly saving lives, it would be wrong to keep giving patients a placebo. If it is causing harm, we must know quickly.</p>
+<p>The solution is to decide the rules <em>before</em> the trial begins, and to demand much stronger evidence early on. One well-known rule, from O’Brien and Fleming, sets the limit at look <img src="https://latex.codecogs.com/png.latex?k"> of <img src="https://latex.codecogs.com/png.latex?K"> to</p>
+<p><img src="https://latex.codecogs.com/png.latex?%7Cz_k%7C%20%5Cge%20c%5C,%5Csqrt%7BK/k%7D,"></p>
+<p>where <img src="https://latex.codecogs.com/png.latex?c"> is chosen so that the total risk of a false alarm, over all the looks together, is 5%. We can find <img src="https://latex.codecogs.com/png.latex?c"> by simulation.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1">K <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span></span>
+<span id="cb5-2">null_trials <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">trials</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">200000</span>, K)</span>
+<span id="cb5-3">scaled  <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sweep</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">abs</span>(null_trials), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sqrt</span>(K <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> (<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span>K)), <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"/"</span>)</span>
+<span id="cb5-4">c_limit <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">quantile</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">do.call</span>(pmax, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">as.data.frame</span>(scaled)), <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.95</span>)</span>
+<span id="cb5-5">limits  <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> c_limit <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sqrt</span>(K <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> (<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span>K))</span></code></pre></div>
+</details>
+</div>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Look</th>
+<th style="text-align: right;">Patients</th>
+<th style="text-align: right;">Limit for z</th>
+<th style="text-align: right;">Two-sided p-value needed</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<div class="line-block">1 | 200 | 4.58 | less than 0.0001 |<br>
+2 | 400 | 3.24 | 0.0012 |<br>
+3 | 600 | 2.64 | 0.0083 |<br>
+4 | 800 | 2.29 | 0.0222 |<br>
+5 | 1,000 | 2.05 | 0.0408 |</div>
+<p>After 200 patients, only an overwhelming result is enough. At the end, the limit is 2.05, barely stricter than the familiar 1.96.</p>
+</section>
+<section id="what-we-gain-and-what-it-costs" class="level2">
+<h2 class="anchored" data-anchor-id="what-we-gain-and-what-it-costs">What we gain, and what it costs</h2>
+<p>Suppose now that the drug really works, and that a trial of 1,000 patients with a single test would detect it 90% of the time.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1">drift <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">qnorm</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.975</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">qnorm</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.90</span>)</span>
+<span id="cb6-2">works <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">trials</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">200000</span>, K, drift)</span>
+<span id="cb6-3"></span>
+<span id="cb6-4">stop_at <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(z, limit) {                      <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># first look that crosses the limit</span></span>
+<span id="cb6-5">  hit <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sweep</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">abs</span>(z), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, limit, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"&gt;="</span>)</span>
+<span id="cb6-6">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ifelse</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rowSums</span>(hit) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">max.col</span>(hit, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">ties.method =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"first"</span>), <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NA</span>)</span>
+<span id="cb6-7">}</span>
+<span id="cb6-8">estimate <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(z, look) z[<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">cbind</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">seq_len</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">nrow</span>(z)), look)] <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> (drift <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sqrt</span>(look <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> K))   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># 1 = the truth</span></span>
+<span id="cb6-9"></span>
+<span id="cb6-10">planned  <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">stop_at</span>(works, limits)</span>
+<span id="cb6-11">careless <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">stop_at</span>(works, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rep</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.96</span>, K))</span>
+<span id="cb6-12"></span>
+<span id="cb6-13">power_planned <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">!</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">is.na</span>(planned))</span>
+<span id="cb6-14">mean_size     <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1000</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ifelse</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">is.na</span>(planned), K, planned)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> K</span>
+<span id="cb6-15">early         <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">which</span>(planned <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&lt;=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)</span>
+<span id="cb6-16">success_p     <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">which</span>(<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">!</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">is.na</span>(planned))</span>
+<span id="cb6-17">success_c     <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">which</span>(<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">!</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">is.na</span>(careless))</span></code></pre></div>
+</details>
+</div>
+<p>With the O’Brien–Fleming rule, the trial still succeeds 89% of the time. It needs only about 740 patients on average, because many trials can stop early with a clear answer. That is a remarkable bargain.</p>
+<p>There is one cost that deserves to be better known. <strong>Trials that stop early tend to exaggerate.</strong> They stop precisely because the results so far look unusually good. In this simulation, trials that stopped at the first or second planned look overestimated the benefit by 83% on average.</p>
+<p>Fortunately, the strict early limits make this uncommon: only 12% of the trials stopped so soon. Averaged over all successful trials, the exaggeration was 17% with the planned rule, and 29% with the careless one.</p>
+</section>
+<section id="how-it-works-in-practice" class="level2">
+<h2 class="anchored" data-anchor-id="how-it-works-in-practice">How it works in practice</h2>
+<p>In large trials, the people who run the study usually do not see the results as they arrive. An independent <strong>data monitoring committee</strong> looks at them in private, using rules fixed in the protocol. Lan and DeMets later showed how to “spend” the 5% gradually, so that the timing of the looks can change without breaking the promise.</p>
+<p>This is biostatistics at its best. The mathematics exists to protect two groups at the same time: the patients inside the trial, and the patients who will one day depend on its answer.</p>
+<blockquote class="blockquote">
+<p>The question is not whether we may look. It is whether we decided how to look before we saw anything.</p>
+</blockquote>
+<p><strong>Next in the series:</strong> <a href="../../../posts/evidence/phase-three/index.html">The drug worked in phase II. Will it work in phase III?</a></p>
+</section>
+<section id="notes" class="level2">
+<h2 class="anchored" data-anchor-id="notes">Notes</h2>
+<p>The simulations use a normal approximation with equally spaced looks. The published constant for five looks is about 2.04; the simulation gives 2.046.</p>
+<p>Armitage, P., McPherson, C. K., &amp; Rowe, B. C. (1969). Repeated significance tests on accumulating data. <em>Journal of the Royal Statistical Society, Series A</em>, 132(2), 235–244. <a href="https://doi.org/10.2307/2343787">doi:10.2307/2343787</a></p>
+<p>Lan, K. K. G., &amp; DeMets, D. L. (1983). Discrete sequential boundaries for clinical trials. <em>Biometrika</em>, 70(3), 659–663. <a href="https://doi.org/10.1093/biomet/70.3.659">doi:10.1093/biomet/70.3.659</a></p>
+<p>O’Brien, P. C., &amp; Fleming, T. R. (1979). A multiple testing procedure for clinical trials. <em>Biometrics</em>, 35(3), 549–556. <a href="https://doi.org/10.2307/2530245">doi:10.2307/2530245</a></p>
+
+
+</section>
+
+ ]]></description>
+  <category>Clinical trials</category>
+  <category>Biostatistics</category>
+  <guid>https://jokhrof-doha.github.io/posts/evidence/peeking/</guid>
+  <pubDate>Mon, 28 Dec 2026 18:00:00 GMT</pubDate>
+  <media:content url="https://jokhrof-doha.github.io/posts/evidence/peeking/thumbnail.png" medium="image" type="image/png" height="85" width="144"/>
+</item>
+<item>
+  <title>The drug worked in phase II. Will it work in phase III?</title>
+  <dc:creator>Jokhrof Ahmed Doha</dc:creator>
+  <link>https://jokhrof-doha.github.io/posts/evidence/phase-three/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>Before a new medicine reaches patients, it usually passes through a small phase II trial and then a large phase III trial. The step between them is one of the most expensive decisions a pharmaceutical company makes.</p>
+<p>Suppose a phase II trial gives this result. (The numbers are invented for this post.)</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Patients</th>
+<th style="text-align: right;">Responded</th>
+<th style="text-align: right;">Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">New drug</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">60%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Standard care</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">40%</td>
+</tr>
+</tbody>
+</table>
+<p>The team plans a phase III trial with 90% power. Someone says, “So we have a 90% chance of success.” Do we?</p>
+<section id="what-we-know-after-phase-ii" class="level2">
+<h2 class="anchored" data-anchor-id="what-we-know-after-phase-ii">What we know after phase II</h2>
+<p>We will measure the effect with the log odds ratio, written <img src="https://latex.codecogs.com/png.latex?%5Ctheta">. Zero means the drug is no better than standard care, and positive values favour the drug.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1">estimate <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">log</span>((<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">24</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">16</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> (<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">16</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">24</span>))</span>
+<span id="cb1-2">se       <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sqrt</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">24</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">16</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">16</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">24</span>)</span></code></pre></div>
+</details>
+</div>
+<p>The estimated odds ratio is 2.25, but 80 patients cannot tell us this precisely. The 95% confidence interval runs from 0.92 to 5.50, so even “no effect” has not been excluded.</p>
+<p>A Bayesian analysis describes this uncertainty as a distribution. We begin with a <strong>prior</strong>, which says what we believed before the trial, and combine it with the data to obtain a <strong>posterior</strong>. When both are normal, the result is a weighted average, and each part counts according to its precision:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Ctheta%20%5Cmid%20%5Ctext%7Bdata%7D%20%5Csim%20N%5C!%5Cleft(%5Cfrac%7Bm_0/s_0%5E2%20+%20%5Chat%5Ctheta/s%5E2%7D%7B1/s_0%5E2%20+%201/s%5E2%7D,%5C;%20%5Cfrac%7B1%7D%7B1/s_0%5E2%20+%201/s%5E2%7D%5Cright)"></p>
+<p>Here <img src="https://latex.codecogs.com/png.latex?m_0"> and <img src="https://latex.codecogs.com/png.latex?s_0"> are the mean and standard deviation of the prior, and <img src="https://latex.codecogs.com/png.latex?%5Chat%5Ctheta"> and <img src="https://latex.codecogs.com/png.latex?s"> are the estimate and its standard error.</p>
+</section>
+<section id="two-honest-starting-points" class="level2">
+<h2 class="anchored" data-anchor-id="two-honest-starting-points">Two honest starting points</h2>
+<ul>
+<li><strong>An open prior.</strong> We claim to know nothing, and let the data speak alone.</li>
+<li><strong>A sceptical prior.</strong> Many promising drugs fail, so we begin at “no effect” and allow only a 5% chance that the odds ratio is above 2. Spiegelhalter, Freedman and Parmar recommended priors of this kind for clinical trials.</li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1">update <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(m0, s0) {</span>
+<span id="cb2-2">  v <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> (<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> s0<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> se<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)</span>
+<span id="cb2-3">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">mean =</span> v <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> (m0 <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> s0<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> estimate <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> se<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">sd =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sqrt</span>(v))</span>
+<span id="cb2-4">}</span>
+<span id="cb2-5">sceptic_sd <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">log</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">qnorm</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.95</span>)</span>
+<span id="cb2-6"></span>
+<span id="cb2-7">open      <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">mean =</span> estimate, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">sd =</span> se)</span>
+<span id="cb2-8">sceptical <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">update</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, sceptic_sd)</span>
+<span id="cb2-9"></span>
+<span id="cb2-10">chance_better <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(p) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pnorm</span>(p[[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"mean"</span>]] <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> p[[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"sd"</span>]])</span></code></pre></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">x <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">seq</span>(<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.9</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.3</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">length.out =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">400</span>)</span>
+<span id="cb3-2">curves <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rbind</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(x, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">dnorm</span>(x, open[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>], open[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>]), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">prior =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Open prior"</span>),</span>
+<span id="cb3-3">                <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(x, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">dnorm</span>(x, sceptical[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>], sceptical[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>]), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">prior =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Sceptical prior"</span>))</span>
+<span id="cb3-4">posterior_plot <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggplot</span>(curves, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(x, y, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> prior, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> prior)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_area</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">alpha =</span> .<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">22</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">position =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"identity"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linewidth =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.1</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb3-5">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_vline</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">xintercept =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linetype =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"dashed"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> ink, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linewidth =</span> .<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb3-6">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_colour_manual</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">values =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Open prior"</span> <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">=</span> blue, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Sceptical prior"</span> <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">=</span> orange)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_fill_manual</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">values =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Open prior"</span> <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">=</span> blue, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Sceptical prior"</span> <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">=</span> orange)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb3-7">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_x_continuous</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">breaks =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">log</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(.<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">8</span>)), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">labels =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"0.5"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"1"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"2"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"4"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"8"</span>)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb3-8">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Odds ratio (log scale; above 1 favours the drug)"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NULL</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> theme_blog <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">theme</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">axis.text.y =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_blank</span>(), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">panel.grid.major.y =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_blank</span>())</span>
+<span id="cb3-9">posterior_plot</span></code></pre></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-posteriors" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two bell curves over the odds ratio. The open curve is centred at 2.25. The sceptical curve is narrower and centred at about 1.45.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-posteriors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://jokhrof-doha.github.io/posts/evidence/phase-three/index_files/figure-html/fig-posteriors-1.png" class="img-fluid figure-img" alt="Two bell curves over the odds ratio. The open curve is centred at 2.25. The sceptical curve is narrower and centred at about 1.45." width="1480">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-posteriors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: What we believe about the drug after phase II, from the two starting points. The dashed line marks no effect.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>With the open prior, the probability that the drug is better is 96%. With the sceptical prior it is 89%, and the most likely odds ratio falls from 2.25 to 1.45.</p>
+<p>Both readers saw the same data. They disagree because they began in different places, and the method makes that disagreement visible instead of hiding it.</p>
+</section>
+<section id="why-90-power-is-not-a-90-chance" class="level2">
+<h2 class="anchored" data-anchor-id="why-90-power-is-not-a-90-chance">Why 90% power is not a 90% chance</h2>
+<p>A power calculation answers this question: <em>if the true effect is exactly what we assume,</em> how often will the trial succeed? With an odds ratio of exactly 2.25, we need this many patients:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1">se3 <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(n) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sqrt</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> (<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> (<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.6</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> n) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> (<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.4</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> n)))   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># standard error with n patients per arm</span></span>
+<span id="cb4-2"></span>
+<span id="cb4-3">n <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ceiling</span>((<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">qnorm</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.975</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">qnorm</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.90</span>))<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> (<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.6</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.4</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> estimate<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)</span>
+<span id="cb4-4">power <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pnorm</span>(estimate <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">se3</span>(n) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.96</span>)</span></code></pre></div>
+</details>
+</div>
+<p>That gives 134 patients in each group. But we do not know that the odds ratio is 2.25. We have a whole distribution of possible values, and some of them are close to zero.</p>
+<p>The honest calculation averages the power over everything we believe about <img src="https://latex.codecogs.com/png.latex?%5Ctheta">:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Ctext%7Bassurance%7D%20=%20%5Cint%20%5Ctext%7Bpower%7D(%5Ctheta)%5C;%20p(%5Ctheta%20%5Cmid%20%5Ctext%7Bphase%20II%7D)%5C,%20d%5Ctheta"></p>
+<p>O’Hagan, Stevens and Campbell called this <strong>assurance</strong>. With normal distributions it has a simple formula.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1">assurance <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(p, n)</span>
+<span id="cb5-2">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pnorm</span>((p[[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"mean"</span>]] <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.96</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">se3</span>(n)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sqrt</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">se3</span>(n)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> p[[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"sd"</span>]]<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>))</span></code></pre></div>
+</details>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Chance that phase III succeeds</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Power, if the effect is exactly as estimated</td>
+<td style="text-align: right;">90%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Assurance, open prior</td>
+<td style="text-align: right;">73%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Assurance, sceptical prior</td>
+<td style="text-align: right;">39%</td>
+</tr>
+</tbody>
+</table>
+<p>The “90% chance” is really somewhere between 39% and 73%. Nothing about the drug has changed. We have only stopped pretending to know something that we do not.</p>
+</section>
+<section id="can-a-bigger-trial-fix-this" class="level2">
+<h2 class="anchored" data-anchor-id="can-a-bigger-trial-fix-this">Can a bigger trial fix this?</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1">sizes <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">seq</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">20</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1000</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>)</span>
+<span id="cb6-2">lines <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rbind</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">n =</span> sizes, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pnorm</span>(estimate <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">se3</span>(sizes) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.96</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">what =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Power"</span>),</span>
+<span id="cb6-3">               <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">n =</span> sizes, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">assurance</span>(open, sizes), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">what =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Assurance, open prior"</span>),</span>
+<span id="cb6-4">               <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">n =</span> sizes, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">assurance</span>(sceptical, sizes), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">what =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Assurance, sceptical prior"</span>))</span>
+<span id="cb6-5">lines<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>what <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">factor</span>(lines<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>what, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">unique</span>(lines<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>what))</span>
+<span id="cb6-6"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggplot</span>(lines, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(n, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> y, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> what)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_vline</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">xintercept =</span> n, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#4a5f80"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_line</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linewidth =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.2</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb6-7">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">annotate</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"text"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> n <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">14</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">6</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">label =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">paste</span>(n, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"per group"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">hjust =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> mut, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb6-8">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_colour_manual</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">values =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Power"</span> <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">=</span> mut, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Assurance, open prior"</span> <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">=</span> blue, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Assurance, sceptical prior"</span> <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">=</span> orange)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb6-9">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_y_continuous</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">labels =</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(v) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">paste0</span>(v, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"%"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">limits =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span>)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Patients in each group"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Chance of success"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> theme_blog</span></code></pre></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-assurance" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Line chart. Power climbs quickly towards 100 percent. Assurance with the open prior levels off below 96 percent, and with the sceptical prior below 89 percent.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-assurance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://jokhrof-doha.github.io/posts/evidence/phase-three/index_files/figure-html/fig-assurance-1.png" class="img-fluid figure-img" alt="Line chart. Power climbs quickly towards 100 percent. Assurance with the open prior levels off below 96 percent, and with the sceptical prior below 89 percent." width="1480">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-assurance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Chance of a successful phase III trial by its size. Power assumes the effect is known exactly. Assurance does not.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Only up to a point. Power climbs towards 100%, because it takes the effect for granted. Assurance cannot rise above the probability that the drug works at all: 96% with the open prior and 89% with the sceptical one. No number of patients can rescue a drug that does nothing.</p>
+<p>This changes the conversation. If assurance is low, the best next step may not be a larger phase III trial. It may be a second, modest phase II trial that tells us whether to continue.</p>
+</section>
+<section id="a-word-of-caution" class="level2">
+<h2 class="anchored" data-anchor-id="a-word-of-caution">A word of caution</h2>
+<p>Priors are powerful, so they should be chosen and written down before the data are seen, and the results should be shown for more than one of them. A prior selected afterwards to give a pleasing answer is no better than a p-value selected in the same way.</p>
+<p>There is a further reason for care. Drugs reach phase III <em>because</em> their phase II results looked good, so those results tend to be too optimistic. The <a href="../../../posts/evidence/peeking/index.html">previous post</a> showed the same effect in trials that stop early. A sceptical prior is one sensible correction.</p>
+<blockquote class="blockquote">
+<p>Power tells us what would happen if we were right. Assurance also asks how likely we are to be right.</p>
+</blockquote>
+<p><strong>Next in the series:</strong> <a href="../../../posts/evidence/time-varying/index.html">When adjusting is wrong, and not adjusting is wrong too</a></p>
+</section>
+<section id="notes" class="level2">
+<h2 class="anchored" data-anchor-id="notes">Notes</h2>
+<p>Success means that the drug is better with a two-sided p-value below 0.05. The standard errors use a normal approximation with response rates of 60% and 40%. A separate simulation of the open prior with exact binomial data gave the same 73%.</p>
+<p>O’Hagan, A., Stevens, J. W., &amp; Campbell, M. J. (2005). Assurance in clinical trial design. <em>Pharmaceutical Statistics</em>, 4(3), 187–201. <a href="https://doi.org/10.1002/pst.175">doi:10.1002/pst.175</a></p>
+<p>Spiegelhalter, D. J., Freedman, L. S., &amp; Parmar, M. K. B. (1994). Bayesian approaches to randomized trials. <em>Journal of the Royal Statistical Society, Series A</em>, 157(3), 357–416. <a href="https://doi.org/10.2307/2983527">doi:10.2307/2983527</a></p>
+
+
+</section>
+
+ ]]></description>
+  <category>Bayesian</category>
+  <category>Clinical trials</category>
+  <guid>https://jokhrof-doha.github.io/posts/evidence/phase-three/</guid>
+  <pubDate>Mon, 28 Dec 2026 18:00:00 GMT</pubDate>
+  <media:content url="https://jokhrof-doha.github.io/posts/evidence/phase-three/thumbnail.png" medium="image" type="image/png" height="85" width="144"/>
+</item>
+<item>
+  <title>When adjusting is wrong, and not adjusting is wrong too</title>
+  <dc:creator>Jokhrof Ahmed Doha</dc:creator>
+  <link>https://jokhrof-doha.github.io/posts/evidence/time-varying/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>In the <a href="../../../posts/evidence/better-in-every-group/index.html">second post</a> of this series, adjusting for stone size corrected a misleading comparison. I also gave a warning: do not adjust for something the treatment has changed.</p>
+<p>What if one variable is both? What if we <em>must</em> adjust for it, and <em>must not</em>?</p>
+<p>This is not a strange exception. It happens whenever a treatment continues over time and doctors respond to how the patient is doing.</p>
+<section id="two-visits-to-the-clinic" class="level2">
+<h2 class="anchored" data-anchor-id="two-visits-to-the-clinic">Two visits to the clinic</h2>
+<p>Patients with a long-term illness visit a clinic twice. At each visit the doctor measures how severe the illness is and decides whether to give a drug. Later we record a symptom score, where lower is better.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1">node <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.5</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3.3</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4.8</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">6.9</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3.3</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, .<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.1</span>),</span>
+<span id="cb1-2">                   <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">label =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Severity 1"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Drug 1"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Severity 2"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Drug 2"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Symptoms"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Frailty (unmeasured)"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">kind =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"s"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"d"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"s"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"d"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"o"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"u"</span>))</span>
+<span id="cb1-3">arrow_between <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(a, b, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">trim =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(.<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>, .<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">55</span>)) { d <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> node[<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(a, b), ]; dx <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">diff</span>(d<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>x); dy <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">diff</span>(d<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>y); len <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sqrt</span>((dx <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> .<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">8</span>)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> (dy <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.6</span>)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)</span>
+<span id="cb1-4">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> d<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>x[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>] <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> dx <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> trim[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>] <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> len, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> d<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>y[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>] <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> dy <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> trim[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>] <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> len, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">xend =</span> d<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>x[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>] <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> dx <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> trim[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>] <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> len, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">yend =</span> d<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>y[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>] <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> dy <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> trim[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>] <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> len, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">hidden =</span> a <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">6</span>) }</span>
+<span id="cb1-5">edges <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">do.call</span>(rbind, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Map</span>(arrow_between, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">6</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">6</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">6</span>), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>)))</span>
+<span id="cb1-6">bottom <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.5</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>.<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">28</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">xend =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">6.8</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">yend =</span> .<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">22</span>)</span>
+<span id="cb1-7"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggplot</span>() <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_segment</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> edges, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(x, y, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">xend =</span> xend, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">yend =</span> yend, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linetype =</span> hidden), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> mut, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linewidth =</span> .<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">7</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">arrow =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">arrow</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">length =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">unit</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">8</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"pt"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">type =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"closed"</span>)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-8">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_curve</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> bottom, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(x, y, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">xend =</span> xend, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">yend =</span> yend), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">curvature =</span> .<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">22</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> mut, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linewidth =</span> .<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">7</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">arrow =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">arrow</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">length =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">unit</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">8</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"pt"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">type =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"closed"</span>)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-9">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_label</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> node, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(x, y, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">label =</span> label, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> kind), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#ffffff"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4.2</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">label.padding =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">unit</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">7</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"pt"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">label.size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-10">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_fill_manual</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">values =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">s =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#b8480f"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">d =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#1b64be"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">o =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#33475f"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">u =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#24344d"</span>)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_linetype_manual</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">values =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"solid"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"22"</span>)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-11">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">coord_cartesian</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">xlim =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>.<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">7.5</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">ylim =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>.<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">85</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.4</span>)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> theme_blog <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">theme</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">axis.text =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_blank</span>(), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">axis.title =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_blank</span>(), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">panel.grid.major.y =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_blank</span>(), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">legend.position =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"none"</span>)</span></code></pre></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-dag" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A causal diagram. Severity at visit 1 affects the drug at visit 1. The drug at visit 1 affects severity at visit 2, which affects the drug at visit 2. Both drugs and severity at visit 2 affect the symptom score. Unmeasured frailty affects severity at both visits and the symptom score.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://jokhrof-doha.github.io/posts/evidence/time-varying/index_files/figure-html/fig-dag-1.png" class="img-fluid figure-img" alt="A causal diagram. Severity at visit 1 affects the drug at visit 1. The drug at visit 1 affects severity at visit 2, which affects the drug at visit 2. Both drugs and severity at visit 2 affect the symptom score. Unmeasured frailty affects severity at both visits and the symptom score." width="1480">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The story as a diagram. An arrow means “affects”. Frailty is never measured.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Look at <strong>Severity 2</strong>. It has two roles.</p>
+<ul>
+<li>It is a <strong>confounder</strong>: sicker patients are more likely to receive the drug at visit 2, and they also end with worse symptoms. We must adjust for it.</li>
+<li>It is a <strong>result of treatment</strong>: the drug at visit 1 lowers it, and that is part of how the drug helps. We must not adjust for it.</li>
+</ul>
+<p>This is called <strong>treatment–confounder feedback</strong>.</p>
+</section>
+<section id="a-world-where-we-know-the-truth" class="level2">
+<h2 class="anchored" data-anchor-id="a-world-where-we-know-the-truth">A world where we know the truth</h2>
+<p>Real data never tell us the right answer, so we build a world in which we know it.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1">clinic <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(n) {</span>
+<span id="cb2-2">  frailty   <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rnorm</span>(n)                                       <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># never seen by the analyst</span></span>
+<span id="cb2-3">  severity1 <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> frailty <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rnorm</span>(n)</span>
+<span id="cb2-4">  drug1     <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rbinom</span>(n, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">plogis</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.5</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> severity1))          <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># sicker patients are treated more</span></span>
+<span id="cb2-5">  severity2 <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.5</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> severity1 <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.6</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> frailty <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> drug1 <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rnorm</span>(n)</span>
+<span id="cb2-6">  drug2     <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rbinom</span>(n, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">plogis</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.1</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.6</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> severity2 <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.6</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> drug1))</span>
+<span id="cb2-7">  symptoms  <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> severity2 <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.5</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> frailty <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> drug1 <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> drug2 <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rnorm</span>(n)</span>
+<span id="cb2-8">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(severity1, drug1, severity2, drug2, symptoms)</span>
+<span id="cb2-9">}</span></code></pre></div>
+</details>
+</div>
+<p>We want to compare two plans: everyone takes the drug at both visits, or nobody ever takes it. From the code we can read the true effect:</p>
+<ul>
+<li>Drug 1 lowers symptoms by 1 directly, and by another 1 through Severity 2.</li>
+<li>Drug 2 lowers symptoms by 1.</li>
+</ul>
+<p>So the truth is <strong>−3 points</strong>. Can we recover it from the data alone?</p>
+</section>
+<section id="two-ordinary-analyses" class="level2">
+<h2 class="anchored" data-anchor-id="two-ordinary-analyses">Two ordinary analyses</h2>
+<p><strong>Do not adjust.</strong> Regress symptoms on the two drug variables.</p>
+<p><strong>Adjust for everything measured.</strong> Add both severity scores to the regression. Many of us would do this without a second thought.</p>
+</section>
+<section id="two-g-methods" class="level2">
+<h2 class="anchored" data-anchor-id="two-g-methods">Two g-methods</h2>
+<p>James Robins and colleagues developed methods made for this problem.</p>
+<p><strong>Inverse probability weighting.</strong> Instead of adding severity to the model for symptoms, we use it to weight the patients. For each person we ask how likely their actual treatments were, given their history. Someone who received an unlikely treatment counts for more, because they also represent similar patients who were treated differently. The stabilised weight is</p>
+<p><img src="https://latex.codecogs.com/png.latex?w_i%20=%20%5Cprod_%7Bk=1%7D%5E%7B2%7D%20%5Cfrac%7BP(A_k%20%5Cmid%20A_%7Bk-1%7D)%7D%7BP(A_k%20%5Cmid%20A_%7Bk-1%7D,%20L_1,%20%5Cdots,%20L_k)%7D"></p>
+<p>where <img src="https://latex.codecogs.com/png.latex?A_k"> is the drug and <img src="https://latex.codecogs.com/png.latex?L_k"> the severity at visit <img src="https://latex.codecogs.com/png.latex?k">. In the weighted group, severity no longer predicts treatment, so a simple regression is enough. This is a <strong>marginal structural model</strong>.</p>
+<p><strong>The g-formula.</strong> We model how severity evolves, then use the models to predict what would happen if everyone followed each plan:</p>
+<p><img src="https://latex.codecogs.com/png.latex?E%5BY%5E%7Ba_1,%20a_2%7D%5D%20=%20%5Csum_%7Bl_1,%20l_2%7D%20E%5BY%20%5Cmid%20a_1,%20a_2,%20l_1,%20l_2%5D%5C;%20P(l_2%20%5Cmid%20l_1,%20a_1)%5C;%20P(l_1)"></p>
+<p>Compare this with standardisation in the second post. It is the same idea, applied one visit at a time.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">four_answers <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(d) {</span>
+<span id="cb3-2">  both <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(fit) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">coef</span>(fit)[<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"drug1"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"drug2"</span>)])</span>
+<span id="cb3-3"></span>
+<span id="cb3-4">  <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Inverse probability weights</span></span>
+<span id="cb3-5">  seen  <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(a, p) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ifelse</span>(a <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, p, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> p)</span>
+<span id="cb3-6">  p1    <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">fitted</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">glm</span>(drug1 <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> severity1, binomial, d))</span>
+<span id="cb3-7">  p2    <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">fitted</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">glm</span>(drug2 <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> severity1 <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> drug1 <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> severity2, binomial, d))</span>
+<span id="cb3-8">  top2  <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">fitted</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">glm</span>(drug2 <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> drug1, binomial, d))</span>
+<span id="cb3-9">  d<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>w   <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">seen</span>(d<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>drug1, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(d<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>drug1)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">seen</span>(d<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>drug2, top2) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span></span>
+<span id="cb3-10">           (<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">seen</span>(d<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>drug1, p1) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">seen</span>(d<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>drug2, p2))</span>
+<span id="cb3-11"></span>
+<span id="cb3-12">  <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># g-formula</span></span>
+<span id="cb3-13">  model_severity <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">lm</span>(severity2 <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> severity1 <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> drug1, d)</span>
+<span id="cb3-14">  model_symptoms <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">lm</span>(symptoms <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> severity1 <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> drug1 <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> severity2 <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> drug2, d)</span>
+<span id="cb3-15">  plan <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(a) {</span>
+<span id="cb3-16">    new <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">transform</span>(d, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">drug1 =</span> a, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">drug2 =</span> a)</span>
+<span id="cb3-17">    new<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>severity2 <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">predict</span>(model_severity, new)</span>
+<span id="cb3-18">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">predict</span>(model_symptoms, new))</span>
+<span id="cb3-19">  }</span>
+<span id="cb3-20"></span>
+<span id="cb3-21">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Not adjusted"</span>            <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">both</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">lm</span>(symptoms <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> drug1 <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> drug2, d)),</span>
+<span id="cb3-22">    <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Adjusted for severity"</span>   <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">both</span>(model_symptoms),</span>
+<span id="cb3-23">    <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Weighting"</span>               <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">both</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">lm</span>(symptoms <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> drug1 <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> drug2, d, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">weights =</span> w)),</span>
+<span id="cb3-24">    <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"g-formula"</span>               <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">plan</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">plan</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>))</span>
+<span id="cb3-25">}</span>
+<span id="cb3-26"></span>
+<span id="cb3-27"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">set.seed</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2026</span>)</span>
+<span id="cb3-28">answers <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">t</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">replicate</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">300</span>, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">four_answers</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">clinic</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2000</span>))))</span></code></pre></div>
+</details>
+</div>
+</section>
+<section id="the-answers" class="level2">
+<h2 class="anchored" data-anchor-id="the-answers">The answers</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1">a <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">method =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">factor</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">colnames</span>(answers), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rev</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">colnames</span>(answers))), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">mean =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">colMeans</span>(answers),</span>
+<span id="cb4-2">                <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">lo =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">apply</span>(answers, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, quantile, .<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">025</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">hi =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">apply</span>(answers, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, quantile, .<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">975</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">good =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">FALSE</span>, <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">FALSE</span>, <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>, <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>))</span>
+<span id="cb4-3">answers_plot <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggplot</span>(a, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(mean, method, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> good)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_vline</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">xintercept =</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linetype =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"dashed"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> ink, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linewidth =</span> .<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb4-4">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_segment</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> lo, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">xend =</span> hi, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">yend =</span> method), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linewidth =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.6</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_point</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4.5</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb4-5">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_text</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> hi <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> .<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">12</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">label =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">num</span>(mean, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">hjust =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> ink, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4.2</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb4-6">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_colour_manual</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">values =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(orange, blue)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_x_continuous</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">limits =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3.9</span>, .<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">9</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">breaks =</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">labels =</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(v) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sub</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"-"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"\u2212"</span>, v)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb4-7">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_y_discrete</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">expand =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">expansion</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">add =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(.<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>, .<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">75</span>))) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Change in symptom score (lower is better)"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NULL</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb4-8">  theme_blog <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">theme</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">legend.position =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"none"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">axis.text.y =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_text</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> ink, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">12</span>))</span>
+<span id="cb4-9">answers_plot</span></code></pre></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-answers" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four estimates. Not adjusting gives about zero. Adjusting for severity gives about minus 1.6. Weighting and the g-formula are both centred on the true value of minus 3.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-answers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://jokhrof-doha.github.io/posts/evidence/time-varying/index_files/figure-html/fig-answers-1.png" class="img-fluid figure-img" alt="Four estimates. Not adjusting gives about zero. Adjusting for severity gives about minus 1.6. Weighting and the g-formula are both centred on the true value of minus 3." width="1480">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-answers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Estimated effect of always taking the drug, compared with never, in 300 simulated studies of 2,000 patients. Dots are averages and bars hold 95% of the studies. The dashed line is the truth.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Without adjustment</strong>, the average estimate is 0.2. A drug that helps a great deal appears to do nothing, because it was given to the patients who were already doing badly.</p>
+<p><strong>With the usual adjustment</strong>, it is −1.6, only about half of the true benefit. Holding Severity 2 fixed removes the part of the first treatment that works through it. It also creates a subtler problem. Among patients with the <em>same</em> Severity 2, those who took the drug earlier tend to be frailer, since they reached that level in spite of treatment. The comparison is now tilted by something we never measured.</p>
+<p><strong>Weighting and the g-formula</strong> are both centred on the truth. Frailty was never measured, and yet they succeed, because severity carried all the information about frailty that the doctors used.</p>
+</section>
+<section id="nothing-is-free" class="level2">
+<h2 class="anchored" data-anchor-id="nothing-is-free">Nothing is free</h2>
+<p>These methods replace one kind of assumption with another, and the assumptions deserve to be stated openly.</p>
+<ol type="1">
+<li><strong>No unmeasured confounding at each visit.</strong> Everything that affects both the treatment decision and the outcome must be recorded. Here that was true by construction. In real life it is a claim to be defended.</li>
+<li><strong>Positivity.</strong> Every kind of patient must have some chance of receiving each treatment. When some treatments are nearly impossible, a few people receive enormous weights. That is why weighting is less precise here, with a standard deviation of 0.30 against 0.12 for the g-formula.</li>
+<li><strong>Consistency.</strong> “Taking the drug” must mean the same thing for everyone.</li>
+<li><strong>Correct models.</strong> Weighting relies on the model for treatment, and the g-formula on the models for severity and symptoms. Both were correct here because we built the world ourselves. With real data, it is wise to use both and to worry if they disagree.</li>
+</ol>
+</section>
+<section id="where-this-leads" class="level2">
+<h2 class="anchored" data-anchor-id="where-this-leads">Where this leads</h2>
+<p>This is why careful studies of real-world data increasingly begin by writing down the randomised trial they wish they could run: who would be eligible, which treatment plans are compared, and when the clock starts. Hernán and Robins call this <strong>emulating a target trial</strong>. The statistics come afterwards.</p>
+<p>It is also a fitting end to this series. We began by asking “31% of what?” and have arrived at a harder version of the same request: say precisely what you are comparing. Most of the difficulty in medical statistics, and most of its beauty, lies in taking that request seriously.</p>
+<blockquote class="blockquote">
+<p>Regression answers the question we typed. Causal inference begins by asking whether it was the question we meant.</p>
+</blockquote>
+<p><strong>Start the series again:</strong> <a href="../../../posts/evidence/relative-risk/index.html">A drug cuts risk by 31%. 31% of what?</a></p>
+</section>
+<section id="notes" class="level2">
+<h2 class="anchored" data-anchor-id="notes">Notes</h2>
+<p>All data here are simulated. In a real analysis, the uncertainty of the weighted estimate should come from a robust variance or a bootstrap.</p>
+<p>Hernán, M. A., &amp; Robins, J. M. (2016). Using big data to emulate a target trial when a randomized trial is not available. <em>American Journal of Epidemiology</em>, 183(8), 758–764. <a href="https://doi.org/10.1093/aje/kwv254">doi:10.1093/aje/kwv254</a></p>
+<p>Robins, J. M., Hernán, M. A., &amp; Brumback, B. (2000). Marginal structural models and causal inference in epidemiology. <em>Epidemiology</em>, 11(5), 550–560. <a href="https://doi.org/10.1097/00001648-200009000-00011">doi:10.1097/00001648-200009000-00011</a></p>
+
+
+</section>
+
+ ]]></description>
+  <category>Causal inference</category>
+  <category>Epidemiology</category>
+  <category>Biostatistics</category>
+  <guid>https://jokhrof-doha.github.io/posts/evidence/time-varying/</guid>
+  <pubDate>Mon, 28 Dec 2026 18:00:00 GMT</pubDate>
+  <media:content url="https://jokhrof-doha.github.io/posts/evidence/time-varying/thumbnail.png" medium="image" type="image/png" height="85" width="144"/>
 </item>
 <item>
   <title>Is n = 30 really enough?</title>

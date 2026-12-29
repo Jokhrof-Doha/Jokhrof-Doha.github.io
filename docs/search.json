@@ -42,34 +42,6 @@
     "text": "Notes\nEach point uses 20,000 simulated samples, so a coverage near 95% has a simulation standard error of about 0.15 percentage points. The lognormal has log-mean 0 and log-standard deviation 1.\nHesterberg, T. C. (2015). What teachers should know about the bootstrap: Resampling in the undergraduate statistics curriculum. The American Statistician, 69(4), 371–386. doi:10.1080/00031305.2015.1089789"
   },
   {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
-    "section": "",
-    "text": "I am an M.S. student in Applied Statistics and Data Science at the University of Dhaka. I am interested in biostatistics for medicine and public health: clinical trials and drug development, epidemiology, causal inference and Bayesian methods. I also write R packages.\nYou can see my research, packages and CV on my GitHub profile, or write to me at jadoha28@isrt.ac.bd. If you find a mistake in a post, please tell me and I will correct it."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Notes on statistics",
-    "section": "",
-    "text": "A series on how we learn whether a medicine helps, from a newspaper headline to modern causal inference. Each post is a little harder than the last.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEpidemiology\n\n\nPublic health\n\n\n\nOne clinical trial, three honest ways to report it, and why they sound so different.\n\n\n\n\n\n6 min\n\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "index.html#does-the-treatment-work",
-    "href": "index.html#does-the-treatment-work",
-    "title": "Notes on statistics",
-    "section": "",
-    "text": "A series on how we learn whether a medicine helps, from a newspaper headline to modern causal inference. Each post is a little harder than the last.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEpidemiology\n\n\nPublic health\n\n\n\nOne clinical trial, three honest ways to report it, and why they sound so different.\n\n\n\n\n\n6 min\n\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "index.html#other-notes",
-    "href": "index.html#other-notes",
-    "title": "Notes on statistics",
-    "section": "Other notes",
-    "text": "Other notes\n\n\n\n\n\n\n\n\n\n\nIs n = 30 really enough?\n\n\n\n\n\nThe most familiar rule in introductory statistics works well for some data and quietly fails for others.\n\n\n\n\n\n29 Dec 2026\n\n\n7 min\n\n\n\n\n\n\nNo matching items"
-  },
-  {
     "objectID": "posts/evidence/relative-risk/index.html",
     "href": "posts/evidence/relative-risk/index.html",
     "title": "A drug cuts risk by 31%. 31% of what?",
@@ -109,7 +81,7 @@
     "href": "posts/evidence/relative-risk/index.html#four-questions-for-any-health-headline",
     "title": "A drug cuts risk by 31%. 31% of what?",
     "section": "Four questions for any health headline",
-    "text": "Four questions for any health headline\n\nReduced from what, to what? Ask for both risks, not only the ratio.\nOver how long? A risk without a time period means very little.\nIn whom? These were middle-aged Scottish men with high cholesterol. Other people may start from a different risk.\nHow sure are we? Here the 95% confidence interval for the absolute reduction runs from 1.1 to 3.4 points. That is a number needed to treat of anywhere from 29 to 92.\n\n\nA relative risk tells us how strong a drug is. An absolute risk tells us how much it matters."
+    "text": "Four questions for any health headline\n\nReduced from what, to what? Ask for both risks, not only the ratio.\nOver how long? A risk without a time period means very little.\nIn whom? These were middle-aged Scottish men with high cholesterol. Other people may start from a different risk.\nHow sure are we? Here the 95% confidence interval for the absolute reduction runs from 1.1 to 3.4 points. That is a number needed to treat of anywhere from 29 to 92.\n\n\nA relative risk tells us how strong a drug is. An absolute risk tells us how much it matters.\n\nNext in the series: Better in every group, worse overall"
   },
   {
     "objectID": "posts/evidence/relative-risk/index.html#notes",
@@ -117,5 +89,236 @@
     "title": "A drug cuts risk by 31%. 31% of what?",
     "section": "Notes",
     "text": "Notes\nThe risks above are simple proportions from the published counts, so they differ slightly from the paper’s time-based estimates.\nRose, G. (1981). Strategy of prevention: lessons from cardiovascular disease. BMJ, 282(6279), 1847–1851. doi:10.1136/bmj.282.6279.1847\nShepherd, J., Cobbe, S. M., Ford, I., et al. (1995). Prevention of coronary heart disease with pravastatin in men with hypercholesterolemia. New England Journal of Medicine, 333(20), 1301–1307. doi:10.1056/NEJM199511163332001"
+  },
+  {
+    "objectID": "posts/evidence/peeking/index.html",
+    "href": "posts/evidence/peeking/index.html",
+    "title": "Why nobody should peek at a clinical trial",
+    "section": "",
+    "text": "A company is testing a new drug on 1,000 patients. After the first 200, someone asks a natural question: “Can we have a quick look? If it already works, we could stop early and help people sooner.”\nIt sounds kind, and in one sense it is. But every extra look gives chance another opportunity to deceive us."
+  },
+  {
+    "objectID": "posts/evidence/peeking/index.html#a-useless-drug-watched-closely",
+    "href": "posts/evidence/peeking/index.html#a-useless-drug-watched-closely",
+    "title": "Why nobody should peek at a clinical trial",
+    "section": "A useless drug, watched closely",
+    "text": "A useless drug, watched closely\nImagine a drug that does nothing at all. We compare it with a placebo and test the difference at the usual 5% level. If we test once, at the end, we will wrongly declare a difference in about 5% of such trials. That is the risk we agreed to accept.\nNow suppose we test again and again as patients arrive, and stop as soon as the result is significant.\n\n\nShow the R code\nset.seed(2026)\n\n# z statistics at K equally spaced looks, for B trials.\n# drift is the expected z at the final look (0 for a useless drug).\ntrials &lt;- function(B, K, drift = 0) {\n  total &lt;- numeric(B)\n  z &lt;- matrix(0, B, K)\n  for (k in seq_len(K)) {\n    total  &lt;- total + rnorm(B, drift / sqrt(K))\n    z[, k] &lt;- total / sqrt(k)\n  }\n  z\n}\n\n\n\n\nShow the R code\nfew &lt;- trials(40, 20)\ncrossed &lt;- apply(abs(few) &gt; 1.96, 1, any)\nlong &lt;- data.frame(patients = rep(50 * (1:20), each = 40), z = as.vector(few), id = rep(1:40, 20), crossed = rep(crossed, 20))\npaths_plot &lt;- ggplot(long, aes(patients, z, group = id)) +\n  geom_line(data = subset(long, !crossed), colour = \"#4a6288\", linewidth = .5) +\n  geom_line(data = subset(long, crossed), colour = orange, linewidth = .8) +\n  geom_hline(yintercept = c(-1.96, 1.96), linetype = \"dashed\", colour = ink, linewidth = .4) +\n  scale_y_continuous(breaks = c(-1.96, 0, 1.96), labels = c(\"\\u22121.96\", \"0\", \"1.96\")) +\n  scale_x_continuous(breaks = seq(200, 1000, 200)) + labs(x = \"Patients so far\", y = \"Test statistic (z)\") + theme_blog\npaths_plot\n\n\n\n\n\n\n\n\nFigure 1: Forty simulated trials of a drug that does nothing, each tested after every 50 patients. Orange trials crossed the 5% limit at least once.\n\n\n\n\n\nIn this picture 10 of the 40 useless drugs were “significant” at some moment, and only 2 at the end. A sponsor who stopped at the right moment would have had a result to announce."
+  },
+  {
+    "objectID": "posts/evidence/peeking/index.html#how-bad-does-it-get",
+    "href": "posts/evidence/peeking/index.html#how-bad-does-it-get",
+    "title": "Why nobody should peek at a clinical trial",
+    "section": "How bad does it get?",
+    "text": "How bad does it get?\n\n\nShow the R code\nlooks &lt;- c(1, 2, 3, 5, 10, 20)\nfalse_alarm &lt;- sapply(looks, function(K) mean(rowSums(abs(trials(50000, K)) &gt; 1.96) &gt; 0))\n\n\n\n\nShow the R code\nggplot(data.frame(looks = factor(looks), rate = 100 * false_alarm), aes(looks, rate)) +\n  geom_col(width = .6, fill = blue) + geom_hline(yintercept = 5, linetype = \"dashed\", colour = ink, linewidth = .4) +\n  geom_text(aes(label = paste0(formatC(rate, format = \"f\", digits = 1), \"%\")), vjust = -.6, colour = ink, size = 4.2) +\n  scale_y_continuous(labels = function(v) paste0(v, \"%\"), limits = c(0, 28)) +\n  labs(x = \"Number of looks at the data\", y = \"False alarms\") + theme_blog\n\n\n\n\n\n\n\n\nFigure 2: Chance that a useless drug is declared effective or harmful, by number of looks at the usual 5% level. The dashed line marks 5%.\n\n\n\n\n\nWith five looks the risk is 14%, not 5%. With twenty it is about one in four. This has been known since at least 1969, when Armitage, McPherson and Rowe worked out the same pattern."
+  },
+  {
+    "objectID": "posts/evidence/peeking/index.html#a-better-way-to-look",
+    "href": "posts/evidence/peeking/index.html#a-better-way-to-look",
+    "title": "Why nobody should peek at a clinical trial",
+    "section": "A better way to look",
+    "text": "A better way to look\nWe cannot simply forbid looking. If a drug is clearly saving lives, it would be wrong to keep giving patients a placebo. If it is causing harm, we must know quickly.\nThe solution is to decide the rules before the trial begins, and to demand much stronger evidence early on. One well-known rule, from O’Brien and Fleming, sets the limit at look \\(k\\) of \\(K\\) to\n\\[|z_k| \\ge c\\,\\sqrt{K/k},\\]\nwhere \\(c\\) is chosen so that the total risk of a false alarm, over all the looks together, is 5%. We can find \\(c\\) by simulation.\n\n\nShow the R code\nK &lt;- 5\nnull_trials &lt;- trials(200000, K)\nscaled  &lt;- sweep(abs(null_trials), 2, sqrt(K / (1:K)), \"/\")\nc_limit &lt;- quantile(do.call(pmax, as.data.frame(scaled)), 0.95)\nlimits  &lt;- c_limit * sqrt(K / (1:K))\n\n\n\n\n\nLook\nPatients\nLimit for z\nTwo-sided p-value needed\n\n\n\n\n\n1 | 200 | 4.58 | less than 0.0001 |\n2 | 400 | 3.24 | 0.0012 |\n3 | 600 | 2.64 | 0.0083 |\n4 | 800 | 2.29 | 0.0222 |\n5 | 1,000 | 2.05 | 0.0408 |\nAfter 200 patients, only an overwhelming result is enough. At the end, the limit is 2.05, barely stricter than the familiar 1.96."
+  },
+  {
+    "objectID": "posts/evidence/peeking/index.html#what-we-gain-and-what-it-costs",
+    "href": "posts/evidence/peeking/index.html#what-we-gain-and-what-it-costs",
+    "title": "Why nobody should peek at a clinical trial",
+    "section": "What we gain, and what it costs",
+    "text": "What we gain, and what it costs\nSuppose now that the drug really works, and that a trial of 1,000 patients with a single test would detect it 90% of the time.\n\n\nShow the R code\ndrift &lt;- qnorm(0.975) + qnorm(0.90)\nworks &lt;- trials(200000, K, drift)\n\nstop_at &lt;- function(z, limit) {                      # first look that crosses the limit\n  hit &lt;- sweep(abs(z), 2, limit, \"&gt;=\")\n  ifelse(rowSums(hit) &gt; 0, max.col(hit, ties.method = \"first\"), NA)\n}\nestimate &lt;- function(z, look) z[cbind(seq_len(nrow(z)), look)] / (drift * sqrt(look / K))   # 1 = the truth\n\nplanned  &lt;- stop_at(works, limits)\ncareless &lt;- stop_at(works, rep(1.96, K))\n\npower_planned &lt;- mean(!is.na(planned))\nmean_size     &lt;- 1000 * mean(ifelse(is.na(planned), K, planned)) / K\nearly         &lt;- which(planned &lt;= 2)\nsuccess_p     &lt;- which(!is.na(planned))\nsuccess_c     &lt;- which(!is.na(careless))\n\n\nWith the O’Brien–Fleming rule, the trial still succeeds 89% of the time. It needs only about 740 patients on average, because many trials can stop early with a clear answer. That is a remarkable bargain.\nThere is one cost that deserves to be better known. Trials that stop early tend to exaggerate. They stop precisely because the results so far look unusually good. In this simulation, trials that stopped at the first or second planned look overestimated the benefit by 83% on average.\nFortunately, the strict early limits make this uncommon: only 12% of the trials stopped so soon. Averaged over all successful trials, the exaggeration was 17% with the planned rule, and 29% with the careless one."
+  },
+  {
+    "objectID": "posts/evidence/peeking/index.html#how-it-works-in-practice",
+    "href": "posts/evidence/peeking/index.html#how-it-works-in-practice",
+    "title": "Why nobody should peek at a clinical trial",
+    "section": "How it works in practice",
+    "text": "How it works in practice\nIn large trials, the people who run the study usually do not see the results as they arrive. An independent data monitoring committee looks at them in private, using rules fixed in the protocol. Lan and DeMets later showed how to “spend” the 5% gradually, so that the timing of the looks can change without breaking the promise.\nThis is biostatistics at its best. The mathematics exists to protect two groups at the same time: the patients inside the trial, and the patients who will one day depend on its answer.\n\nThe question is not whether we may look. It is whether we decided how to look before we saw anything.\n\nNext in the series: The drug worked in phase II. Will it work in phase III?"
+  },
+  {
+    "objectID": "posts/evidence/peeking/index.html#notes",
+    "href": "posts/evidence/peeking/index.html#notes",
+    "title": "Why nobody should peek at a clinical trial",
+    "section": "Notes",
+    "text": "Notes\nThe simulations use a normal approximation with equally spaced looks. The published constant for five looks is about 2.04; the simulation gives 2.046.\nArmitage, P., McPherson, C. K., & Rowe, B. C. (1969). Repeated significance tests on accumulating data. Journal of the Royal Statistical Society, Series A, 132(2), 235–244. doi:10.2307/2343787\nLan, K. K. G., & DeMets, D. L. (1983). Discrete sequential boundaries for clinical trials. Biometrika, 70(3), 659–663. doi:10.1093/biomet/70.3.659\nO’Brien, P. C., & Fleming, T. R. (1979). A multiple testing procedure for clinical trials. Biometrics, 35(3), 549–556. doi:10.2307/2530245"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "I am an M.S. student in Applied Statistics and Data Science at the University of Dhaka. I am interested in biostatistics for medicine and public health: clinical trials and drug development, epidemiology, causal inference and Bayesian methods. I also write R packages.\nYou can see my research, packages and CV on my GitHub profile, or write to me at jadoha28@isrt.ac.bd. If you find a mistake in a post, please tell me and I will correct it."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Notes on statistics",
+    "section": "",
+    "text": "Five posts on how we learn whether a medicine helps, from a newspaper headline to modern causal inference. Each one is a little harder than the last.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEpidemiology\n\n\nPublic health\n\n\n\nOne clinical trial, three honest ways to report it, and why they sound so different.\n\n\n\n\n\n6 min\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEpidemiology\n\n\nCausal inference\n\n\n\nHow a treatment can win among every kind of patient and still lose in the total.\n\n\n\n\n\n5 min\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nClinical trials\n\n\nBiostatistics\n\n\n\nChecking the results early feels responsible. Done carelessly, it can make a useless drug look effective.\n\n\n\n\n\n7 min\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBayesian\n\n\nClinical trials\n\n\n\nA Bayesian look at the most expensive question in drug development, and why 90% power is not a 90% chance.\n\n\n\n\n\n8 min\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCausal inference\n\n\nEpidemiology\n\n\nBiostatistics\n\n\n\nTreatment changes the patient, and the patient changes the treatment. Ordinary regression cannot follow, but g-methods can.\n\n\n\n\n\n10 min\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "index.html#does-the-treatment-work",
+    "href": "index.html#does-the-treatment-work",
+    "title": "Notes on statistics",
+    "section": "",
+    "text": "Five posts on how we learn whether a medicine helps, from a newspaper headline to modern causal inference. Each one is a little harder than the last.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEpidemiology\n\n\nPublic health\n\n\n\nOne clinical trial, three honest ways to report it, and why they sound so different.\n\n\n\n\n\n6 min\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEpidemiology\n\n\nCausal inference\n\n\n\nHow a treatment can win among every kind of patient and still lose in the total.\n\n\n\n\n\n5 min\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nClinical trials\n\n\nBiostatistics\n\n\n\nChecking the results early feels responsible. Done carelessly, it can make a useless drug look effective.\n\n\n\n\n\n7 min\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBayesian\n\n\nClinical trials\n\n\n\nA Bayesian look at the most expensive question in drug development, and why 90% power is not a 90% chance.\n\n\n\n\n\n8 min\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCausal inference\n\n\nEpidemiology\n\n\nBiostatistics\n\n\n\nTreatment changes the patient, and the patient changes the treatment. Ordinary regression cannot follow, but g-methods can.\n\n\n\n\n\n10 min\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "index.html#other-notes",
+    "href": "index.html#other-notes",
+    "title": "Notes on statistics",
+    "section": "Other notes",
+    "text": "Other notes\n\n\n\n\n\n\n\n\n\n\nIs n = 30 really enough?\n\n\n\n\n\nThe most familiar rule in introductory statistics works well for some data and quietly fails for others.\n\n\n\n\n\n29 Dec 2026\n\n\n7 min\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "posts/evidence/better-in-every-group/index.html",
+    "href": "posts/evidence/better-in-every-group/index.html",
+    "title": "Better in every group, worse overall",
+    "section": "",
+    "text": "Here is a real puzzle from a British hospital. Doctors compared two treatments for kidney stones, with 350 patients in each group.\nKeyhole surgery looks better. Now separate the patients by the size of their stone.\nShow the R code\nstones &lt;- data.frame(\n  treatment = c(\"Open surgery\", \"Open surgery\", \"Keyhole surgery\", \"Keyhole surgery\"),\n  size      = c(\"Small\", \"Large\", \"Small\", \"Large\"),\n  success   = c( 81, 192, 234, 55),\n  patients  = c( 87, 263, 270, 80)\n)\nstones$rate &lt;- stones$success / stones$patients\noverall &lt;- aggregate(cbind(success, patients) ~ treatment, stones, sum)\noverall$rate &lt;- overall$success / overall$patients\nShow the R code\nd &lt;- rbind(stones[c(\"treatment\", \"size\", \"rate\")], cbind(overall[\"treatment\"], size = \"All\", overall[\"rate\"]))\nd$row &lt;- factor(d$size, c(\"All\", \"Large\", \"Small\"), c(\"All patients\", \"Large stones\", \"Small stones\"))\nparadox_plot &lt;- ggplot(d, aes(100 * rate, row)) + geom_line(aes(group = row), colour = \"#4a5f80\", linewidth = 1.2) +\n  geom_point(aes(colour = treatment), size = 5) +\n  geom_text(aes(label = paste0(round(100 * rate), \"%\")), vjust = -1.3, colour = ink, size = 4) +\n  scale_colour_manual(values = c(\"Open surgery\" = orange, \"Keyhole surgery\" = blue)) +\n  scale_x_continuous(labels = function(v) paste0(v, \"%\"), limits = c(66, 96)) + scale_y_discrete(expand = expansion(add = c(.5, .7))) +\n  labs(x = \"Treatments that succeeded\", y = NULL) + theme_blog + theme(axis.text.y = element_text(colour = ink, size = 12))\nparadox_plot\n\n\n\n\n\n\n\n\nFigure 1: Success rate by stone size, and for all patients together.\nFor small stones, open surgery did better: 93% against 87%. For large stones it also did better: 73% against 69%. Every stone is either small or large. So how can keyhole surgery win overall?"
+  },
+  {
+    "objectID": "posts/evidence/better-in-every-group/index.html#look-at-who-received-what",
+    "href": "posts/evidence/better-in-every-group/index.html#look-at-who-received-what",
+    "title": "Better in every group, worse overall",
+    "section": "Look at who received what",
+    "text": "Look at who received what\n\n\n\n\nSmall stones\nLarge stones\n\n\n\n\nOpen surgery\n87 patients\n263 patients\n\n\nKeyhole surgery\n270 patients\n80 patients\n\n\n\nOpen surgery was given mostly to patients with large stones, which are harder to treat by any method. Keyhole surgery was given mostly to the easier cases.\nThe overall figures therefore compare two things at once: two treatments, and two very different groups of patients. This is known as Simpson’s paradox. The arithmetic is not mistaken. The comparison is.\nEpidemiologists call this particular form confounding by indication: the reason a patient receives a treatment is also a reason for how well that patient does. It appears wherever doctors use good judgement, which is to say almost everywhere outside a randomised trial."
+  },
+  {
+    "objectID": "posts/evidence/better-in-every-group/index.html#making-the-comparison-fair",
+    "href": "posts/evidence/better-in-every-group/index.html#making-the-comparison-fair",
+    "title": "Better in every group, worse overall",
+    "section": "Making the comparison fair",
+    "text": "Making the comparison fair\nWe can ask a better question. What would the success rate be if all 700 patients had received open surgery, and what if they had all received keyhole surgery?\nIf stone size were the only difference between the groups, we could answer by taking the success rate within each stone size and averaging over the stone sizes of all patients:\n\\[P(\\text{success if all receive } t) = \\sum_{z} P(\\text{success} \\mid t, z)\\,P(z)\\]\nThis is called standardisation.\n\n\nShow the R code\nshare &lt;- tapply(stones$patients, stones$size, sum) / sum(stones$patients)\n\nstandardised &lt;- sapply(split(stones, stones$treatment), function(g)\n  sum(g$rate * share[g$size]))\n\nvariance &lt;- sapply(split(stones, stones$treatment), function(g)\n  sum(share[g$size]^2 * g$rate * (1 - g$rate) / g$patients))\n\ndifference &lt;- standardised[[\"Open surgery\"]] - standardised[[\"Keyhole surgery\"]]\ninterval   &lt;- difference + c(-1, 1) * 1.96 * sqrt(sum(variance))\n\n\n\n\n\n\nRaw\nStandardised\n\n\n\n\nOpen surgery\n78.0%\n83.3%\n\n\nKeyhole surgery\n82.6%\n77.9%\n\n\n\nThe order is reversed. Open surgery is now ahead by 5.4 percentage points.\nWe should not celebrate too soon. The 95% confidence interval runs from −1.2 to 11.9 points, so these data do not settle which treatment is better. They do show that the first answer could not be trusted."
+  },
+  {
+    "objectID": "posts/evidence/better-in-every-group/index.html#should-we-always-split-the-data",
+    "href": "posts/evidence/better-in-every-group/index.html#should-we-always-split-the-data",
+    "title": "Better in every group, worse overall",
+    "section": "Should we always split the data?",
+    "text": "Should we always split the data?\nIt is tempting to conclude that the smaller groups always tell the truth. They do not.\nStone size is known before treatment, and it affects both the choice of treatment and the result. That is why we should adjust for it. Suppose instead we split patients by blood loss during surgery. Blood loss is a consequence of the treatment. Adjusting for it could hide part of the very effect we want to measure.\nThe numbers alone cannot tell us which case we are in. A table with stone size and a table with blood loss could look identical. The difference lies in how the data came to exist, and we learn that from doctors and from the design of the study, not from software."
+  },
+  {
+    "objectID": "posts/evidence/better-in-every-group/index.html#why-this-matters-beyond-kidney-stones",
+    "href": "posts/evidence/better-in-every-group/index.html#why-this-matters-beyond-kidney-stones",
+    "title": "Better in every group, worse overall",
+    "section": "Why this matters beyond kidney stones",
+    "text": "Why this matters beyond kidney stones\nCompanies and regulators increasingly study medicines using hospital records and insurance claims, often called real-world evidence. In such data nobody tossed a coin to decide who was treated. Sicker patients may receive the newer drug, or the older one, for reasons that never reach the database.\nStandardisation can correct for the differences we measured. It can do nothing about the ones we did not. Randomisation is so valuable because it balances both, on average, without needing to know what they are.\n\nBefore asking which treatment did better, ask who was given each one, and why.\n\nNext in the series: Why nobody should peek at a clinical trial"
+  },
+  {
+    "objectID": "posts/evidence/better-in-every-group/index.html#notes",
+    "href": "posts/evidence/better-in-every-group/index.html#notes",
+    "title": "Better in every group, worse overall",
+    "section": "Notes",
+    "text": "Notes\nThe interval treats the shares of small and large stones as fixed. The original study also included other treatments, which are left out here.\nCharig, C. R., Webb, D. R., Payne, S. R., & Wickham, J. E. (1986). Comparison of treatment of renal calculi by open surgery, percutaneous nephrolithotomy, and extracorporeal shockwave lithotripsy. BMJ, 292(6524), 879–882. doi:10.1136/bmj.292.6524.879\nJulious, S. A., & Mullee, M. A. (1994). Confounding and Simpson’s paradox. BMJ, 309(6967), 1480–1481. doi:10.1136/bmj.309.6967.1480"
+  },
+  {
+    "objectID": "posts/evidence/phase-three/index.html",
+    "href": "posts/evidence/phase-three/index.html",
+    "title": "The drug worked in phase II. Will it work in phase III?",
+    "section": "",
+    "text": "Before a new medicine reaches patients, it usually passes through a small phase II trial and then a large phase III trial. The step between them is one of the most expensive decisions a pharmaceutical company makes.\nSuppose a phase II trial gives this result. (The numbers are invented for this post.)\nThe team plans a phase III trial with 90% power. Someone says, “So we have a 90% chance of success.” Do we?"
+  },
+  {
+    "objectID": "posts/evidence/phase-three/index.html#what-we-know-after-phase-ii",
+    "href": "posts/evidence/phase-three/index.html#what-we-know-after-phase-ii",
+    "title": "The drug worked in phase II. Will it work in phase III?",
+    "section": "What we know after phase II",
+    "text": "What we know after phase II\nWe will measure the effect with the log odds ratio, written \\(\\theta\\). Zero means the drug is no better than standard care, and positive values favour the drug.\n\n\nShow the R code\nestimate &lt;- log((24 / 16) / (16 / 24))\nse       &lt;- sqrt(1/24 + 1/16 + 1/16 + 1/24)\n\n\nThe estimated odds ratio is 2.25, but 80 patients cannot tell us this precisely. The 95% confidence interval runs from 0.92 to 5.50, so even “no effect” has not been excluded.\nA Bayesian analysis describes this uncertainty as a distribution. We begin with a prior, which says what we believed before the trial, and combine it with the data to obtain a posterior. When both are normal, the result is a weighted average, and each part counts according to its precision:\n\\[\\theta \\mid \\text{data} \\sim N\\!\\left(\\frac{m_0/s_0^2 + \\hat\\theta/s^2}{1/s_0^2 + 1/s^2},\\; \\frac{1}{1/s_0^2 + 1/s^2}\\right)\\]\nHere \\(m_0\\) and \\(s_0\\) are the mean and standard deviation of the prior, and \\(\\hat\\theta\\) and \\(s\\) are the estimate and its standard error."
+  },
+  {
+    "objectID": "posts/evidence/phase-three/index.html#two-honest-starting-points",
+    "href": "posts/evidence/phase-three/index.html#two-honest-starting-points",
+    "title": "The drug worked in phase II. Will it work in phase III?",
+    "section": "Two honest starting points",
+    "text": "Two honest starting points\n\nAn open prior. We claim to know nothing, and let the data speak alone.\nA sceptical prior. Many promising drugs fail, so we begin at “no effect” and allow only a 5% chance that the odds ratio is above 2. Spiegelhalter, Freedman and Parmar recommended priors of this kind for clinical trials.\n\n\n\nShow the R code\nupdate &lt;- function(m0, s0) {\n  v &lt;- 1 / (1 / s0^2 + 1 / se^2)\n  c(mean = v * (m0 / s0^2 + estimate / se^2), sd = sqrt(v))\n}\nsceptic_sd &lt;- log(2) / qnorm(0.95)\n\nopen      &lt;- c(mean = estimate, sd = se)\nsceptical &lt;- update(0, sceptic_sd)\n\nchance_better &lt;- function(p) pnorm(p[[\"mean\"]] / p[[\"sd\"]])\n\n\n\n\nShow the R code\nx &lt;- seq(-0.9, 2.3, length.out = 400)\ncurves &lt;- rbind(data.frame(x, y = dnorm(x, open[1], open[2]), prior = \"Open prior\"),\n                data.frame(x, y = dnorm(x, sceptical[1], sceptical[2]), prior = \"Sceptical prior\"))\nposterior_plot &lt;- ggplot(curves, aes(x, y, colour = prior, fill = prior)) + geom_area(alpha = .22, position = \"identity\", linewidth = 1.1) +\n  geom_vline(xintercept = 0, linetype = \"dashed\", colour = ink, linewidth = .4) +\n  scale_colour_manual(values = c(\"Open prior\" = blue, \"Sceptical prior\" = orange)) + scale_fill_manual(values = c(\"Open prior\" = blue, \"Sceptical prior\" = orange)) +\n  scale_x_continuous(breaks = log(c(.5, 1, 2, 4, 8)), labels = c(\"0.5\", \"1\", \"2\", \"4\", \"8\")) +\n  labs(x = \"Odds ratio (log scale; above 1 favours the drug)\", y = NULL) + theme_blog + theme(axis.text.y = element_blank(), panel.grid.major.y = element_blank())\nposterior_plot\n\n\n\n\n\n\n\n\nFigure 1: What we believe about the drug after phase II, from the two starting points. The dashed line marks no effect.\n\n\n\n\n\nWith the open prior, the probability that the drug is better is 96%. With the sceptical prior it is 89%, and the most likely odds ratio falls from 2.25 to 1.45.\nBoth readers saw the same data. They disagree because they began in different places, and the method makes that disagreement visible instead of hiding it."
+  },
+  {
+    "objectID": "posts/evidence/phase-three/index.html#why-90-power-is-not-a-90-chance",
+    "href": "posts/evidence/phase-three/index.html#why-90-power-is-not-a-90-chance",
+    "title": "The drug worked in phase II. Will it work in phase III?",
+    "section": "Why 90% power is not a 90% chance",
+    "text": "Why 90% power is not a 90% chance\nA power calculation answers this question: if the true effect is exactly what we assume, how often will the trial succeed? With an odds ratio of exactly 2.25, we need this many patients:\n\n\nShow the R code\nse3 &lt;- function(n) sqrt(2 * (1 / (0.6 * n) + 1 / (0.4 * n)))   # standard error with n patients per arm\n\nn &lt;- ceiling((qnorm(0.975) + qnorm(0.90))^2 * 2 * (1 / 0.6 + 1 / 0.4) / estimate^2)\npower &lt;- pnorm(estimate / se3(n) - 1.96)\n\n\nThat gives 134 patients in each group. But we do not know that the odds ratio is 2.25. We have a whole distribution of possible values, and some of them are close to zero.\nThe honest calculation averages the power over everything we believe about \\(\\theta\\):\n\\[\\text{assurance} = \\int \\text{power}(\\theta)\\; p(\\theta \\mid \\text{phase II})\\, d\\theta\\]\nO’Hagan, Stevens and Campbell called this assurance. With normal distributions it has a simple formula.\n\n\nShow the R code\nassurance &lt;- function(p, n)\n  pnorm((p[[\"mean\"]] - 1.96 * se3(n)) / sqrt(se3(n)^2 + p[[\"sd\"]]^2))\n\n\n\n\n\n\nChance that phase III succeeds\n\n\n\n\nPower, if the effect is exactly as estimated\n90%\n\n\nAssurance, open prior\n73%\n\n\nAssurance, sceptical prior\n39%\n\n\n\nThe “90% chance” is really somewhere between 39% and 73%. Nothing about the drug has changed. We have only stopped pretending to know something that we do not."
+  },
+  {
+    "objectID": "posts/evidence/phase-three/index.html#can-a-bigger-trial-fix-this",
+    "href": "posts/evidence/phase-three/index.html#can-a-bigger-trial-fix-this",
+    "title": "The drug worked in phase II. Will it work in phase III?",
+    "section": "Can a bigger trial fix this?",
+    "text": "Can a bigger trial fix this?\n\n\nShow the R code\nsizes &lt;- seq(20, 1000, 5)\nlines &lt;- rbind(data.frame(n = sizes, y = pnorm(estimate / se3(sizes) - 1.96), what = \"Power\"),\n               data.frame(n = sizes, y = assurance(open, sizes), what = \"Assurance, open prior\"),\n               data.frame(n = sizes, y = assurance(sceptical, sizes), what = \"Assurance, sceptical prior\"))\nlines$what &lt;- factor(lines$what, unique(lines$what))\nggplot(lines, aes(n, 100 * y, colour = what)) + geom_vline(xintercept = n, colour = \"#4a5f80\") + geom_line(linewidth = 1.2) +\n  annotate(\"text\", x = n + 14, y = 6, label = paste(n, \"per group\"), hjust = 0, colour = mut, size = 4) +\n  scale_colour_manual(values = c(\"Power\" = mut, \"Assurance, open prior\" = blue, \"Assurance, sceptical prior\" = orange)) +\n  scale_y_continuous(labels = function(v) paste0(v, \"%\"), limits = c(0, 100)) + labs(x = \"Patients in each group\", y = \"Chance of success\") + theme_blog\n\n\n\n\n\n\n\n\nFigure 2: Chance of a successful phase III trial by its size. Power assumes the effect is known exactly. Assurance does not.\n\n\n\n\n\nOnly up to a point. Power climbs towards 100%, because it takes the effect for granted. Assurance cannot rise above the probability that the drug works at all: 96% with the open prior and 89% with the sceptical one. No number of patients can rescue a drug that does nothing.\nThis changes the conversation. If assurance is low, the best next step may not be a larger phase III trial. It may be a second, modest phase II trial that tells us whether to continue."
+  },
+  {
+    "objectID": "posts/evidence/phase-three/index.html#a-word-of-caution",
+    "href": "posts/evidence/phase-three/index.html#a-word-of-caution",
+    "title": "The drug worked in phase II. Will it work in phase III?",
+    "section": "A word of caution",
+    "text": "A word of caution\nPriors are powerful, so they should be chosen and written down before the data are seen, and the results should be shown for more than one of them. A prior selected afterwards to give a pleasing answer is no better than a p-value selected in the same way.\nThere is a further reason for care. Drugs reach phase III because their phase II results looked good, so those results tend to be too optimistic. The previous post showed the same effect in trials that stop early. A sceptical prior is one sensible correction.\n\nPower tells us what would happen if we were right. Assurance also asks how likely we are to be right.\n\nNext in the series: When adjusting is wrong, and not adjusting is wrong too"
+  },
+  {
+    "objectID": "posts/evidence/phase-three/index.html#notes",
+    "href": "posts/evidence/phase-three/index.html#notes",
+    "title": "The drug worked in phase II. Will it work in phase III?",
+    "section": "Notes",
+    "text": "Notes\nSuccess means that the drug is better with a two-sided p-value below 0.05. The standard errors use a normal approximation with response rates of 60% and 40%. A separate simulation of the open prior with exact binomial data gave the same 73%.\nO’Hagan, A., Stevens, J. W., & Campbell, M. J. (2005). Assurance in clinical trial design. Pharmaceutical Statistics, 4(3), 187–201. doi:10.1002/pst.175\nSpiegelhalter, D. J., Freedman, L. S., & Parmar, M. K. B. (1994). Bayesian approaches to randomized trials. Journal of the Royal Statistical Society, Series A, 157(3), 357–416. doi:10.2307/2983527"
+  },
+  {
+    "objectID": "posts/evidence/time-varying/index.html",
+    "href": "posts/evidence/time-varying/index.html",
+    "title": "When adjusting is wrong, and not adjusting is wrong too",
+    "section": "",
+    "text": "In the second post of this series, adjusting for stone size corrected a misleading comparison. I also gave a warning: do not adjust for something the treatment has changed.\nWhat if one variable is both? What if we must adjust for it, and must not?\nThis is not a strange exception. It happens whenever a treatment continues over time and doctors respond to how the patient is doing."
+  },
+  {
+    "objectID": "posts/evidence/time-varying/index.html#two-visits-to-the-clinic",
+    "href": "posts/evidence/time-varying/index.html#two-visits-to-the-clinic",
+    "title": "When adjusting is wrong, and not adjusting is wrong too",
+    "section": "Two visits to the clinic",
+    "text": "Two visits to the clinic\nPatients with a long-term illness visit a clinic twice. At each visit the doctor measures how severe the illness is and decides whether to give a drug. Later we record a symptom score, where lower is better.\n\n\nShow the R code\nnode &lt;- data.frame(x = c(0, 1.5, 3.3, 4.8, 6.9, 3.3), y = c(1, 0, 1, 0, .5, 2.1),\n                   label = c(\"Severity 1\", \"Drug 1\", \"Severity 2\", \"Drug 2\", \"Symptoms\", \"Frailty (unmeasured)\"), kind = c(\"s\", \"d\", \"s\", \"d\", \"o\", \"u\"))\narrow_between &lt;- function(a, b, trim = c(.5, .55)) { d &lt;- node[c(a, b), ]; dx &lt;- diff(d$x); dy &lt;- diff(d$y); len &lt;- sqrt((dx * .8)^2 + (dy * 1.6)^2)\n  data.frame(x = d$x[1] + dx * trim[1] / len, y = d$y[1] + dy * trim[1] / len, xend = d$x[2] - dx * trim[2] / len, yend = d$y[2] - dy * trim[2] / len, hidden = a == 6) }\nedges &lt;- do.call(rbind, Map(arrow_between, c(1, 1, 2, 2, 3, 3, 4, 6, 6, 6), c(2, 3, 3, 4, 4, 5, 5, 1, 3, 5)))\nbottom &lt;- data.frame(x = 1.5, y = -.28, xend = 6.8, yend = .22)\nggplot() + geom_segment(data = edges, aes(x, y, xend = xend, yend = yend, linetype = hidden), colour = mut, linewidth = .7, arrow = arrow(length = unit(8, \"pt\"), type = \"closed\")) +\n  geom_curve(data = bottom, aes(x, y, xend = xend, yend = yend), curvature = .22, colour = mut, linewidth = .7, arrow = arrow(length = unit(8, \"pt\"), type = \"closed\")) +\n  geom_label(data = node, aes(x, y, label = label, fill = kind), colour = \"#ffffff\", size = 4.2, label.padding = unit(7, \"pt\"), label.size = 0) +\n  scale_fill_manual(values = c(s = \"#b8480f\", d = \"#1b64be\", o = \"#33475f\", u = \"#24344d\")) + scale_linetype_manual(values = c(\"solid\", \"22\")) +\n  coord_cartesian(xlim = c(-.5, 7.5), ylim = c(-.85, 2.4)) + theme_blog + theme(axis.text = element_blank(), axis.title = element_blank(), panel.grid.major.y = element_blank(), legend.position = \"none\")\n\n\n\n\n\n\n\n\nFigure 1: The story as a diagram. An arrow means “affects”. Frailty is never measured.\n\n\n\n\n\nLook at Severity 2. It has two roles.\n\nIt is a confounder: sicker patients are more likely to receive the drug at visit 2, and they also end with worse symptoms. We must adjust for it.\nIt is a result of treatment: the drug at visit 1 lowers it, and that is part of how the drug helps. We must not adjust for it.\n\nThis is called treatment–confounder feedback."
+  },
+  {
+    "objectID": "posts/evidence/time-varying/index.html#a-world-where-we-know-the-truth",
+    "href": "posts/evidence/time-varying/index.html#a-world-where-we-know-the-truth",
+    "title": "When adjusting is wrong, and not adjusting is wrong too",
+    "section": "A world where we know the truth",
+    "text": "A world where we know the truth\nReal data never tell us the right answer, so we build a world in which we know it.\n\n\nShow the R code\nclinic &lt;- function(n) {\n  frailty   &lt;- rnorm(n)                                       # never seen by the analyst\n  severity1 &lt;- frailty + rnorm(n)\n  drug1     &lt;- rbinom(n, 1, plogis(0.5 * severity1))          # sicker patients are treated more\n  severity2 &lt;- 0.5 * severity1 + 0.6 * frailty - 1 * drug1 + rnorm(n)\n  drug2     &lt;- rbinom(n, 1, plogis(0.1 + 0.6 * severity2 + 0.6 * drug1))\n  symptoms  &lt;- 10 + severity2 + 1.5 * frailty - drug1 - drug2 + rnorm(n)\n  data.frame(severity1, drug1, severity2, drug2, symptoms)\n}\n\n\nWe want to compare two plans: everyone takes the drug at both visits, or nobody ever takes it. From the code we can read the true effect:\n\nDrug 1 lowers symptoms by 1 directly, and by another 1 through Severity 2.\nDrug 2 lowers symptoms by 1.\n\nSo the truth is −3 points. Can we recover it from the data alone?"
+  },
+  {
+    "objectID": "posts/evidence/time-varying/index.html#two-ordinary-analyses",
+    "href": "posts/evidence/time-varying/index.html#two-ordinary-analyses",
+    "title": "When adjusting is wrong, and not adjusting is wrong too",
+    "section": "Two ordinary analyses",
+    "text": "Two ordinary analyses\nDo not adjust. Regress symptoms on the two drug variables.\nAdjust for everything measured. Add both severity scores to the regression. Many of us would do this without a second thought."
+  },
+  {
+    "objectID": "posts/evidence/time-varying/index.html#two-g-methods",
+    "href": "posts/evidence/time-varying/index.html#two-g-methods",
+    "title": "When adjusting is wrong, and not adjusting is wrong too",
+    "section": "Two g-methods",
+    "text": "Two g-methods\nJames Robins and colleagues developed methods made for this problem.\nInverse probability weighting. Instead of adding severity to the model for symptoms, we use it to weight the patients. For each person we ask how likely their actual treatments were, given their history. Someone who received an unlikely treatment counts for more, because they also represent similar patients who were treated differently. The stabilised weight is\n\\[w_i = \\prod_{k=1}^{2} \\frac{P(A_k \\mid A_{k-1})}{P(A_k \\mid A_{k-1}, L_1, \\dots, L_k)}\\]\nwhere \\(A_k\\) is the drug and \\(L_k\\) the severity at visit \\(k\\). In the weighted group, severity no longer predicts treatment, so a simple regression is enough. This is a marginal structural model.\nThe g-formula. We model how severity evolves, then use the models to predict what would happen if everyone followed each plan:\n\\[E[Y^{a_1, a_2}] = \\sum_{l_1, l_2} E[Y \\mid a_1, a_2, l_1, l_2]\\; P(l_2 \\mid l_1, a_1)\\; P(l_1)\\]\nCompare this with standardisation in the second post. It is the same idea, applied one visit at a time.\n\n\nShow the R code\nfour_answers &lt;- function(d) {\n  both &lt;- function(fit) sum(coef(fit)[c(\"drug1\", \"drug2\")])\n\n  # Inverse probability weights\n  seen  &lt;- function(a, p) ifelse(a == 1, p, 1 - p)\n  p1    &lt;- fitted(glm(drug1 ~ severity1, binomial, d))\n  p2    &lt;- fitted(glm(drug2 ~ severity1 + drug1 + severity2, binomial, d))\n  top2  &lt;- fitted(glm(drug2 ~ drug1, binomial, d))\n  d$w   &lt;- seen(d$drug1, mean(d$drug1)) * seen(d$drug2, top2) /\n           (seen(d$drug1, p1) * seen(d$drug2, p2))\n\n  # g-formula\n  model_severity &lt;- lm(severity2 ~ severity1 + drug1, d)\n  model_symptoms &lt;- lm(symptoms ~ severity1 + drug1 + severity2 + drug2, d)\n  plan &lt;- function(a) {\n    new &lt;- transform(d, drug1 = a, drug2 = a)\n    new$severity2 &lt;- predict(model_severity, new)\n    mean(predict(model_symptoms, new))\n  }\n\n  c(\"Not adjusted\"            = both(lm(symptoms ~ drug1 + drug2, d)),\n    \"Adjusted for severity\"   = both(model_symptoms),\n    \"Weighting\"               = both(lm(symptoms ~ drug1 + drug2, d, weights = w)),\n    \"g-formula\"               = plan(1) - plan(0))\n}\n\nset.seed(2026)\nanswers &lt;- t(replicate(300, four_answers(clinic(2000))))"
+  },
+  {
+    "objectID": "posts/evidence/time-varying/index.html#the-answers",
+    "href": "posts/evidence/time-varying/index.html#the-answers",
+    "title": "When adjusting is wrong, and not adjusting is wrong too",
+    "section": "The answers",
+    "text": "The answers\n\n\nShow the R code\na &lt;- data.frame(method = factor(colnames(answers), rev(colnames(answers))), mean = colMeans(answers),\n                lo = apply(answers, 2, quantile, .025), hi = apply(answers, 2, quantile, .975), good = c(FALSE, FALSE, TRUE, TRUE))\nanswers_plot &lt;- ggplot(a, aes(mean, method, colour = good)) + geom_vline(xintercept = -3, linetype = \"dashed\", colour = ink, linewidth = .5) +\n  geom_segment(aes(x = lo, xend = hi, yend = method), linewidth = 1.6) + geom_point(size = 4.5) +\n  geom_text(aes(x = hi + .12, label = num(mean, 1)), hjust = 0, colour = ink, size = 4.2) +\n  scale_colour_manual(values = c(orange, blue)) + scale_x_continuous(limits = c(-3.9, .9), breaks = -4:1, labels = function(v) sub(\"-\", \"\\u2212\", v)) +\n  scale_y_discrete(expand = expansion(add = c(.5, .75))) + labs(x = \"Change in symptom score (lower is better)\", y = NULL) +\n  theme_blog + theme(legend.position = \"none\", axis.text.y = element_text(colour = ink, size = 12))\nanswers_plot\n\n\n\n\n\n\n\n\nFigure 2: Estimated effect of always taking the drug, compared with never, in 300 simulated studies of 2,000 patients. Dots are averages and bars hold 95% of the studies. The dashed line is the truth.\n\n\n\n\n\nWithout adjustment, the average estimate is 0.2. A drug that helps a great deal appears to do nothing, because it was given to the patients who were already doing badly.\nWith the usual adjustment, it is −1.6, only about half of the true benefit. Holding Severity 2 fixed removes the part of the first treatment that works through it. It also creates a subtler problem. Among patients with the same Severity 2, those who took the drug earlier tend to be frailer, since they reached that level in spite of treatment. The comparison is now tilted by something we never measured.\nWeighting and the g-formula are both centred on the truth. Frailty was never measured, and yet they succeed, because severity carried all the information about frailty that the doctors used."
+  },
+  {
+    "objectID": "posts/evidence/time-varying/index.html#nothing-is-free",
+    "href": "posts/evidence/time-varying/index.html#nothing-is-free",
+    "title": "When adjusting is wrong, and not adjusting is wrong too",
+    "section": "Nothing is free",
+    "text": "Nothing is free\nThese methods replace one kind of assumption with another, and the assumptions deserve to be stated openly.\n\nNo unmeasured confounding at each visit. Everything that affects both the treatment decision and the outcome must be recorded. Here that was true by construction. In real life it is a claim to be defended.\nPositivity. Every kind of patient must have some chance of receiving each treatment. When some treatments are nearly impossible, a few people receive enormous weights. That is why weighting is less precise here, with a standard deviation of 0.30 against 0.12 for the g-formula.\nConsistency. “Taking the drug” must mean the same thing for everyone.\nCorrect models. Weighting relies on the model for treatment, and the g-formula on the models for severity and symptoms. Both were correct here because we built the world ourselves. With real data, it is wise to use both and to worry if they disagree."
+  },
+  {
+    "objectID": "posts/evidence/time-varying/index.html#where-this-leads",
+    "href": "posts/evidence/time-varying/index.html#where-this-leads",
+    "title": "When adjusting is wrong, and not adjusting is wrong too",
+    "section": "Where this leads",
+    "text": "Where this leads\nThis is why careful studies of real-world data increasingly begin by writing down the randomised trial they wish they could run: who would be eligible, which treatment plans are compared, and when the clock starts. Hernán and Robins call this emulating a target trial. The statistics come afterwards.\nIt is also a fitting end to this series. We began by asking “31% of what?” and have arrived at a harder version of the same request: say precisely what you are comparing. Most of the difficulty in medical statistics, and most of its beauty, lies in taking that request seriously.\n\nRegression answers the question we typed. Causal inference begins by asking whether it was the question we meant.\n\nStart the series again: A drug cuts risk by 31%. 31% of what?"
+  },
+  {
+    "objectID": "posts/evidence/time-varying/index.html#notes",
+    "href": "posts/evidence/time-varying/index.html#notes",
+    "title": "When adjusting is wrong, and not adjusting is wrong too",
+    "section": "Notes",
+    "text": "Notes\nAll data here are simulated. In a real analysis, the uncertainty of the weighted estimate should come from a robust variance or a bootstrap.\nHernán, M. A., & Robins, J. M. (2016). Using big data to emulate a target trial when a randomized trial is not available. American Journal of Epidemiology, 183(8), 758–764. doi:10.1093/aje/kwv254\nRobins, J. M., Hernán, M. A., & Brumback, B. (2000). Marginal structural models and causal inference in epidemiology. Epidemiology, 11(5), 550–560. doi:10.1097/00001648-200009000-00011"
   }
 ]

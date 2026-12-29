@@ -3,6 +3,10 @@
     "listing": "/index.html",
     "items": [
       "/posts/evidence/relative-risk/index.html",
+      "/posts/evidence/better-in-every-group/index.html",
+      "/posts/evidence/peeking/index.html",
+      "/posts/evidence/phase-three/index.html",
+      "/posts/evidence/time-varying/index.html",
       "/posts/is-30-enough/index.html"
     ]
   }

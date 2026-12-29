@@ -24,7 +24,7 @@ title-block-banner: false
 
 ## Does the treatment work?
 
-A series on how we learn whether a medicine helps, from a newspaper headline to modern causal inference. Each post is a little harder than the last.
+Five posts on how we learn whether a medicine helps, from a newspaper headline to modern causal inference. Each one is a little harder than the last.
 
 ::: {#evidence}
 :::
