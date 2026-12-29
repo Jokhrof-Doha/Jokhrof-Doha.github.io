@@ -151,7 +151,7 @@
     "href": "cv.html#education",
     "title": "Curriculum vitae",
     "section": "Education",
-    "text": "Education\n\n2026 to present\n\nM.S. in Applied Statistics and Data Science, IASDS, University of Dhaka\nCoursework: causal inference, longitudinal and clustered data analysis, Bayesian methods, spatial statistics, statistical computing, survey sampling\n\n2022 to 2026\n\nB.Sc. in Applied Statistics, IASDS, University of Dhaka. CGPA 3.69/4.00\nCoursework: statistical inference, linear regression, generalized linear models, multivariate statistics, sampling methods, design and analysis of experiments, time series, lifetime data analysis, econometric methods, probability and stochastic processes, epidemiology, demography, research methodology, industrial statistics and operations research, and 11 courses in statistical computing\n\n2019 to 2021\n\nHigher Secondary Certificate, Govt. Rajendra College, Faridpur. GPA 5.00/5.00\n\n2012 to 2019\n\nSecondary School Certificate, Faridpur Zilla School, Faridpur. GPA 5.00/5.00"
+    "text": "Education\n\n2026 to present\n\nM.S. in Applied Statistics and Data Science, IASDS, University of Dhaka\nCoursework: causal inference, longitudinal and clustered data analysis, Bayesian methods, spatial statistics, statistical computing, survey sampling\n\n2022 to 2026\n\nB.Sc. in Applied Statistics, IASDS (formerly ISRT), University of Dhaka. CGPA 3.69/4.00\nSelected coursework: statistical inference, linear regression, generalized linear models, multivariate statistics, lifetime data analysis, probability and stochastic processes, sampling methods, design and analysis of experiments, time series, econometric methods, epidemiology, demography, and eleven courses in statistical computing\n\n2019 to 2021\n\nHigher Secondary Certificate, Government Rajendra College, Faridpur. GPA 5.00/5.00\n\n2012 to 2019\n\nSecondary School Certificate, Faridpur Zilla School, Faridpur. GPA 5.00/5.00"
   },
   {
     "objectID": "cv.html#research",
@@ -172,7 +172,7 @@
     "href": "cv.html#skills",
     "title": "Curriculum vitae",
     "section": "Skills",
-    "text": "Skills\n\nProficient\n\nR, Stata, R Markdown, Microsoft Office\n\nIntermediate\n\nC, LaTeX\n\nBeginner\n\nPython, SPSS\n\nLanguages\n\nBengali and English, both proficient"
+    "text": "Skills\n\nMethods\n\nSurvey-weighted analysis, generalized linear and additive models, Bayesian hierarchical and spatial models, cluster analysis, maximum likelihood, Monte Carlo simulation\n\nProficient\n\nR (survey, mgcv, INLA, sf, ggplot2, Shiny, package development), R Markdown, Stata, LaTeX, Microsoft Office\n\nIntermediate\n\nC\n\nBasic\n\nPython, SPSS\n\nLanguages\n\nBengali and English, proficient in both"
   },
   {
     "objectID": "blog.html",
@@ -446,5 +446,33 @@
     "title": "When adjusting is wrong, and not adjusting is wrong too",
     "section": "Notes",
     "text": "Notes\nAll data here are simulated. In a real analysis, the uncertainty of the weighted estimate should come from a robust variance or a bootstrap.\nHernán, M. A., & Robins, J. M. (2016). Using big data to emulate a target trial when a randomized trial is not available. American Journal of Epidemiology, 183(8), 758–764. doi:10.1093/aje/kwv254\nRobins, J. M., Hernán, M. A., & Brumback, B. (2000). Marginal structural models and causal inference in epidemiology. Epidemiology, 11(5), 550–560. doi:10.1097/00001648-200009000-00011"
+  },
+  {
+    "objectID": "cv.html#research-interests",
+    "href": "cv.html#research-interests",
+    "title": "Curriculum vitae",
+    "section": "Research interests",
+    "text": "Research interests\nBiostatistics for medicine and public health: clinical trials and drug development, epidemiology, causal inference and Bayesian methods. My research so far uses national survey data and spatial models to study how health behaviour and basic services vary across Bangladesh."
+  },
+  {
+    "objectID": "cv.html#research-experience",
+    "href": "cv.html#research-experience",
+    "title": "Curriculum vitae",
+    "section": "Research experience",
+    "text": "Research experience\n\n2026\n\nModern contraceptive use in Bangladesh, first author, with three co-authors\nStudied 52,313 currently married women in MICS 2025 with survey-weighted logistic regression, generalized additive models and Bayesian structured additive regression, using BYM2 spatial effects and second-order random walks fitted with INLA. Identified 18 districts with lower and 19 with higher adjusted odds of use than expected.\n\nMarch 2026\n\nDistrict-level WASH vulnerability in Bangladesh, B.S. project supervised by Nasrin Lipi, Assistant Professor, ISRT\nBuilt indicators of water, sanitation and hygiene for 64 districts from MICS 2019, compared Ward’s method, K-means and fuzzy C-means, and mapped 28 vulnerable, 33 relatively secure and 3 transitional districts."
+  },
+  {
+    "objectID": "cv.html#presentations",
+    "href": "cv.html#presentations",
+    "title": "Curriculum vitae",
+    "section": "Presentations",
+    "text": "Presentations\n\nDecember 2026\n\nDoha, J. A., Ridika, A. A., Alam, S., & Pranto, M. M. H. (2026). Nonlinear age effects and district variation in modern contraceptive use in Bangladesh: Bayesian structured additive regression of MICS 2025\nOral presentation, paper 286, 2nd International Conference of Physical Sciences (ICPS 2026), SUST, Sylhet, 10–12 December 2026. Abstract published in the abstract book, p. 569. Slides\n\nJanuary 2024\n\nDynamic plots in R, group talk, R Programming Fest, ISRT"
+  },
+  {
+    "objectID": "cv.html#statistical-software",
+    "href": "cv.html#statistical-software",
+    "title": "Curriculum vitae",
+    "section": "Statistical software",
+    "text": "Statistical software\n\n2026\n\nStatDeriveR, R package on CRAN, author and maintainer\nDerives the distributions of transformed variables and order statistics step by step, and checks each result by Monte Carlo simulation. doi:10.32614/CRAN.package.StatDeriveR\n\nIn development\n\nsmartoptimr, R package for maximum likelihood with symbolic gradients and Hessians\n\nFebruary 2026\n\nStatSolve, web app in Python and Flask with 17 calculators for undergraduate statistics\n\n2026\n\nWeather dashboard, web app in R and Shiny"
   }
 ]

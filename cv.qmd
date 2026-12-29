@@ -9,6 +9,10 @@ body-classes: wide cv
 <p class="actions"><a class="button" href="cv/Jokhrof_Ahmed_Doha_CV.pdf">Download the PDF</a> <a href="mailto:jadoha28@isrt.ac.bd">jadoha28@isrt.ac.bd</a> <a href="https://www.linkedin.com/in/jokhrof-ahmed-doha-b8614b261/">LinkedIn</a> <a href="https://github.com/Jokhrof-Doha">GitHub</a></p>
 ```
 
+## Research interests
+
+Biostatistics for medicine and public health: clinical trials and drug development, epidemiology, causal inference and Bayesian methods. My research so far uses national survey data and spatial models to study how health behaviour and basic services vary across Bangladesh.
+
 ## Education
 
 2026 to present
@@ -17,51 +21,67 @@ body-classes: wide cv
     Coursework: causal inference, longitudinal and clustered data analysis, Bayesian methods, spatial statistics, statistical computing, survey sampling
 
 2022 to 2026
-: **B.Sc. in Applied Statistics**, IASDS, University of Dhaka. CGPA 3.69/4.00
+: **B.Sc. in Applied Statistics**, IASDS (formerly ISRT), University of Dhaka. CGPA 3.69/4.00
 
-    Coursework: statistical inference, linear regression, generalized linear models, multivariate statistics, sampling methods, design and analysis of experiments, time series, lifetime data analysis, econometric methods, probability and stochastic processes, epidemiology, demography, research methodology, industrial statistics and operations research, and 11 courses in statistical computing
+    Selected coursework: statistical inference, linear regression, generalized linear models, multivariate statistics, lifetime data analysis, probability and stochastic processes, sampling methods, design and analysis of experiments, time series, econometric methods, epidemiology, demography, and eleven courses in statistical computing
 
 2019 to 2021
-: **Higher Secondary Certificate**, Govt. Rajendra College, Faridpur. GPA 5.00/5.00
+: **Higher Secondary Certificate**, Government Rajendra College, Faridpur. GPA 5.00/5.00
 
 2012 to 2019
 : **Secondary School Certificate**, Faridpur Zilla School, Faridpur. GPA 5.00/5.00
 
-## Research
-
-December 2026
-: **[Nonlinear age effects and district variation in modern contraceptive use in Bangladesh](research.html#contraceptive-use)**
-
-    Oral presentation, 2nd International Conference of Physical Sciences (ICPS 2026), SUST, Sylhet. With A. A. Ridika, S. Alam and M. M. H. Pranto
-
-March 2026
-: **[District-level WASH vulnerability typology in Bangladesh](research.html#wash)**
-
-    B.S. project using MICS 2019, supervised by Nasrin Lipi, Assistant Professor, ISRT
-
-## Software
+## Research experience
 
 2026
-: **[StatDeriveR](https://cran.r-project.org/package=StatDeriveR)**, R package on CRAN
+: **[Modern contraceptive use in Bangladesh](research.html#contraceptive-use)**, first author, with three co-authors
 
-    Doha, J. A. (2026). *StatDeriveR: Step-by-Step Derivation and Simulation Verification in Mathematical Statistics*. [doi:10.32614/CRAN.package.StatDeriveR](https://doi.org/10.32614/CRAN.package.StatDeriveR)
+    Studied 52,313 currently married women in MICS 2025 with survey-weighted logistic regression, generalized additive models and Bayesian structured additive regression, using BYM2 spatial effects and second-order random walks fitted with INLA. Identified 18 districts with lower and 19 with higher adjusted odds of use than expected.
 
-February 2026
-: **[StatSolve](projects.html#statsolve)**, a web app for statistical learning, written in Python and Flask
+March 2026
+: **[District-level WASH vulnerability in Bangladesh](research.html#wash)**, B.S. project supervised by Nasrin Lipi, Assistant Professor, ISRT
+
+    Built indicators of water, sanitation and hygiene for 64 districts from MICS 2019, compared Ward's method, K-means and fuzzy C-means, and mapped 28 vulnerable, 33 relatively secure and 3 transitional districts.
+
+## Presentations
+
+December 2026
+: **Doha, J. A.**, Ridika, A. A., Alam, S., & Pranto, M. M. H. (2026). Nonlinear age effects and district variation in modern contraceptive use in Bangladesh: Bayesian structured additive regression of MICS 2025
+
+    Oral presentation, paper 286, 2nd International Conference of Physical Sciences (ICPS 2026), SUST, Sylhet, 10–12 December 2026. Abstract published in the [abstract book](https://icps2026.sust.edu/26_12_2026_ICPS_2026_Abstract_Book.pdf), p. 569. [Slides](https://github.com/Jokhrof-Doha/contraceptive-use-bangladesh/blob/main/slides/ICPS_2026_paper_286.pdf)
 
 January 2024
-: **[Interactive data visualization in R](projects.html#dynamic-plots)**, course project and talk
+: **[Dynamic plots in R](projects.html#dynamic-plots)**, group talk, R Programming Fest, ISRT
+
+## Statistical software
+
+2026
+: **[StatDeriveR](https://cran.r-project.org/package=StatDeriveR)**, R package on CRAN, author and maintainer
+
+    Derives the distributions of transformed variables and order statistics step by step, and checks each result by Monte Carlo simulation. [doi:10.32614/CRAN.package.StatDeriveR](https://doi.org/10.32614/CRAN.package.StatDeriveR)
+
+In development
+: **[smartoptimr](projects.html#smartoptimr)**, R package for maximum likelihood with symbolic gradients and Hessians
+
+February 2026
+: **[StatSolve](projects.html#statsolve)**, web app in Python and Flask with 17 calculators for undergraduate statistics
+
+2026
+: **[Weather dashboard](projects.html#weather)**, web app in R and Shiny
 
 ## Skills
 
+Methods
+: Survey-weighted analysis, generalized linear and additive models, Bayesian hierarchical and spatial models, cluster analysis, maximum likelihood, Monte Carlo simulation
+
 Proficient
-: R, Stata, R Markdown, Microsoft Office
+: R (survey, mgcv, INLA, sf, ggplot2, Shiny, package development), R Markdown, Stata, LaTeX, Microsoft Office
 
 Intermediate
-: C, LaTeX
+: C
 
-Beginner
+Basic
 : Python, SPSS
 
 Languages
-: Bengali and English, both proficient
+: Bengali and English, proficient in both
