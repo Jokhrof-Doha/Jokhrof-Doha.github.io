@@ -4,6 +4,12 @@ The source of my blog, [jokhrof-doha.github.io](https://jokhrof-doha.github.io),
 
 ## Posts
 
+Does the treatment work? A series, from easy to hard:
+
+1. [A drug cuts risk by 31%. 31% of what?](https://jokhrof-doha.github.io/posts/evidence/relative-risk/)
+
+Other notes:
+
 - [Is n = 30 really enough?](https://jokhrof-doha.github.io/posts/is-30-enough/)
 
 ## Add a post

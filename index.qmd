@@ -2,14 +2,34 @@
 title: "Notes on statistics"
 description: "Common ideas from statistics, tested with code instead of taken on trust."
 listing:
-  contents: posts
-  sort: "date desc"
-  type: default
-  fields: [image, title, description, date, reading-time]
-  feed: true
-  sort-ui: false
-  filter-ui: false
-  date-format: "D MMM YYYY"
+  - id: evidence
+    contents: "posts/evidence/*/index.qmd"
+    sort: "order asc"
+    type: default
+    fields: [image, title, description, categories, reading-time]
+    sort-ui: false
+    filter-ui: false
+  - id: notes
+    contents: "posts/*/index.qmd"
+    sort: "date desc"
+    type: default
+    fields: [image, title, description, date, reading-time]
+    date-format: "D MMM YYYY"
+    feed: true
+    sort-ui: false
+    filter-ui: false
 page-layout: article
 title-block-banner: false
 ---
+
+## Does the treatment work?
+
+A series on how we learn whether a medicine helps, from a newspaper headline to modern causal inference. Each post is a little harder than the last.
+
+::: {#evidence}
+:::
+
+## Other notes
+
+::: {#notes}
+:::

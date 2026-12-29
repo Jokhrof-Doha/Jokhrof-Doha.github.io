@@ -23,3 +23,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px soli
 .quarto-listing-default .quarto-post .listing-title a:hover { color: $link-color; }
 .quarto-listing-default .quarto-post .metadata { color: $soft; }
 .quarto-listing-default .quarto-post .thumbnail img { border-radius: 8px; }
+
+/* long equations scroll inside their own space on phones */
+.math.display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }

@@ -12,6 +12,505 @@
 <generator>quarto-1.6.37</generator>
 <lastBuildDate>Mon, 28 Dec 2026 18:00:00 GMT</lastBuildDate>
 <item>
+  <title>A drug cuts risk by 31%. 31% of what?</title>
+  <dc:creator>Jokhrof Ahmed Doha</dc:creator>
+  <link>https://jokhrof-doha.github.io/posts/evidence/relative-risk/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>In 1995 a famous clinical trial reported that a drug called pravastatin reduced the risk of a heart attack or death from heart disease by 31%.</p>
+<p>Now suppose a friend is offered this drug and asks, “So how much will it help me?” The number 31% does not answer that question. To see why, we need to go back to the counts.</p>
+<section id="what-the-trial-found" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-trial-found">What the trial found</h2>
+<p>The West of Scotland study followed 6,595 men with high cholesterol who had never had a heart attack. By chance, about half received pravastatin and half a placebo. They were followed for almost five years.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1">placebo <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">events =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">248</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">men =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3293</span>)</span>
+<span id="cb1-2">drug    <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">events =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">174</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">men =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3302</span>)</span>
+<span id="cb1-3"></span>
+<span id="cb1-4">risk_placebo <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> placebo[[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"events"</span>]] <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> placebo[[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"men"</span>]]</span>
+<span id="cb1-5">risk_drug    <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> drug[[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"events"</span>]]    <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> drug[[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"men"</span>]]</span>
+<span id="cb1-6"></span>
+<span id="cb1-7">relative_reduction <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> risk_drug <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> risk_placebo</span>
+<span id="cb1-8">absolute_reduction <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> risk_placebo <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> risk_drug</span>
+<span id="cb1-9">needed_to_treat    <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> absolute_reduction</span>
+<span id="cb1-10"></span>
+<span id="cb1-11">se <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sqrt</span>(risk_placebo <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> (<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> risk_placebo) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> placebo[[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"men"</span>]] <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-12">           risk_drug    <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> (<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> risk_drug)    <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> drug[[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"men"</span>]])</span>
+<span id="cb1-13">ci <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> absolute_reduction <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.96</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> se</span></code></pre></div>
+</details>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Men</th>
+<th style="text-align: right;">Coronary events</th>
+<th style="text-align: right;">Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Placebo</td>
+<td style="text-align: right;">3,293</td>
+<td style="text-align: right;">248</td>
+<td style="text-align: right;">7.53%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pravastatin</td>
+<td style="text-align: right;">3,302</td>
+<td style="text-align: right;">174</td>
+<td style="text-align: right;">5.27%</td>
+</tr>
+</tbody>
+</table>
+<p>There are three common ways to describe this table.</p>
+<ul>
+<li><strong>Relative risk reduction.</strong> The risk fell by 30% of what it was. (The paper reports 31%, because it also uses the time at which each event happened.)</li>
+<li><strong>Absolute risk reduction.</strong> The risk fell from 7.53% to 5.27%, which is 2.26 percentage points.</li>
+<li><strong>Number needed to treat.</strong> About 44 men must take the drug for five years to prevent one event. It is simply one divided by the absolute reduction.</li>
+</ul>
+<p>All three are correct. Only the first one makes a headline.</p>
+</section>
+<section id="the-same-result-as-people" class="level2">
+<h2 class="anchored" data-anchor-id="the-same-result-as-people">The same result, as people</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1">with_event <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1000</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> risk_drug)</span>
+<span id="cb2-2">avoided    <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1000</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> risk_placebo) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> with_event</span>
+<span id="cb2-3">groups <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"No event either way"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Event even with the drug"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Event avoided by the drug"</span>)</span>
+<span id="cb2-4">people <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">expand.grid</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">20</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">50</span>)</span>
+<span id="cb2-5">people<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>group <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">factor</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rep</span>(groups[<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)], <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(with_event, avoided, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1000</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> with_event <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> avoided)), groups)</span>
+<span id="cb2-6"></span>
+<span id="cb2-7">people_plot <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggplot</span>(people, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(x, y, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> group)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_point</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb2-8">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_colour_manual</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">values =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">setNames</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#3d5273"</span>, orange, blue), groups)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb2-9">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">coord_equal</span>() <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> theme_blog <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">theme</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">axis.text =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_blank</span>(), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">axis.title =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_blank</span>(), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">panel.grid.major.y =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_blank</span>()) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb2-10">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">guides</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">guide_legend</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">override.aes =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">list</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>)))</span>
+<span id="cb2-11">people_plot</span></code></pre></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-people" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A grid of 1,000 dots. 925 men have no event with or without the drug, 53 have an event even with the drug, and 22 avoid an event because of the drug.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-people-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://jokhrof-doha.github.io/posts/evidence/relative-risk/index_files/figure-html/fig-people-1.png" class="img-fluid figure-img" alt="A grid of 1,000 dots. 925 men have no event with or without the drug, 53 have an event even with the drug, and 22 avoid an event because of the drug." width="1480">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-people-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: What the trial suggests for 1,000 similar men over about five years.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Out of 1,000 such men, about 75 would have an event without the drug and about 53 with it. So about 22 avoid an event. The other men take a tablet every evening for five years and see no difference in this outcome, and nobody can tell them in advance which group they belong to.</p>
+<p>That is not an argument against the drug. Preventing a heart attack is worth a great deal. It is an argument for saying the whole result.</p>
+</section>
+<section id="the-benefit-depends-on-where-you-start" class="level2">
+<h2 class="anchored" data-anchor-id="the-benefit-depends-on-where-you-start">The benefit depends on where you start</h2>
+<p>Suppose the drug lowers risk by the same fraction in everyone. This is often roughly true, but it is an assumption. The absolute benefit then depends entirely on a person’s starting risk.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">start <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.01</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.02</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.05</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.10</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.20</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.30</span>)</span>
+<span id="cb3-2">nnt   <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">start =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">factor</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pct</span>(start, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pct</span>(start, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>)), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">needed =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> (start <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> relative_reduction))</span>
+<span id="cb3-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggplot</span>(nnt, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(start, needed)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_col</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">width =</span> .<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">6</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> blue) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb3-4">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_text</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">label =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(needed)), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">vjust =</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>.<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">6</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> ink, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4.2</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb3-5">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_y_continuous</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">limits =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">370</span>)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Risk over five years without the drug"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Number needed to treat"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> theme_blog</span></code></pre></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-nnt" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Bar chart. The number needed to treat falls from more than 300 when the starting risk is 1 percent to about 11 when it is 30 percent.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-nnt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://jokhrof-doha.github.io/posts/evidence/relative-risk/index_files/figure-html/fig-nnt-1.png" class="img-fluid figure-img" alt="Bar chart. The number needed to treat falls from more than 300 when the starting risk is 1 percent to about 11 when it is 30 percent." width="1480">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-nnt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Number needed to treat for one person to benefit, if the relative reduction is the same for everyone.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The drug is the same and so is the headline. Yet for a person at 1% risk, 333 people must be treated for one to benefit, and at 20% risk it is 17. Side effects do not usually shrink in the same way. A drug that is clearly worthwhile for one person may not be for another.</p>
+</section>
+<section id="the-view-from-public-health" class="level2">
+<h2 class="anchored" data-anchor-id="the-view-from-public-health">The view from public health</h2>
+<p>There is a second side to this. In 1981 the epidemiologist Geoffrey Rose pointed out that a measure which brings large benefits to a community may offer little to each person who takes part. Seat belts and vaccines against rare diseases work this way.</p>
+<p>So a small absolute benefit is not always a small matter. If a million men like these were treated, the same 2.26 points would mean roughly 23,000 fewer events. The clinician and the health ministry can look at the same number and rightly ask different questions.</p>
+</section>
+<section id="four-questions-for-any-health-headline" class="level2">
+<h2 class="anchored" data-anchor-id="four-questions-for-any-health-headline">Four questions for any health headline</h2>
+<ol type="1">
+<li><strong>Reduced from what, to what?</strong> Ask for both risks, not only the ratio.</li>
+<li><strong>Over how long?</strong> A risk without a time period means very little.</li>
+<li><strong>In whom?</strong> These were middle-aged Scottish men with high cholesterol. Other people may start from a different risk.</li>
+<li><strong>How sure are we?</strong> Here the 95% confidence interval for the absolute reduction runs from 1.1 to 3.4 points. That is a number needed to treat of anywhere from 29 to 92.</li>
+</ol>
+<blockquote class="blockquote">
+<p>A relative risk tells us how strong a drug is. An absolute risk tells us how much it matters.</p>
+</blockquote>
+</section>
+<section id="notes" class="level2">
+<h2 class="anchored" data-anchor-id="notes">Notes</h2>
+<p>The risks above are simple proportions from the published counts, so they differ slightly from the paper’s time-based estimates.</p>
+<p>Rose, G. (1981). Strategy of prevention: lessons from cardiovascular disease. <em>BMJ</em>, 282(6279), 1847–1851. <a href="https://doi.org/10.1136/bmj.282.6279.1847">doi:10.1136/bmj.282.6279.1847</a></p>
+<p>Shepherd, J., Cobbe, S. M., Ford, I., et al.&nbsp;(1995). Prevention of coronary heart disease with pravastatin in men with hypercholesterolemia. <em>New England Journal of Medicine</em>, 333(20), 1301–1307. <a href="https://doi.org/10.1056/NEJM199511163332001">doi:10.1056/NEJM199511163332001</a></p>
+
+
+</section>
+
+ ]]></description>
+  <category>Epidemiology</category>
+  <category>Public health</category>
+  <guid>https://jokhrof-doha.github.io/posts/evidence/relative-risk/</guid>
+  <pubDate>Mon, 28 Dec 2026 18:00:00 GMT</pubDate>
+  <media:content url="https://jokhrof-doha.github.io/posts/evidence/relative-risk/thumbnail.png" medium="image" type="image/png" height="85" width="144"/>
+</item>
+<item>
   <title>Is n = 30 really enough?</title>
   <dc:creator>Jokhrof Ahmed Doha</dc:creator>
   <link>https://jokhrof-doha.github.io/posts/is-30-enough/</link>

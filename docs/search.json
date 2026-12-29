@@ -42,17 +42,80 @@
     "text": "Notes\nEach point uses 20,000 simulated samples, so a coverage near 95% has a simulation standard error of about 0.15 percentage points. The lognormal has log-mean 0 and log-standard deviation 1.\nHesterberg, T. C. (2015). What teachers should know about the bootstrap: Resampling in the undergraduate statistics curriculum. The American Statistician, 69(4), 371–386. doi:10.1080/00031305.2015.1089789"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Notes on statistics",
-    "section": "",
-    "text": "Is n = 30 really enough?\n\n\n\n\n\nThe most familiar rule in introductory statistics works well for some data and quietly fails for others.\n\n\n\n\n\n29 Dec 2026\n\n\n7 min\n\n\n\n\n\n\nNo matching items"
-  },
-  {
     "objectID": "about.html",
     "href": "about.html",
     "title": "About",
     "section": "",
     "text": "I am an M.S. student in Applied Statistics and Data Science at the University of Dhaka. My interests are biostatistics, public health research and R packages.\nYou can see my research, packages and CV on my GitHub profile, or write to me at jadoha28@isrt.ac.bd. If you find a mistake in a post, please tell me and I will correct it."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Notes on statistics",
+    "section": "",
+    "text": "A series on how we learn whether a medicine helps, from a newspaper headline to modern causal inference. Each post is a little harder than the last.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEpidemiology\n\n\nPublic health\n\n\n\nOne clinical trial, three honest ways to report it, and why they sound so different.\n\n\n\n\n\n6 min\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "index.html#does-the-treatment-work",
+    "href": "index.html#does-the-treatment-work",
+    "title": "Notes on statistics",
+    "section": "",
+    "text": "A series on how we learn whether a medicine helps, from a newspaper headline to modern causal inference. Each post is a little harder than the last.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEpidemiology\n\n\nPublic health\n\n\n\nOne clinical trial, three honest ways to report it, and why they sound so different.\n\n\n\n\n\n6 min\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "index.html#other-notes",
+    "href": "index.html#other-notes",
+    "title": "Notes on statistics",
+    "section": "Other notes",
+    "text": "Other notes\n\n\n\n\n\n\n\n\n\n\nIs n = 30 really enough?\n\n\n\n\n\nThe most familiar rule in introductory statistics works well for some data and quietly fails for others.\n\n\n\n\n\n29 Dec 2026\n\n\n7 min\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "posts/evidence/relative-risk/index.html",
+    "href": "posts/evidence/relative-risk/index.html",
+    "title": "A drug cuts risk by 31%. 31% of what?",
+    "section": "",
+    "text": "In 1995 a famous clinical trial reported that a drug called pravastatin reduced the risk of a heart attack or death from heart disease by 31%.\nNow suppose a friend is offered this drug and asks, “So how much will it help me?” The number 31% does not answer that question. To see why, we need to go back to the counts."
+  },
+  {
+    "objectID": "posts/evidence/relative-risk/index.html#what-the-trial-found",
+    "href": "posts/evidence/relative-risk/index.html#what-the-trial-found",
+    "title": "A drug cuts risk by 31%. 31% of what?",
+    "section": "What the trial found",
+    "text": "What the trial found\nThe West of Scotland study followed 6,595 men with high cholesterol who had never had a heart attack. By chance, about half received pravastatin and half a placebo. They were followed for almost five years.\n\n\nShow the R code\nplacebo &lt;- c(events = 248, men = 3293)\ndrug    &lt;- c(events = 174, men = 3302)\n\nrisk_placebo &lt;- placebo[[\"events\"]] / placebo[[\"men\"]]\nrisk_drug    &lt;- drug[[\"events\"]]    / drug[[\"men\"]]\n\nrelative_reduction &lt;- 1 - risk_drug / risk_placebo\nabsolute_reduction &lt;- risk_placebo - risk_drug\nneeded_to_treat    &lt;- 1 / absolute_reduction\n\nse &lt;- sqrt(risk_placebo * (1 - risk_placebo) / placebo[[\"men\"]] +\n           risk_drug    * (1 - risk_drug)    / drug[[\"men\"]])\nci &lt;- absolute_reduction + c(-1, 1) * 1.96 * se\n\n\n\n\n\n\nMen\nCoronary events\nRisk\n\n\n\n\nPlacebo\n3,293\n248\n7.53%\n\n\nPravastatin\n3,302\n174\n5.27%\n\n\n\nThere are three common ways to describe this table.\n\nRelative risk reduction. The risk fell by 30% of what it was. (The paper reports 31%, because it also uses the time at which each event happened.)\nAbsolute risk reduction. The risk fell from 7.53% to 5.27%, which is 2.26 percentage points.\nNumber needed to treat. About 44 men must take the drug for five years to prevent one event. It is simply one divided by the absolute reduction.\n\nAll three are correct. Only the first one makes a headline."
+  },
+  {
+    "objectID": "posts/evidence/relative-risk/index.html#the-same-result-as-people",
+    "href": "posts/evidence/relative-risk/index.html#the-same-result-as-people",
+    "title": "A drug cuts risk by 31%. 31% of what?",
+    "section": "The same result, as people",
+    "text": "The same result, as people\n\n\nShow the R code\nwith_event &lt;- round(1000 * risk_drug)\navoided    &lt;- round(1000 * risk_placebo) - with_event\ngroups &lt;- c(\"No event either way\", \"Event even with the drug\", \"Event avoided by the drug\")\npeople &lt;- expand.grid(y = 1:20, x = 1:50)\npeople$group &lt;- factor(rep(groups[c(2, 3, 1)], c(with_event, avoided, 1000 - with_event - avoided)), groups)\n\npeople_plot &lt;- ggplot(people, aes(x, y, colour = group)) + geom_point(size = 2) +\n  scale_colour_manual(values = setNames(c(\"#3d5273\", orange, blue), groups)) +\n  coord_equal() + theme_blog + theme(axis.text = element_blank(), axis.title = element_blank(), panel.grid.major.y = element_blank()) +\n  guides(colour = guide_legend(override.aes = list(size = 4)))\npeople_plot\n\n\n\n\n\n\n\n\nFigure 1: What the trial suggests for 1,000 similar men over about five years.\n\n\n\n\n\nOut of 1,000 such men, about 75 would have an event without the drug and about 53 with it. So about 22 avoid an event. The other men take a tablet every evening for five years and see no difference in this outcome, and nobody can tell them in advance which group they belong to.\nThat is not an argument against the drug. Preventing a heart attack is worth a great deal. It is an argument for saying the whole result."
+  },
+  {
+    "objectID": "posts/evidence/relative-risk/index.html#the-benefit-depends-on-where-you-start",
+    "href": "posts/evidence/relative-risk/index.html#the-benefit-depends-on-where-you-start",
+    "title": "A drug cuts risk by 31%. 31% of what?",
+    "section": "The benefit depends on where you start",
+    "text": "The benefit depends on where you start\nSuppose the drug lowers risk by the same fraction in everyone. This is often roughly true, but it is an assumption. The absolute benefit then depends entirely on a person’s starting risk.\n\n\nShow the R code\nstart &lt;- c(0.01, 0.02, 0.05, 0.10, 0.20, 0.30)\nnnt   &lt;- data.frame(start = factor(pct(start, 0), pct(start, 0)), needed = 1 / (start * relative_reduction))\nggplot(nnt, aes(start, needed)) + geom_col(width = .6, fill = blue) +\n  geom_text(aes(label = round(needed)), vjust = -.6, colour = ink, size = 4.2) +\n  scale_y_continuous(limits = c(0, 370)) + labs(x = \"Risk over five years without the drug\", y = \"Number needed to treat\") + theme_blog\n\n\n\n\n\n\n\n\nFigure 2: Number needed to treat for one person to benefit, if the relative reduction is the same for everyone.\n\n\n\n\n\nThe drug is the same and so is the headline. Yet for a person at 1% risk, 333 people must be treated for one to benefit, and at 20% risk it is 17. Side effects do not usually shrink in the same way. A drug that is clearly worthwhile for one person may not be for another."
+  },
+  {
+    "objectID": "posts/evidence/relative-risk/index.html#the-view-from-public-health",
+    "href": "posts/evidence/relative-risk/index.html#the-view-from-public-health",
+    "title": "A drug cuts risk by 31%. 31% of what?",
+    "section": "The view from public health",
+    "text": "The view from public health\nThere is a second side to this. In 1981 the epidemiologist Geoffrey Rose pointed out that a measure which brings large benefits to a community may offer little to each person who takes part. Seat belts and vaccines against rare diseases work this way.\nSo a small absolute benefit is not always a small matter. If a million men like these were treated, the same 2.26 points would mean roughly 23,000 fewer events. The clinician and the health ministry can look at the same number and rightly ask different questions."
+  },
+  {
+    "objectID": "posts/evidence/relative-risk/index.html#four-questions-for-any-health-headline",
+    "href": "posts/evidence/relative-risk/index.html#four-questions-for-any-health-headline",
+    "title": "A drug cuts risk by 31%. 31% of what?",
+    "section": "Four questions for any health headline",
+    "text": "Four questions for any health headline\n\nReduced from what, to what? Ask for both risks, not only the ratio.\nOver how long? A risk without a time period means very little.\nIn whom? These were middle-aged Scottish men with high cholesterol. Other people may start from a different risk.\nHow sure are we? Here the 95% confidence interval for the absolute reduction runs from 1.1 to 3.4 points. That is a number needed to treat of anywhere from 29 to 92.\n\n\nA relative risk tells us how strong a drug is. An absolute risk tells us how much it matters."
+  },
+  {
+    "objectID": "posts/evidence/relative-risk/index.html#notes",
+    "href": "posts/evidence/relative-risk/index.html#notes",
+    "title": "A drug cuts risk by 31%. 31% of what?",
+    "section": "Notes",
+    "text": "Notes\nThe risks above are simple proportions from the published counts, so they differ slightly from the paper’s time-based estimates.\nRose, G. (1981). Strategy of prevention: lessons from cardiovascular disease. BMJ, 282(6279), 1847–1851. doi:10.1136/bmj.282.6279.1847\nShepherd, J., Cobbe, S. M., Ford, I., et al. (1995). Prevention of coronary heart disease with pravastatin in men with hypercholesterolemia. New England Journal of Medicine, 333(20), 1301–1307. doi:10.1056/NEJM199511163332001"
   }
 ]

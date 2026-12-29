@@ -1,0 +1,122 @@
+---
+title: "A drug cuts risk by 31%. 31% of what?"
+description: "One clinical trial, three honest ways to report it, and why they sound so different."
+date: 2026-12-29
+order: 1
+categories: [Epidemiology, Public health]
+image: thumbnail.png
+image-alt: "A grid of 1,000 dots, one for each man in the trial. A small group is highlighted."
+---
+
+```{r}
+#| include: false
+source("../_common.R")
+```
+
+In 1995 a famous clinical trial reported that a drug called pravastatin reduced the risk of a heart attack or death from heart disease by 31%.
+
+Now suppose a friend is offered this drug and asks, "So how much will it help me?" The number 31% does not answer that question. To see why, we need to go back to the counts.
+
+## What the trial found
+
+The West of Scotland study followed 6,595 men with high cholesterol who had never had a heart attack. By chance, about half received pravastatin and half a placebo. They were followed for almost five years.
+
+```{r}
+#| label: counts
+placebo <- c(events = 248, men = 3293)
+drug    <- c(events = 174, men = 3302)
+
+risk_placebo <- placebo[["events"]] / placebo[["men"]]
+risk_drug    <- drug[["events"]]    / drug[["men"]]
+
+relative_reduction <- 1 - risk_drug / risk_placebo
+absolute_reduction <- risk_placebo - risk_drug
+needed_to_treat    <- 1 / absolute_reduction
+
+se <- sqrt(risk_placebo * (1 - risk_placebo) / placebo[["men"]] +
+           risk_drug    * (1 - risk_drug)    / drug[["men"]])
+ci <- absolute_reduction + c(-1, 1) * 1.96 * se
+```
+
+| | Men | Coronary events | Risk |
+|:--|--:|--:|--:|
+| Placebo | 3,293 | 248 | `r pct(risk_placebo, 2)` |
+| Pravastatin | 3,302 | 174 | `r pct(risk_drug, 2)` |
+
+There are three common ways to describe this table.
+
+- **Relative risk reduction.** The risk fell by `r pct(relative_reduction, 0)` of what it was. (The paper reports 31%, because it also uses the time at which each event happened.)
+- **Absolute risk reduction.** The risk fell from `r pct(risk_placebo, 2)` to `r pct(risk_drug, 2)`, which is `r formatC(100 * absolute_reduction, format = "f", digits = 2)` percentage points.
+- **Number needed to treat.** About `r round(needed_to_treat)` men must take the drug for five years to prevent one event. It is simply one divided by the absolute reduction.
+
+All three are correct. Only the first one makes a headline.
+
+## The same result, as people
+
+```{r}
+#| label: fig-people
+#| fig-cap: "What the trial suggests for 1,000 similar men over about five years."
+#| fig-alt: "A grid of 1,000 dots. 925 men have no event with or without the drug, 53 have an event even with the drug, and 22 avoid an event because of the drug."
+#| fig-height: 3.6
+with_event <- round(1000 * risk_drug)
+avoided    <- round(1000 * risk_placebo) - with_event
+groups <- c("No event either way", "Event even with the drug", "Event avoided by the drug")
+people <- expand.grid(y = 1:20, x = 1:50)
+people$group <- factor(rep(groups[c(2, 3, 1)], c(with_event, avoided, 1000 - with_event - avoided)), groups)
+
+people_plot <- ggplot(people, aes(x, y, colour = group)) + geom_point(size = 2) +
+  scale_colour_manual(values = setNames(c("#3d5273", orange, blue), groups)) +
+  coord_equal() + theme_blog + theme(axis.text = element_blank(), axis.title = element_blank(), panel.grid.major.y = element_blank()) +
+  guides(colour = guide_legend(override.aes = list(size = 4)))
+people_plot
+```
+
+Out of 1,000 such men, about `r round(1000 * risk_placebo)` would have an event without the drug and about `r with_event` with it. So about `r avoided` avoid an event. The other men take a tablet every evening for five years and see no difference in this outcome, and nobody can tell them in advance which group they belong to.
+
+That is not an argument against the drug. Preventing a heart attack is worth a great deal. It is an argument for saying the whole result.
+
+## The benefit depends on where you start
+
+Suppose the drug lowers risk by the same fraction in everyone. This is often roughly true, but it is an assumption. The absolute benefit then depends entirely on a person's starting risk.
+
+```{r}
+#| label: fig-nnt
+#| fig-cap: "Number needed to treat for one person to benefit, if the relative reduction is the same for everyone."
+#| fig-alt: "Bar chart. The number needed to treat falls from more than 300 when the starting risk is 1 percent to about 11 when it is 30 percent."
+#| fig-height: 3.8
+start <- c(0.01, 0.02, 0.05, 0.10, 0.20, 0.30)
+nnt   <- data.frame(start = factor(pct(start, 0), pct(start, 0)), needed = 1 / (start * relative_reduction))
+ggplot(nnt, aes(start, needed)) + geom_col(width = .6, fill = blue) +
+  geom_text(aes(label = round(needed)), vjust = -.6, colour = ink, size = 4.2) +
+  scale_y_continuous(limits = c(0, 370)) + labs(x = "Risk over five years without the drug", y = "Number needed to treat") + theme_blog
+```
+
+The drug is the same and so is the headline. Yet for a person at 1% risk, `r round(nnt$needed[1])` people must be treated for one to benefit, and at 20% risk it is `r round(nnt$needed[5])`. Side effects do not usually shrink in the same way. A drug that is clearly worthwhile for one person may not be for another.
+
+## The view from public health
+
+There is a second side to this. In 1981 the epidemiologist Geoffrey Rose pointed out that a measure which brings large benefits to a community may offer little to each person who takes part. Seat belts and vaccines against rare diseases work this way.
+
+So a small absolute benefit is not always a small matter. If a million men like these were treated, the same `r formatC(100 * absolute_reduction, format = "f", digits = 2)` points would mean roughly `r format(round(absolute_reduction * 1e6, -3), big.mark = ",")` fewer events. The clinician and the health ministry can look at the same number and rightly ask different questions.
+
+## Four questions for any health headline
+
+1. **Reduced from what, to what?** Ask for both risks, not only the ratio.
+2. **Over how long?** A risk without a time period means very little.
+3. **In whom?** These were middle-aged Scottish men with high cholesterol. Other people may start from a different risk.
+4. **How sure are we?** Here the 95% confidence interval for the absolute reduction runs from `r formatC(100 * ci[1], format = "f", digits = 1)` to `r formatC(100 * ci[2], format = "f", digits = 1)` points. That is a number needed to treat of anywhere from `r round(1 / ci[2])` to `r round(1 / ci[1])`.
+
+> A relative risk tells us how strong a drug is. An absolute risk tells us how much it matters.
+
+## Notes
+
+The risks above are simple proportions from the published counts, so they differ slightly from the paper's time-based estimates.
+
+Rose, G. (1981). Strategy of prevention: lessons from cardiovascular disease. *BMJ*, 282(6279), 1847–1851. [doi:10.1136/bmj.282.6279.1847](https://doi.org/10.1136/bmj.282.6279.1847)
+
+Shepherd, J., Cobbe, S. M., Ford, I., et al. (1995). Prevention of coronary heart disease with pravastatin in men with hypercholesterolemia. *New England Journal of Medicine*, 333(20), 1301–1307. [doi:10.1056/NEJM199511163332001](https://doi.org/10.1056/NEJM199511163332001)
+
+```{r}
+#| include: false
+save_thumb(people_plot + theme(legend.position = "none"))
+```

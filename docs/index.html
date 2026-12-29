@@ -42,8 +42,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-43df0d6f53b733b42d37fa7808e17715.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-96b8d9cbb8cb1449c1d62e1de94d4a92.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-218923127b038ca8cdda9102c50b0a6b.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-13b64d5cf03a4e099425fcbe4d3a8816.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-d07cc872a72009498a1a0c8c7d85c81c.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -74,7 +74,35 @@ ul.task-list li input[type="checkbox"] {
 <script>
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-listing .list');
+    const listingTargetEl = window.document.querySelector('#listing-evidence .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-image','listing-title','listing-description','listing-categories','listing-reading-time',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      
+      searchColumns: ["listing-date","listing-title","listing-author","listing-image","listing-description"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-evidence'] = new List('listing-evidence', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+
+  window.addEventListener('hashchange',() => {
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  })
+  
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-notes .list');
     if (!listingTargetEl) {
       // No listing discovered, do not attach.
       return; 
@@ -87,7 +115,7 @@ ul.task-list li input[type="checkbox"] {
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-listing'] = new List('listing-listing', options);
+    window['quarto-listings']['listing-notes'] = new List('listing-notes', options);
 
     if (window['quarto-listing-loaded']) {
       window['quarto-listing-loaded']();
@@ -133,9 +161,9 @@ window.Quarto = {
 
 <link rel="alternate" type="application/rss+xml" title="Jokhrof Ahmed Doha" href="index.xml" data-external="1"><meta property="og:title" content="Notes on statistics – Jokhrof Ahmed Doha">
 <meta property="og:description" content="Common ideas from statistics, tested with code instead of taken on trust.">
-<meta property="og:image" content="https://jokhrof-doha.github.io/posts/is-30-enough/thumbnail.png">
+<meta property="og:image" content="https://jokhrof-doha.github.io/posts/evidence/relative-risk/thumbnail.png">
 <meta property="og:site_name" content="Jokhrof Ahmed Doha">
-<meta property="og:image:alt" content="Coverage of a 95 percent confidence interval rising with sample size for three populations">
+<meta property="og:image:alt" content="A grid of 1,000 dots, one for each man in the trial. A small group is highlighted.">
 <meta property="og:image:height" content="512">
 <meta property="og:image:width" content="864">
 </head>
@@ -209,13 +237,55 @@ window.Quarto = {
 </header>
 
 
-
-
-
-
-<div class="quarto-listing quarto-listing-container-default" id="listing-listing">
+<section id="does-the-treatment-work" class="level2">
+<h2 class="anchored" data-anchor-id="does-the-treatment-work">Does the treatment work?</h2>
+<p>A series on how we learn whether a medicine helps, from a newspaper headline to modern causal inference. Each post is a little harder than the last.</p>
+<div id="listing-evidence" class="quarto-listing quarto-listing-container-default">
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-listing-date-sort="1798480800000" data-listing-file-modified-sort="1798558707542" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1304">
+<div class="quarto-post image-right" data-index="0" data-categories="RXBpZGVtaW9sb2d5JTJDUHVibGljJTIwaGVhbHRo" data-listing-date-sort="1798480800000" data-listing-file-modified-sort="1798559698095" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1064">
+<div class="thumbnail">
+<p><a href="./posts/evidence/relative-risk/index.html" class="no-external"></a></p><a href="./posts/evidence/relative-risk/index.html" class="no-external">
+<p><img loading="lazy" src="./posts/evidence/relative-risk/thumbnail.png" class="thumbnail-image" alt="A grid of 1,000 dots, one for each man in the trial. A small group is highlighted."></p>
+</a><p><a href="./posts/evidence/relative-risk/index.html" class="no-external"></a></p>
+</div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/evidence/relative-risk/index.html" class="no-external">A drug cuts risk by 31%. 31% of what?</a>
+</h3>
+<div class="listing-subtitle">
+<a href="./posts/evidence/relative-risk/index.html" class="no-external"></a>
+</div>
+<div class="listing-categories">
+<div class="listing-category" onclick="window.quartoListingCategory('RXBpZGVtaW9sb2d5'); return false;">
+Epidemiology
+</div>
+<div class="listing-category" onclick="window.quartoListingCategory('UHVibGljJTIwaGVhbHRo'); return false;">
+Public health
+</div>
+</div>
+<div class="listing-description">
+<a href="./posts/evidence/relative-risk/index.html" class="no-external">One clinical trial, three honest ways to report it, and why they sound so different.</a>
+</div>
+</div>
+<div class="metadata">
+<p><a href="./posts/evidence/relative-risk/index.html" class="no-external"></a></p><a href="./posts/evidence/relative-risk/index.html" class="no-external">
+<div class="listing-reading-time">
+6 min
+</div>
+</a>
+</div>
+</div>
+</div>
+<div class="listing-no-matching d-none">
+No matching items
+</div>
+</div>
+</section>
+<section id="other-notes" class="level2">
+<h2 class="anchored" data-anchor-id="other-notes">Other notes</h2>
+<div id="listing-notes" class="quarto-listing quarto-listing-container-default">
+<div class="list quarto-listing-default">
+<div class="quarto-post image-right" data-index="0" data-listing-date-sort="1798480800000" data-listing-file-modified-sort="1798559450785" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1304">
 <div class="thumbnail">
 <p><a href="./posts/is-30-enough/index.html" class="no-external"></a></p><a href="./posts/is-30-enough/index.html" class="no-external">
 <p><img loading="lazy" src="./posts/is-30-enough/thumbnail.png" class="thumbnail-image" alt="Coverage of a 95 percent confidence interval rising with sample size for three populations"></p>
@@ -247,7 +317,13 @@ window.Quarto = {
 <div class="listing-no-matching d-none">
 No matching items
 </div>
-</div></main> <!-- /main -->
+</div>
+
+
+
+</section>
+
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
 window.document.addEventListener("DOMContentLoaded", function (event) {
   const toggleBodyColorMode = (bsSheetEl) => {
