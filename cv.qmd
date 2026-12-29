@@ -1,0 +1,67 @@
+---
+title: "Curriculum vitae"
+description: "M.S. student in Applied Statistics and Data Science, IASDS, University of Dhaka"
+page-layout: full
+body-classes: wide cv
+---
+
+```{=html}
+<p class="actions"><a class="button" href="cv/Jokhrof_Ahmed_Doha_CV.pdf">Download the PDF</a> <a href="mailto:jadoha28@isrt.ac.bd">jadoha28@isrt.ac.bd</a> <a href="https://www.linkedin.com/in/jokhrof-ahmed-doha-b8614b261/">LinkedIn</a> <a href="https://github.com/Jokhrof-Doha">GitHub</a></p>
+```
+
+## Education
+
+2026 to present
+: **M.S. in Applied Statistics and Data Science**, IASDS, University of Dhaka
+
+    Coursework: causal inference, longitudinal and clustered data analysis, Bayesian methods, spatial statistics, statistical computing, survey sampling
+
+2022 to 2026
+: **B.Sc. in Applied Statistics**, IASDS, University of Dhaka. CGPA 3.69/4.00
+
+    Coursework: statistical inference, linear regression, generalized linear models, multivariate statistics, sampling methods, design and analysis of experiments, time series, lifetime data analysis, econometric methods, probability and stochastic processes, epidemiology, demography, research methodology, industrial statistics and operations research, and 11 courses in statistical computing
+
+2019 to 2021
+: **Higher Secondary Certificate**, Govt. Rajendra College, Faridpur. GPA 5.00/5.00
+
+2012 to 2019
+: **Secondary School Certificate**, Faridpur Zilla School, Faridpur. GPA 5.00/5.00
+
+## Research
+
+December 2026
+: **[Nonlinear age effects and district variation in modern contraceptive use in Bangladesh](research.html#contraceptive-use)**
+
+    Oral presentation, 2nd International Conference of Physical Sciences (ICPS 2026), SUST, Sylhet. With A. A. Ridika, S. Alam and M. M. H. Pranto
+
+March 2026
+: **[District-level WASH vulnerability typology in Bangladesh](research.html#wash)**
+
+    B.S. project using MICS 2019, supervised by Nasrin Lipi, Assistant Professor, ISRT
+
+## Software
+
+2026
+: **[StatDeriveR](https://cran.r-project.org/package=StatDeriveR)**, R package on CRAN
+
+    Doha, J. A. (2026). *StatDeriveR: Step-by-Step Derivation and Simulation Verification in Mathematical Statistics*. [doi:10.32614/CRAN.package.StatDeriveR](https://doi.org/10.32614/CRAN.package.StatDeriveR)
+
+February 2026
+: **[StatSolve](projects.html#statsolve)**, a web app for statistical learning, written in Python and Flask
+
+January 2024
+: **[Interactive data visualization in R](projects.html#dynamic-plots)**, course project and talk
+
+## Skills
+
+Proficient
+: R, Stata, R Markdown, Microsoft Office
+
+Intermediate
+: C, LaTeX
+
+Beginner
+: Python, SPSS
+
+Languages
+: Bengali and English, both proficient

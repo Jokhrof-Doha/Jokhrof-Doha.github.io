@@ -1,35 +1,92 @@
 ---
-title: "Notes on statistics"
-description: "Common ideas from statistics, tested with code instead of taken on trust."
-listing:
-  - id: evidence
-    contents: "posts/evidence/*/index.qmd"
-    sort: "order asc"
-    type: default
-    fields: [image, title, description, categories, reading-time]
-    sort-ui: false
-    filter-ui: false
-  - id: notes
-    contents: "posts/*/index.qmd"
-    sort: "date desc"
-    type: default
-    fields: [image, title, description, date, reading-time]
-    date-format: "D MMM YYYY"
-    feed: true
-    sort-ui: false
-    filter-ui: false
-page-layout: article
-title-block-banner: false
+pagetitle: "Applied statistics and data science"
+description-meta: "Jokhrof Ahmed Doha studies applied statistics and data science at the University of Dhaka, with a focus on biostatistics and public health."
+page-layout: custom
+body-classes: home
+aliases:
+  - about.html
+include-after-body:
+  text: <script src="assets/hero.js" defer></script>
 ---
 
-## Does the treatment work?
+```{=html}
+<section class="hero">
+  <div class="wrap hero-top">
+    <div>
+      <h1>Jokhrof Ahmed Doha</h1>
+      <p class="lede">I study applied statistics and data science at the University of Dhaka, with a focus on biostatistics and public health.</p>
+      <p class="actions"><a class="button" href="research.html">See my research</a> <a class="button quiet" href="cv.html">Read my CV</a></p>
+    </div>
+    <form class="clt" onsubmit="return false">
+      <label for="n">Each dot is the average of <output id="n-out" for="n">30 values</output></label>
+      <input id="n" type="range" min="1" max="30" value="30" step="1">
+      <p>The values come from a very uneven population: most are small and a few are large. Average more of them, and the dots settle into a bell curve.</p>
+      <p><button id="again" type="button">Draw again</button> <a href="posts/is-30-enough/">Is 30 really enough?</a></p>
+    </form>
+  </div>
+  <canvas id="dots" role="img" aria-label="Simulated averages stacked as dots. With one value per average the shape leans heavily to one side; with thirty it is close to a bell curve, drawn in orange."></canvas>
+</section>
 
-Five posts on how we learn whether a medicine helps, from a newspaper headline to modern causal inference. Each one is a little harder than the last.
+<section class="wrap intro">
+  <img src="assets/portrait.jpg" width="720" height="875" alt="Jokhrof Ahmed Doha">
+  <div>
+    <h2>The people an average leaves out</h2>
+    <p>My academic journey began in Faridpur, at Faridpur Zilla School and Government Rajendra College, and it led me to the University of Dhaka. Today I continue my studies there, as an M.S. student at the Institute of Applied Statistics and Data Science (IASDS, formerly ISRT).</p>
+    <p>I am drawn to statistics because it can make visible the people an average leaves out. In biostatistics and public health, I see that as a responsibility as much as a skill, and it is the work to which I hope to devote my career.</p>
+    <p>My interests are clinical trials and drug development, epidemiology, causal inference and Bayesian methods.</p>
+  </div>
+</section>
 
-::: {#evidence}
-:::
+<section class="wrap">
+  <h2><a href="research.html">Research</a></h2>
+  <div class="pair">
+    <a class="study" href="research.html#contraceptive-use">
+      <img src="assets/study-contraceptive.svg" alt="Modern contraceptive use in Bangladesh. Three curves of adjusted effects, by age, age at first marriage and living children.">
+      <p>Two women of the same age can have very different marriage histories. A study of 52,313 women, presented at ICPS 2026.</p>
+    </a>
+    <a class="study" href="research.html#wash">
+      <img src="assets/study-wash.svg" alt="Water, sanitation and hygiene in 64 districts, showing the range across districts in 2019.">
+      <p>Safe water, a decent toilet and a place to wash one's hands still depend on where a family lives. My B.S. project.</p>
+    </a>
+  </div>
+</section>
 
-## Other notes
+<section class="wrap">
+  <h2><a href="blog.html">Blog</a></h2>
+  <p class="under">Does the treatment work? Five posts on how we learn whether a medicine helps, from a newspaper headline to modern causal inference.</p>
+  <div class="covers">
+    <a href="posts/evidence/relative-risk/"><img src="assets/blog-1.svg" loading="lazy" alt="Epidemiology: A drug cuts risk by 31%. 31% of what?"></a>
+    <a href="posts/evidence/better-in-every-group/"><img src="assets/blog-2.svg" loading="lazy" alt="Causal inference: Better in every group, worse overall"></a>
+    <a href="posts/evidence/peeking/"><img src="assets/blog-3.svg" loading="lazy" alt="Clinical trials: Why nobody should peek at a clinical trial"></a>
+    <a href="posts/evidence/phase-three/"><img src="assets/blog-4.svg" loading="lazy" alt="Bayesian: The drug worked in phase II. Will it work in phase III?"></a>
+    <a href="posts/evidence/time-varying/"><img src="assets/blog-5.svg" loading="lazy" alt="Causal inference: When adjusting is wrong, and not adjusting is wrong too"></a>
+  </div>
+</section>
 
-::: {#notes}
-:::
+<section class="wrap">
+  <h2><a href="projects.html">Projects</a></h2>
+  <ul class="works">
+    <li><a href="projects.html#statderiver"><b>StatDeriveR</b></a><span>An R package on CRAN that derives distributions step by step, then checks them by simulation.</span></li>
+    <li><a href="projects.html#smartoptimr"><b>smartoptimr</b></a><span>An R package, in development, for maximum likelihood with symbolic gradients and Hessians.</span></li>
+    <li><a href="projects.html#statsolve"><b>StatSolve</b></a><span>17 web calculators for undergraduate statistics.</span></li>
+    <li><a href="projects.html#weather"><b>Weather dashboard</b></a><span>Weather, air quality, solar and soil conditions for any city.</span></li>
+  </ul>
+</section>
+
+<section class="strip">
+  <a href="photography.html" aria-label="See my photographs">
+    <img src="photos/sunset.jpg" loading="lazy" alt="Red sun setting over the sea">
+    <img src="photos/flags.jpg" loading="lazy" alt="Bangladesh flags in front of misty trees">
+    <img src="photos/crown-2.jpg" loading="lazy" alt="Interlocking tree crowns seen from below">
+    <img src="photos/crescent.jpg" loading="lazy" alt="Crescent moon beside a minaret at dusk">
+    <img src="photos/cosmos.jpg" loading="lazy" alt="Orange cosmos flower">
+  </a>
+  <p class="wrap">Away from my studies, I have a strong passion for photography and a profound love of singing. <a href="photography.html">See the photographs</a></p>
+</section>
+
+<section class="wrap contact" id="contact">
+  <h2>Write to me</h2>
+  <p>If my work speaks to yours, or if you see a way to improve it, I would be honoured to hear from you.</p>
+  <p class="actions"><a class="button" href="mailto:jadoha28@isrt.ac.bd">jadoha28@isrt.ac.bd</a> <a href="https://www.linkedin.com/in/jokhrof-ahmed-doha-b8614b261/">LinkedIn</a> <a href="https://github.com/Jokhrof-Doha">GitHub</a></p>
+</section>
+```

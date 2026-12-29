@@ -1,8 +1,10 @@
-# Notes on statistics
+# jokhrof-doha.github.io
 
-The source of my blog, [jokhrof-doha.github.io](https://jokhrof-doha.github.io), where I test common ideas from statistics with code. It is written in [Quarto](https://quarto.org) and R.
+The source of my website, [jokhrof-doha.github.io](https://jokhrof-doha.github.io): my research, projects, CV, photographs and blog. It is written in [Quarto](https://quarto.org) and R.
 
-## Posts
+## Blog posts
+
+On [the blog](https://jokhrof-doha.github.io/blog.html) I test common ideas from statistics with code.
 
 Does the treatment work? A series, from easy to hard:
 

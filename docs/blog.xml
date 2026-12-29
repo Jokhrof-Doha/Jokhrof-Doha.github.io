@@ -5,10 +5,15 @@
       xmlns:dc="http://purl.org/dc/elements/1.1/" 
       version="2.0">
 <channel>
-<title>Jokhrof Ahmed Doha</title>
-<link>https://jokhrof-doha.github.io/</link>
-<atom:link href="https://jokhrof-doha.github.io/index.xml" rel="self" type="application/rss+xml"/>
-<description>Common ideas from statistics, tested with code instead of taken on trust.</description>
+<title>Notes on statistics</title>
+<link>https://jokhrof-doha.github.io/blog.html</link>
+<atom:link href="https://jokhrof-doha.github.io/blog.xml" rel="self" type="application/rss+xml"/>
+<description>Common ideas from statistics, tested with code, by Jokhrof Ahmed Doha.</description>
+<image>
+<url>https://jokhrof-doha.github.io/assets/portrait.jpg</url>
+<title>Notes on statistics</title>
+<link>https://jokhrof-doha.github.io/blog.html</link>
+</image>
 <generator>quarto-1.6.37</generator>
 <lastBuildDate>Mon, 28 Dec 2026 18:00:00 GMT</lastBuildDate>
 <item>

@@ -1,0 +1,93 @@
+---
+title: "Photos and songs"
+description: "A flag raised in a crowd, branches against the sky, a boat resting on the shore: these are moments I wished to keep, and am glad to share."
+page-layout: full
+body-classes: wide
+include-after-body:
+  text: <script src="assets/gallery.js" defer></script>
+---
+
+## Second Independence
+
+"Perhaps one of the most beautiful photographs I have ever captured in my life."
+
+```{=html}
+<div class="row-of">
+<a href="photos/second-independence.jpg" style="flex:0.650 1 0"><img src="photos/second-independence.jpg" width="910" height="1400" loading="lazy" alt="A woman in a yellow scarf waving the flag of Bangladesh in a crowd"></a>
+<a href="photos/flags.jpg" style="flex:0.794 1 0"><img src="photos/flags.jpg" width="1000" height="1259" loading="lazy" alt="Bangladesh flags in front of misty trees"></a>
+</div>
+```
+
+## The crown effect
+
+How crown architecture influences light capture, growth patterns and ecological interactions within plant communities.
+
+```{=html}
+<div class="row-of">
+<a href="photos/crown-1.jpg" style="flex:1.000 1 0"><img src="photos/crown-1.jpg" width="1000" height="1000" loading="lazy" alt="Leafy branches against a grey sky"></a>
+<a href="photos/crown-2.jpg" style="flex:1.000 1 0"><img src="photos/crown-2.jpg" width="1000" height="1000" loading="lazy" alt="Interlocking tree crowns seen from below"></a>
+<a href="photos/crown-3.jpg" style="flex:1.000 1 0"><img src="photos/crown-3.jpg" width="1000" height="1000" loading="lazy" alt="Bare branches against a grey sky"></a>
+</div>
+```
+
+## Everyday scenes
+
+```{=html}
+<div class="row-of">
+<a href="photos/sunset.jpg" style="flex:2.083 1 0"><img src="photos/sunset.jpg" width="1000" height="480" loading="lazy" alt="Red sun setting over the sea"></a>
+<a href="photos/boat.jpg" style="flex:1.000 1 0"><img src="photos/boat.jpg" width="1000" height="1000" loading="lazy" alt="Wooden fishing boat on a beach"></a>
+</div>
+```
+
+```{=html}
+<div class="row-of">
+<a href="photos/evening-sky.jpg" style="flex:0.730 1 0"><img src="photos/evening-sky.jpg" width="934" height="1280" loading="lazy" alt="Blue and gold evening sky over a street"></a>
+<a href="photos/cat.jpg" style="flex:0.729 1 0"><img src="photos/cat.jpg" width="1000" height="1371" loading="lazy" alt="Black and white cat in the sun"></a>
+<a href="photos/crescent.jpg" style="flex:0.729 1 0"><img src="photos/crescent.jpg" width="1000" height="1371" loading="lazy" alt="Crescent moon beside a minaret at dusk"></a>
+<a href="photos/cosmos.jpg" style="flex:0.729 1 0"><img src="photos/cosmos.jpg" width="1000" height="1371" loading="lazy" alt="Orange cosmos flower"></a>
+</div>
+```
+
+## University of Dhaka
+
+```{=html}
+<div class="row-of">
+<a href="photos/evening-du.jpg" style="flex:1.000 1 0"><img src="photos/evening-du.jpg" width="1000" height="1000" loading="lazy" alt="Tree and campus building at sunset"></a>
+<a href="photos/moonlight-du.jpg" style="flex:1.000 1 0"><img src="photos/moonlight-du.jpg" width="1000" height="1000" loading="lazy" alt="Moon over campus trees"></a>
+<a href="photos/dusk-du.jpg" style="flex:1.000 1 0"><img src="photos/dusk-du.jpg" width="960" height="960" loading="lazy" alt="Carved tower behind dark branches at dusk"></a>
+</div>
+```
+
+## Songs
+
+In 2025 I gave my first performance, at the ISRT picnic, representing the organising batch. I sang "Aro Ekbar" by Fossils. [Watch it on YouTube](https://www.youtube.com/watch?v=M36BD0jybY0)
+
+## ISRT life {#isrt-life}
+
+The launching day of Applied Statistics and Data Science.
+
+```{=html}
+<div class="row-of">
+<a href="photos/isrt-launch-hall.jpg" style="flex:1.542 1 0"><img src="photos/isrt-launch-hall.jpg" width="1280" height="830" loading="lazy" alt="A lecture in a large round hall on the launching day"></a>
+<a href="photos/isrt-launch.jpg" style="flex:1.610 1 0"><img src="photos/isrt-launch.jpg" width="1280" height="795" loading="lazy" alt="Students and teachers on the steps on the launching day"></a>
+<a href="photos/isrt-launch-friends.jpg" style="flex:1.542 1 0"><img src="photos/isrt-launch-friends.jpg" width="1280" height="830" loading="lazy" alt="Classmates posing on the steps"></a>
+</div>
+```
+
+The reception of our batch, the 28th, and the ISRT picnic of 2022, when we were in first year.
+
+```{=html}
+<div class="row-of">
+<a href="photos/isrt-reception.jpg" style="flex:1.960 1 0"><img src="photos/isrt-reception.jpg" width="1280" height="653" loading="lazy" alt="The 28th batch in front of the ISRT building"></a>
+<a href="photos/isrt-picnic.jpg" style="flex:1.643 1 0"><img src="photos/isrt-picnic.jpg" width="1280" height="779" loading="lazy" alt="Classmates beside a bus at the 2022 picnic"></a>
+</div>
+```
+
+Saree-Panjabi Day and the photographic exhibition.
+
+```{=html}
+<div class="row-of">
+<a href="photos/isrt-saree-panjabi.jpg" style="flex:1.214 1 0"><img src="photos/isrt-saree-panjabi.jpg" width="1280" height="1054" loading="lazy" alt="Students in sarees and panjabis in front of the ISRT building"></a>
+<a href="photos/isrt-exhibition.jpg" style="flex:0.787 1 0"><img src="photos/isrt-exhibition.jpg" width="960" height="1220" loading="lazy" alt="Two students holding certificates and awards from the photographic exhibition"></a>
+</div>
+```

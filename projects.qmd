@@ -1,0 +1,82 @@
+---
+title: "Projects"
+description: "R packages, web apps and talks that turn a statistical idea into something others can open, explore and use."
+page-layout: full
+body-classes: wide
+---
+
+## R packages
+
+Mathematical statistics asks for patience, and one uncertain step can cast doubt on a whole derivation. I write these packages for students who, like me, want to see every step and trust the result.
+
+:::: {.pair .tiles}
+::: {#statderiver}
+[![](assets/card-statderiver.svg){fig-alt="Histogram of simulated draws with the derived Beta(4, 6) density drawn over it"}](https://github.com/Jokhrof-Doha/StatDeriveR)
+
+### StatDeriveR
+
+My first package on CRAN. It derives the distributions of transformed variables and order statistics step by step, then checks each result by Monte Carlo simulation.
+
+```r
+install.packages("StatDeriveR")
+```
+
+[CRAN page](https://cran.r-project.org/package=StatDeriveR) · [Code](https://github.com/Jokhrof-Doha/StatDeriveR)
+:::
+
+::: {#smartoptimr}
+[![](assets/card-smartoptimr.svg){fig-alt="Contours of a gamma log-likelihood with Newton steps climbing to the maximum"}](https://github.com/Jokhrof-Doha/smartoptimr)
+
+### smartoptimr
+
+It works out gradients and Hessians symbolically for maximum likelihood, with log-likelihoods for 30 distributions built in. In development, not yet on CRAN.
+
+[Code](https://github.com/Jokhrof-Doha/smartoptimr)
+:::
+::::
+
+## Apps
+
+:::: {.pair .tiles}
+::: {#statsolve}
+[![](assets/card-statsolve.jpg){fig-alt="StatSolve descriptive statistics page"}](https://github.com/Jokhrof-Doha/StatSolve)
+
+### StatSolve
+
+17 calculators for undergraduate statistics, from t-tests to PCA and Kaplan-Meier. Built with Python and Flask.
+
+[Code](https://github.com/Jokhrof-Doha/StatSolve)
+:::
+
+::: {#weather}
+[![](assets/card-weather.jpg){fig-alt="Weather dashboard showing conditions for Dhaka"}](https://jokhrof-042.shinyapps.io/weather_dashboard/)
+
+### Weather dashboard
+
+Weather, air quality, solar and soil conditions for any city. Built with R, Shiny and plotly.
+
+[Open the app](https://jokhrof-042.shinyapps.io/weather_dashboard/) · [Code](https://github.com/Jokhrof-Doha/weather-atmospheric-intelligence-dashboard)
+:::
+::::
+
+## Course work
+
+:::: {.pair .tiles}
+::: {#dynamic-plots}
+[![](assets/card-dynamic-plots.gif){fig-alt="Animated line chart from the presentation"}](https://github.com/Jokhrof-Doha/Dynamic-Plots)
+
+### Dynamic plots in R
+
+A group talk on interactive and animated graphics, given at the R Programming Fest, ISRT, in January 2024.
+
+[Slides and code](https://github.com/Jokhrof-Doha/Dynamic-Plots)
+:::
+
+::: {#statistical-measures}
+### Statistical Measures
+
+A first-year group project: a descriptive analysis of employee salary data, with measures of centre, spread and shape, and a look at why simple straight-line models explained little of the variation.
+
+[Read the report](https://drive.google.com/file/d/1qHubMTvNfNTeg5M0v0QBIUykDCcwwPnN/view)
+:::
+::::

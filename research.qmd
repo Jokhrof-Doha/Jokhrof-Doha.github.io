@@ -1,0 +1,58 @@
+---
+title: "Research"
+description: "Two studies of public health in Bangladesh, each using a national survey."
+page-layout: full
+body-classes: wide
+include-after-body:
+  text: <script src="assets/districts.js"></script><script src="assets/district-chart.js"></script>
+---
+
+## Modern contraceptive use in Bangladesh {#contraceptive-use}
+
+**Oral presentation, paper 286**, [2nd International Conference of Physical Sciences (ICPS 2026)](https://icps2026.sust.edu), SUST, Sylhet, 10–12 December 2026. With Anika Afrin Ridika, Sanjidul Alam and Md. Mahmudul Hasan Pranto.
+
+Two women are both thirty years old. One first married at fifteen, the other at twenty-five. A table organised by age places them side by side, yet their lives have been very different. We studied 52,313 currently married women in the 2025 Multiple Indicator Cluster Survey to learn what such a table leaves unseen.
+
+- Below about age 35, use followed the **years since first marriage** more than age itself.
+- After adjustment, **18 districts**, mainly in the east, had lower use than expected and **19**, mainly in the north-west, had higher use.
+- Smooth age curves and district effects improved the fit by **772 AIC points** over standard logistic regression.
+
+[View the slides](https://github.com/Jokhrof-Doha/contraceptive-use-bangladesh/blob/main/slides/ICPS_2026_paper_286.pdf) · [See the R code](https://github.com/Jokhrof-Doha/contraceptive-use-bangladesh/tree/main/R) · [Read the abstract, page 569](https://icps2026.sust.edu/26_12_2026_ICPS_2026_Abstract_Book.pdf)
+
+### Find a district
+
+```{=html}
+<figure id="district-chart" class="district-chart">
+  <div class="pick"><label for="district">District</label> <select id="district"></select> <p id="reading" aria-live="polite"></p></div>
+  <svg id="district-svg" role="img" aria-label="Adjusted odds ratio of modern contraceptive use for each of 64 districts with 95% credible intervals, from Brahmanbaria, 0.44, to Panchagarh, 1.77. The same values can be read with the district menu."></svg>
+  <figcaption><span class="key low"></span>Lower use than expected <span class="key mid"></span>No clear difference <span class="key high"></span>Higher use than expected. Each dot is one district, and its line is the 95% credible interval. The odds ratio compares a district with the national pattern after adjusting for the women, households and communities surveyed. These are associations, not causes. <a href="https://github.com/Jokhrof-Doha/contraceptive-use-bangladesh/blob/main/results/district_spatial_effects.csv">See all 64 values</a></figcaption>
+</figure>
+```
+
+::: {.pair .figures}
+![Adjusted odds of use by age and age at first marriage.](assets/surface-contraceptive.png){fig-alt="Surface of adjusted odds of modern contraceptive use by woman's age and age at first marriage. Odds are highest soon after marriage and lowest after age 40 among women who married before 15."}
+
+![District effects. Bold outline: the credible interval excludes 1.](assets/map-contraceptive.png){fig-alt="District map of adjusted odds ratios. Lower use forms a belt along the east; higher use is concentrated in the north-west and around Dhaka."}
+:::
+
+## Water, sanitation and hygiene in 64 districts {#wash}
+
+**B.S. project**, University of Dhaka, March 2026. Supervised by Nasrin Lipi, Assistant Professor at ISRT.
+
+:::: {.beside}
+::: {}
+Safe water, a decent toilet and a place to wash one's hands are the foundations of a healthy life. In Bangladesh, they still depend greatly on where a family lives. In 2019, the share of households with improved water, improved sanitation and a basic handwashing facility together ranged from 11 percent in one district to 60 percent in another.
+
+National averages hide that distance, and I wanted it to be seen. Using the 2019 Multiple Indicator Cluster Survey, I grouped all 64 districts by the services their households have, and compared three clustering methods to test whether the pattern holds.
+
+- **28 districts** were classed as vulnerable, **33** as relatively secure and **3** as transitional.
+- Vulnerable districts gather along the southern coast, in the south-east and in the north-centre.
+- K-means and fuzzy C-means drew nearly the same map (adjusted Rand index 0.94); Ward's method agreed less closely (0.71 and 0.65).
+
+I remain sincerely grateful to my supervisor, whose steady guidance made this work possible.
+
+[Read the report](https://github.com/Jokhrof-Doha/wash-districts-bangladesh/blob/main/Project_report_Doha.pdf) · [See the R code](https://github.com/Jokhrof-Doha/wash-districts-bangladesh/blob/main/analysis.Rmd)
+:::
+
+![Vulnerable, transitional and relatively secure districts.](assets/map-wash.png){fig-alt="Map of Bangladesh by district. Vulnerable districts concentrate along the southern coast, the south-east and the north-centre; relatively secure districts are mostly in the north-west and centre-west."}
+::::

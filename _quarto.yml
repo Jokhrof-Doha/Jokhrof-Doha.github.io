@@ -3,35 +3,53 @@ project:
   output-dir: docs
   render:
     - index.qmd
-    - about.qmd
+    - research.qmd
+    - projects.qmd
+    - blog.qmd
+    - photography.qmd
+    - cv.qmd
     - "posts/**/*.qmd"
   resources:
     - .nojekyll
+    - assets/**
+    - photos/**
+    - cv/**
 lang: en-GB
 website:
   title: "Jokhrof Ahmed Doha"
-  description: "Notes on statistics, from a student of applied statistics and data science at the University of Dhaka."
+  description: "Jokhrof Ahmed Doha studies applied statistics and data science at the University of Dhaka, with a focus on biostatistics and public health."
   site-url: https://jokhrof-doha.github.io
   open-graph: true
   search: true
+  image: assets/portrait.jpg
   navbar:
     right:
-      - text: Posts
-        href: index.qmd
-      - text: About
-        href: about.qmd
-      - text: GitHub
-        href: https://github.com/Jokhrof-Doha
+      - text: Research
+        href: research.qmd
+      - text: Projects
+        href: projects.qmd
+      - text: Blog
+        href: blog.qmd
+      - text: Photos and songs
+        href: photography.qmd
+      - text: CV
+        href: cv.qmd
   page-footer:
     left: "Jokhrof Ahmed Doha, University of Dhaka"
     right:
-      - text: RSS
-        href: index.xml
+      - text: Email
+        href: mailto:jadoha28@isrt.ac.bd
+      - text: LinkedIn
+        href: https://www.linkedin.com/in/jokhrof-ahmed-doha-b8614b261/
+      - text: GitHub
+        href: https://github.com/Jokhrof-Doha
+      - text: Blog feed (RSS)
+        href: blog.xml
 format:
   html:
     theme:
-      light: [cosmo, theme-light.scss, theme.scss]
-      dark: [cosmo, theme-dark.scss, theme.scss]
+      light: [cosmo, theme-light.scss, theme.scss, site.scss]
+      dark: [cosmo, theme-dark.scss, theme.scss, site.scss]
     toc: false
     code-fold: true
     code-summary: "Show the R code"

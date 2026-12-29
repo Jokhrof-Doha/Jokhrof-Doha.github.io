@@ -140,32 +140,158 @@
     "text": "Notes\nThe simulations use a normal approximation with equally spaced looks. The published constant for five looks is about 2.04; the simulation gives 2.046.\nArmitage, P., McPherson, C. K., & Rowe, B. C. (1969). Repeated significance tests on accumulating data. Journal of the Royal Statistical Society, Series A, 132(2), 235–244. doi:10.2307/2343787\nLan, K. K. G., & DeMets, D. L. (1983). Discrete sequential boundaries for clinical trials. Biometrika, 70(3), 659–663. doi:10.1093/biomet/70.3.659\nO’Brien, P. C., & Fleming, T. R. (1979). A multiple testing procedure for clinical trials. Biometrics, 35(3), 549–556. doi:10.2307/2530245"
   },
   {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
+    "objectID": "cv.html",
+    "href": "cv.html",
+    "title": "Curriculum vitae",
     "section": "",
-    "text": "I am an M.S. student in Applied Statistics and Data Science at the University of Dhaka. I am interested in biostatistics for medicine and public health: clinical trials and drug development, epidemiology, causal inference and Bayesian methods. I also write R packages.\nYou can see my research, packages and CV on my GitHub profile, or write to me at jadoha28@isrt.ac.bd. If you find a mistake in a post, please tell me and I will correct it."
+    "text": "Download the PDF jadoha28@isrt.ac.bd LinkedIn GitHub"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Notes on statistics",
+    "objectID": "cv.html#education",
+    "href": "cv.html#education",
+    "title": "Curriculum vitae",
+    "section": "Education",
+    "text": "Education\n\n2026 to present\n\nM.S. in Applied Statistics and Data Science, IASDS, University of Dhaka\nCoursework: causal inference, longitudinal and clustered data analysis, Bayesian methods, spatial statistics, statistical computing, survey sampling\n\n2022 to 2026\n\nB.Sc. in Applied Statistics, IASDS, University of Dhaka. CGPA 3.69/4.00\nCoursework: statistical inference, linear regression, generalized linear models, multivariate statistics, sampling methods, design and analysis of experiments, time series, lifetime data analysis, econometric methods, probability and stochastic processes, epidemiology, demography, research methodology, industrial statistics and operations research, and 11 courses in statistical computing\n\n2019 to 2021\n\nHigher Secondary Certificate, Govt. Rajendra College, Faridpur. GPA 5.00/5.00\n\n2012 to 2019\n\nSecondary School Certificate, Faridpur Zilla School, Faridpur. GPA 5.00/5.00"
+  },
+  {
+    "objectID": "cv.html#research",
+    "href": "cv.html#research",
+    "title": "Curriculum vitae",
+    "section": "Research",
+    "text": "Research\n\nDecember 2026\n\nNonlinear age effects and district variation in modern contraceptive use in Bangladesh\nOral presentation, 2nd International Conference of Physical Sciences (ICPS 2026), SUST, Sylhet. With A. A. Ridika, S. Alam and M. M. H. Pranto\n\nMarch 2026\n\nDistrict-level WASH vulnerability typology in Bangladesh\nB.S. project using MICS 2019, supervised by Nasrin Lipi, Assistant Professor, ISRT"
+  },
+  {
+    "objectID": "cv.html#software",
+    "href": "cv.html#software",
+    "title": "Curriculum vitae",
+    "section": "Software",
+    "text": "Software\n\n2026\n\nStatDeriveR, R package on CRAN\nDoha, J. A. (2026). StatDeriveR: Step-by-Step Derivation and Simulation Verification in Mathematical Statistics. doi:10.32614/CRAN.package.StatDeriveR\n\nFebruary 2026\n\nStatSolve, a web app for statistical learning, written in Python and Flask\n\nJanuary 2024\n\nInteractive data visualization in R, course project and talk"
+  },
+  {
+    "objectID": "cv.html#skills",
+    "href": "cv.html#skills",
+    "title": "Curriculum vitae",
+    "section": "Skills",
+    "text": "Skills\n\nProficient\n\nR, Stata, R Markdown, Microsoft Office\n\nIntermediate\n\nC, LaTeX\n\nBeginner\n\nPython, SPSS\n\nLanguages\n\nBengali and English, both proficient"
+  },
+  {
+    "objectID": "blog.html",
+    "href": "blog.html",
+    "title": "Blog: notes on statistics",
     "section": "",
     "text": "Five posts on how we learn whether a medicine helps, from a newspaper headline to modern causal inference. Each one is a little harder than the last.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEpidemiology\n\n\nPublic health\n\n\n\nOne clinical trial, three honest ways to report it, and why they sound so different.\n\n\n\n\n\n6 min\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEpidemiology\n\n\nCausal inference\n\n\n\nHow a treatment can win among every kind of patient and still lose in the total.\n\n\n\n\n\n5 min\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nClinical trials\n\n\nBiostatistics\n\n\n\nChecking the results early feels responsible. Done carelessly, it can make a useless drug look effective.\n\n\n\n\n\n7 min\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBayesian\n\n\nClinical trials\n\n\n\nA Bayesian look at the most expensive question in drug development, and why 90% power is not a 90% chance.\n\n\n\n\n\n8 min\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCausal inference\n\n\nEpidemiology\n\n\nBiostatistics\n\n\n\nTreatment changes the patient, and the patient changes the treatment. Ordinary regression cannot follow, but g-methods can.\n\n\n\n\n\n10 min\n\n\n\n\n\n\nNo matching items"
   },
   {
-    "objectID": "index.html#does-the-treatment-work",
-    "href": "index.html#does-the-treatment-work",
-    "title": "Notes on statistics",
+    "objectID": "blog.html#does-the-treatment-work",
+    "href": "blog.html#does-the-treatment-work",
+    "title": "Blog: notes on statistics",
     "section": "",
     "text": "Five posts on how we learn whether a medicine helps, from a newspaper headline to modern causal inference. Each one is a little harder than the last.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEpidemiology\n\n\nPublic health\n\n\n\nOne clinical trial, three honest ways to report it, and why they sound so different.\n\n\n\n\n\n6 min\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEpidemiology\n\n\nCausal inference\n\n\n\nHow a treatment can win among every kind of patient and still lose in the total.\n\n\n\n\n\n5 min\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nClinical trials\n\n\nBiostatistics\n\n\n\nChecking the results early feels responsible. Done carelessly, it can make a useless drug look effective.\n\n\n\n\n\n7 min\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBayesian\n\n\nClinical trials\n\n\n\nA Bayesian look at the most expensive question in drug development, and why 90% power is not a 90% chance.\n\n\n\n\n\n8 min\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCausal inference\n\n\nEpidemiology\n\n\nBiostatistics\n\n\n\nTreatment changes the patient, and the patient changes the treatment. Ordinary regression cannot follow, but g-methods can.\n\n\n\n\n\n10 min\n\n\n\n\n\n\nNo matching items"
   },
   {
-    "objectID": "index.html#other-notes",
-    "href": "index.html#other-notes",
-    "title": "Notes on statistics",
+    "objectID": "blog.html#other-notes",
+    "href": "blog.html#other-notes",
+    "title": "Blog: notes on statistics",
     "section": "Other notes",
     "text": "Other notes\n\n\n\n\n\n\n\n\n\n\nIs n = 30 really enough?\n\n\n\n\n\nThe most familiar rule in introductory statistics works well for some data and quietly fails for others.\n\n\n\n\n\n29 Dec 2026\n\n\n7 min\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "research.html",
+    "href": "research.html",
+    "title": "Research",
+    "section": "",
+    "text": "Oral presentation, paper 286, 2nd International Conference of Physical Sciences (ICPS 2026), SUST, Sylhet, 10–12 December 2026. With Anika Afrin Ridika, Sanjidul Alam and Md. Mahmudul Hasan Pranto.\nTwo women are both thirty years old. One first married at fifteen, the other at twenty-five. A table organised by age places them side by side, yet their lives have been very different. We studied 52,313 currently married women in the 2025 Multiple Indicator Cluster Survey to learn what such a table leaves unseen.\n\nBelow about age 35, use followed the years since first marriage more than age itself.\nAfter adjustment, 18 districts, mainly in the east, had lower use than expected and 19, mainly in the north-west, had higher use.\nSmooth age curves and district effects improved the fit by 772 AIC points over standard logistic regression.\n\nView the slides · See the R code · Read the abstract, page 569\n\n\n\n  District  \n  \n  Lower use than expected No clear difference Higher use than expected. Each dot is one district, and its line is the 95% credible interval. The odds ratio compares a district with the national pattern after adjusting for the women, households and communities surveyed. These are associations, not causes. See all 64 values\n\n\n\n\n\nAdjusted odds of use by age and age at first marriage.\n\n\n\n\n\nDistrict effects. Bold outline: the credible interval excludes 1."
+  },
+  {
+    "objectID": "research.html#contraceptive-use",
+    "href": "research.html#contraceptive-use",
+    "title": "Research",
+    "section": "",
+    "text": "Oral presentation, paper 286, 2nd International Conference of Physical Sciences (ICPS 2026), SUST, Sylhet, 10–12 December 2026. With Anika Afrin Ridika, Sanjidul Alam and Md. Mahmudul Hasan Pranto.\nTwo women are both thirty years old. One first married at fifteen, the other at twenty-five. A table organised by age places them side by side, yet their lives have been very different. We studied 52,313 currently married women in the 2025 Multiple Indicator Cluster Survey to learn what such a table leaves unseen.\n\nBelow about age 35, use followed the years since first marriage more than age itself.\nAfter adjustment, 18 districts, mainly in the east, had lower use than expected and 19, mainly in the north-west, had higher use.\nSmooth age curves and district effects improved the fit by 772 AIC points over standard logistic regression.\n\nView the slides · See the R code · Read the abstract, page 569\n\n\n\n  District  \n  \n  Lower use than expected No clear difference Higher use than expected. Each dot is one district, and its line is the 95% credible interval. The odds ratio compares a district with the national pattern after adjusting for the women, households and communities surveyed. These are associations, not causes. See all 64 values\n\n\n\n\n\nAdjusted odds of use by age and age at first marriage.\n\n\n\n\n\nDistrict effects. Bold outline: the credible interval excludes 1."
+  },
+  {
+    "objectID": "research.html#wash",
+    "href": "research.html#wash",
+    "title": "Research",
+    "section": "Water, sanitation and hygiene in 64 districts",
+    "text": "Water, sanitation and hygiene in 64 districts\nB.S. project, University of Dhaka, March 2026. Supervised by Nasrin Lipi, Assistant Professor at ISRT.\n\n\nSafe water, a decent toilet and a place to wash one’s hands are the foundations of a healthy life. In Bangladesh, they still depend greatly on where a family lives. In 2019, the share of households with improved water, improved sanitation and a basic handwashing facility together ranged from 11 percent in one district to 60 percent in another.\nNational averages hide that distance, and I wanted it to be seen. Using the 2019 Multiple Indicator Cluster Survey, I grouped all 64 districts by the services their households have, and compared three clustering methods to test whether the pattern holds.\n\n28 districts were classed as vulnerable, 33 as relatively secure and 3 as transitional.\nVulnerable districts gather along the southern coast, in the south-east and in the north-centre.\nK-means and fuzzy C-means drew nearly the same map (adjusted Rand index 0.94); Ward’s method agreed less closely (0.71 and 0.65).\n\nI remain sincerely grateful to my supervisor, whose steady guidance made this work possible.\nRead the report · See the R code\n\n\n\n\nVulnerable, transitional and relatively secure districts."
+  },
+  {
+    "objectID": "projects.html",
+    "href": "projects.html",
+    "title": "Projects",
+    "section": "",
+    "text": "Mathematical statistics asks for patience, and one uncertain step can cast doubt on a whole derivation. I write these packages for students who, like me, want to see every step and trust the result.\n\n\n\n\n\nMy first package on CRAN. It derives the distributions of transformed variables and order statistics step by step, then checks each result by Monte Carlo simulation.\ninstall.packages(\"StatDeriveR\")\nCRAN page · Code\n\n\n\n\n\n\nIt works out gradients and Hessians symbolically for maximum likelihood, with log-likelihoods for 30 distributions built in. In development, not yet on CRAN.\nCode"
+  },
+  {
+    "objectID": "projects.html#r-packages",
+    "href": "projects.html#r-packages",
+    "title": "Projects",
+    "section": "",
+    "text": "Mathematical statistics asks for patience, and one uncertain step can cast doubt on a whole derivation. I write these packages for students who, like me, want to see every step and trust the result.\n\n\n\n\n\nMy first package on CRAN. It derives the distributions of transformed variables and order statistics step by step, then checks each result by Monte Carlo simulation.\ninstall.packages(\"StatDeriveR\")\nCRAN page · Code\n\n\n\n\n\n\nIt works out gradients and Hessians symbolically for maximum likelihood, with log-likelihoods for 30 distributions built in. In development, not yet on CRAN.\nCode"
+  },
+  {
+    "objectID": "projects.html#apps",
+    "href": "projects.html#apps",
+    "title": "Projects",
+    "section": "Apps",
+    "text": "Apps\n\n\n\n\nStatSolve\n17 calculators for undergraduate statistics, from t-tests to PCA and Kaplan-Meier. Built with Python and Flask.\nCode\n\n\n\n\n\nWeather dashboard\nWeather, air quality, solar and soil conditions for any city. Built with R, Shiny and plotly.\nOpen the app · Code"
+  },
+  {
+    "objectID": "projects.html#course-work",
+    "href": "projects.html#course-work",
+    "title": "Projects",
+    "section": "Course work",
+    "text": "Course work\n\n\n\n\nDynamic plots in R\nA group talk on interactive and animated graphics, given at the R Programming Fest, ISRT, in January 2024.\nSlides and code\n\n\n\nStatistical Measures\nA first-year group project: a descriptive analysis of employee salary data, with measures of centre, spread and shape, and a look at why simple straight-line models explained little of the variation.\nRead the report"
+  },
+  {
+    "objectID": "photography.html",
+    "href": "photography.html",
+    "title": "Photos and songs",
+    "section": "",
+    "text": "“Perhaps one of the most beautiful photographs I have ever captured in my life.”"
+  },
+  {
+    "objectID": "photography.html#second-independence",
+    "href": "photography.html#second-independence",
+    "title": "Photos and songs",
+    "section": "",
+    "text": "“Perhaps one of the most beautiful photographs I have ever captured in my life.”"
+  },
+  {
+    "objectID": "photography.html#the-crown-effect",
+    "href": "photography.html#the-crown-effect",
+    "title": "Photos and songs",
+    "section": "The crown effect",
+    "text": "The crown effect\nHow crown architecture influences light capture, growth patterns and ecological interactions within plant communities."
+  },
+  {
+    "objectID": "photography.html#everyday-scenes",
+    "href": "photography.html#everyday-scenes",
+    "title": "Photos and songs",
+    "section": "Everyday scenes",
+    "text": "Everyday scenes"
+  },
+  {
+    "objectID": "photography.html#university-of-dhaka",
+    "href": "photography.html#university-of-dhaka",
+    "title": "Photos and songs",
+    "section": "University of Dhaka",
+    "text": "University of Dhaka"
+  },
+  {
+    "objectID": "photography.html#songs",
+    "href": "photography.html#songs",
+    "title": "Photos and songs",
+    "section": "Songs",
+    "text": "Songs\nIn 2025 I gave my first performance, at the ISRT picnic, representing the organising batch. I sang “Aro Ekbar” by Fossils. Watch it on YouTube"
+  },
+  {
+    "objectID": "photography.html#isrt-life",
+    "href": "photography.html#isrt-life",
+    "title": "Photos and songs",
+    "section": "ISRT life",
+    "text": "ISRT life\nThe launching day of Applied Statistics and Data Science.\n\n\n\n\n\nThe reception of our batch, the 28th, and the ISRT picnic of 2022, when we were in first year.\n\n\n\n\nSaree-Panjabi Day and the photographic exhibition."
   },
   {
     "objectID": "posts/evidence/better-in-every-group/index.html",
