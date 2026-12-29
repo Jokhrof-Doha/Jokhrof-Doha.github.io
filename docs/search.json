@@ -1,0 +1,58 @@
+[
+  {
+    "objectID": "posts/is-30-enough/index.html",
+    "href": "posts/is-30-enough/index.html",
+    "title": "Is n = 30 really enough?",
+    "section": "",
+    "text": "Many of us learn it in our first statistics course: once a sample reaches 30, the central limit theorem takes over, and we may use the usual confidence interval for a mean.\nThe theorem is true. The number 30 is not part of it. The theorem says what happens as \\(n\\) grows without limit, and it does not say how quickly.\nSo let us test the rule. A 95% confidence interval makes a promise we can check: over many samples, about 95% of the intervals should contain the true mean."
+  },
+  {
+    "objectID": "posts/is-30-enough/index.html#the-test",
+    "href": "posts/is-30-enough/index.html#the-test",
+    "title": "Is n = 30 really enough?",
+    "section": "The test",
+    "text": "The test\nWe draw many samples from a population whose mean we know, compute the usual interval each time, and count how often it contains the truth.\n\\[\\bar{x} \\pm t_{0.975,\\,n-1}\\,\\frac{s}{\\sqrt{n}}\\]\nWe use three populations. The normal is symmetric. The exponential is skewed, like waiting times. The lognormal is more skewed still, with a long right tail that often resembles incomes or hospital costs.\n\n\nShow the R code\nset.seed(2026)\nB &lt;- 20000   # samples for each setting\n\npopulations &lt;- list(\n  Normal      = list(draw = rnorm,  mean = 0),\n  Exponential = list(draw = rexp,   mean = 1),\n  Lognormal   = list(draw = rlnorm, mean = exp(0.5))\n)\n\ncheck_interval &lt;- function(pop, n) {\n  x    &lt;- matrix(pop$draw(n * B), nrow = B)\n  xbar &lt;- rowMeans(x)\n  s    &lt;- sqrt(rowSums((x - xbar)^2) / (n - 1))\n  half &lt;- qt(0.975, n - 1) * s / sqrt(n)\n  data.frame(n = n,\n             covered   = mean(abs(xbar - pop$mean) &lt;= half),\n             too_low   = mean(xbar + half &lt; pop$mean),   # interval lies below the true mean\n             too_high  = mean(xbar - half &gt; pop$mean))   # interval lies above it\n}\n\nsizes   &lt;- c(5, 10, 20, 30, 50, 100, 200, 500)\nresults &lt;- do.call(rbind, lapply(names(populations), function(p)\n  cbind(population = p, do.call(rbind, lapply(sizes, check_interval, pop = populations[[p]])))))\nresults$population &lt;- factor(results$population, names(populations))"
+  },
+  {
+    "objectID": "posts/is-30-enough/index.html#what-happens-at-30",
+    "href": "posts/is-30-enough/index.html#what-happens-at-30",
+    "title": "Is n = 30 really enough?",
+    "section": "What happens at 30",
+    "text": "What happens at 30\n\n\nShow the R code\nends &lt;- data.frame(population = factor(names(cols), names(cols)), x = 5.4, y = c(96.3, 92.2, 80.6))\ncoverage_plot &lt;- ggplot(results, aes(n, 100 * covered, colour = population)) +\n  geom_vline(xintercept = 30, colour = \"#4a5f80\") +\n  geom_hline(yintercept = 95, linetype = \"dashed\", colour = ink, linewidth = .4) +\n  geom_line(linewidth = 1.1) + geom_point(size = 2.6) +\n  geom_text(data = ends, aes(x, y, label = population), hjust = 0, size = 4.4, fontface = \"bold\") +\n  scale_x_log10(breaks = sizes) + scale_y_continuous(labels = function(v) paste0(v, \"%\"), limits = c(79, 97.5)) +\n  scale_colour_manual(values = cols) + labs(x = \"Sample size (log scale)\", y = \"Intervals containing the true mean\") + theme_blog\ncoverage_plot\n\n\n\n\n\n\n\n\nFigure 1: How often a 95% interval contains the true mean. The dashed line marks the promised 95%, and the vertical line marks n = 30.\n\n\n\n\n\nFor normal data the promise holds at every sample size: 94.9% at \\(n = 30\\).\nFor exponential data, coverage at 30 is 92.9%. That is not perfect, but many people would accept it.\nFor lognormal data it is 87.9%. An interval we call 95% misses the true mean about 12 times in 100, more than twice as often as promised. Even at \\(n = 500\\), coverage reaches only 93.9%."
+  },
+  {
+    "objectID": "posts/is-30-enough/index.html#the-misses-are-not-balanced",
+    "href": "posts/is-30-enough/index.html#the-misses-are-not-balanced",
+    "title": "Is n = 30 really enough?",
+    "section": "The misses are not balanced",
+    "text": "The misses are not balanced\nA 95% interval should miss 2.5% of the time on each side. Here is where it actually misses at \\(n = 30\\).\n\n\nShow the R code\nat30 &lt;- subset(results, n == 30)\nsides &lt;- rbind(data.frame(population = at30$population, side = \"Too low\",  miss = 100 * at30$too_low),\n               data.frame(population = at30$population, side = \"Too high\", miss = 100 * at30$too_high))\nsides$side &lt;- factor(sides$side, c(\"Too low\", \"Too high\"))\nggplot(sides, aes(side, miss, fill = population)) +\n  geom_col(width = .58) + geom_hline(yintercept = 2.5, linetype = \"dashed\", colour = ink, linewidth = .4) +\n  geom_text(aes(label = pct(miss)), vjust = -.6, colour = ink, size = 4) + facet_wrap(~population) +\n  scale_fill_manual(values = cols) + scale_y_continuous(labels = function(v) paste0(v, \"%\"), limits = c(0, 14)) +\n  labs(x = \"Position of the interval relative to the true mean\", y = \"Share of samples\") + theme_blog\n\n\n\n\n\n\n\n\nFigure 2: Where the 95% interval misses at n = 30. The dashed line marks the 2.5% expected on each side.\n\n\n\n\n\nWith lognormal data, the whole interval lies below the true mean in 11.9% of samples, and above it in only 0.2%.\nThe reason is simple. The mean of a skewed population depends on rare, large values. A sample of 30 often contains none of the largest ones. Its mean is then too small, and its standard deviation is too small as well. The interval is therefore in the wrong place and too narrow at the same time.\nIf the data were hospital costs, we would tend to underestimate the average cost, and feel confident about it."
+  },
+  {
+    "objectID": "posts/is-30-enough/index.html#what-to-do-instead",
+    "href": "posts/is-30-enough/index.html#what-to-do-instead",
+    "title": "Is n = 30 really enough?",
+    "section": "What to do instead",
+    "text": "What to do instead\n\nLook at the data first. A histogram tells you more about whether 30 is enough than the number 30 does.\nAsk how skewed the population is. The more skewed it is, the larger the sample you need. No single number works for every problem.\nBe careful with the log transform. It can make the interval behave well, but it answers a different question: back-transformed, it describes the geometric mean and not the average.\nConsider a bootstrap t interval. It adapts to skewness and often does better, although it cannot recover large values that the sample never saw. Hesterberg (2015) explains this clearly for students and teachers.\nSimulate. The code above is short. Replace the population with one that resembles your own data, and see what your interval really delivers.\n\n\nThe central limit theorem tells us that the normal curve is coming. It does not tell us that it has arrived."
+  },
+  {
+    "objectID": "posts/is-30-enough/index.html#notes",
+    "href": "posts/is-30-enough/index.html#notes",
+    "title": "Is n = 30 really enough?",
+    "section": "Notes",
+    "text": "Notes\nEach point uses 20,000 simulated samples, so a coverage near 95% has a simulation standard error of about 0.15 percentage points. The lognormal has log-mean 0 and log-standard deviation 1.\nHesterberg, T. C. (2015). What teachers should know about the bootstrap: Resampling in the undergraduate statistics curriculum. The American Statistician, 69(4), 371–386. doi:10.1080/00031305.2015.1089789"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Notes on statistics",
+    "section": "",
+    "text": "Is n = 30 really enough?\n\n\n\n\n\nThe most familiar rule in introductory statistics works well for some data and quietly fails for others.\n\n\n\n\n\n29 Dec 2026\n\n\n7 min\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "I am an M.S. student in Applied Statistics and Data Science at the University of Dhaka. My interests are biostatistics, public health research and R packages.\nYou can see my research, packages and CV on my GitHub profile, or write to me at jadoha28@isrt.ac.bd. If you find a mistake in a post, please tell me and I will correct it."
+  }
+]

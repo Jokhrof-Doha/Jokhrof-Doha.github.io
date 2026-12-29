@@ -1,0 +1,26 @@
+---
+title: "Your title, written as a question or a claim"
+description: "One sentence that says what the reader will learn."
+date: 2027-01-01
+image: thumbnail.png
+draft: true
+---
+
+Start with the question. What does the reader believe now, and why might it be wrong?
+
+## Show one example
+
+Explain the idea in plain words first. Then add the equation, if it helps:
+
+$$\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$$
+
+```{r}
+#| label: fig-example
+#| fig-cap: "Say what the reader should notice."
+#| fig-alt: "Describe the chart for someone who cannot see it."
+hist(rexp(200), main = NULL, xlab = "Value")
+```
+
+## What it means in practice
+
+End with what the reader should do differently.

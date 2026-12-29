@@ -1,0 +1,15 @@
+---
+title: "Notes on statistics"
+description: "Common ideas from statistics, tested with code instead of taken on trust."
+listing:
+  contents: posts
+  sort: "date desc"
+  type: default
+  fields: [image, title, description, date, reading-time]
+  feed: true
+  sort-ui: false
+  filter-ui: false
+  date-format: "D MMM YYYY"
+page-layout: article
+title-block-banner: false
+---

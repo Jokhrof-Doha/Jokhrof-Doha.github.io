@@ -1,0 +1,661 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss  xmlns:atom="http://www.w3.org/2005/Atom" 
+      xmlns:media="http://search.yahoo.com/mrss/" 
+      xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+      xmlns:dc="http://purl.org/dc/elements/1.1/" 
+      version="2.0">
+<channel>
+<title>Jokhrof Ahmed Doha</title>
+<link>https://jokhrof-doha.github.io/</link>
+<atom:link href="https://jokhrof-doha.github.io/index.xml" rel="self" type="application/rss+xml"/>
+<description>Common ideas from statistics, tested with code instead of taken on trust.</description>
+<generator>quarto-1.6.37</generator>
+<lastBuildDate>Mon, 28 Dec 2026 18:00:00 GMT</lastBuildDate>
+<item>
+  <title>Is n = 30 really enough?</title>
+  <dc:creator>Jokhrof Ahmed Doha</dc:creator>
+  <link>https://jokhrof-doha.github.io/posts/is-30-enough/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>Many of us learn it in our first statistics course: once a sample reaches 30, the central limit theorem takes over, and we may use the usual confidence interval for a mean.</p>
+<p>The theorem is true. The number 30 is not part of it. The theorem says what happens as <img src="https://latex.codecogs.com/png.latex?n"> grows without limit, and it does not say how quickly.</p>
+<p>So let us test the rule. A 95% confidence interval makes a promise we can check: over many samples, about 95% of the intervals should contain the true mean.</p>
+<section id="the-test" class="level2">
+<h2 class="anchored" data-anchor-id="the-test">The test</h2>
+<p>We draw many samples from a population whose mean we know, compute the usual interval each time, and count how often it contains the truth.</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbar%7Bx%7D%20%5Cpm%20t_%7B0.975,%5C,n-1%7D%5C,%5Cfrac%7Bs%7D%7B%5Csqrt%7Bn%7D%7D"></p>
+<p>We use three populations. The <strong>normal</strong> is symmetric. The <strong>exponential</strong> is skewed, like waiting times. The <strong>lognormal</strong> is more skewed still, with a long right tail that often resembles incomes or hospital costs.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">set.seed</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2026</span>)</span>
+<span id="cb1-2">B <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">20000</span>   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># samples for each setting</span></span>
+<span id="cb1-3"></span>
+<span id="cb1-4">populations <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">list</span>(</span>
+<span id="cb1-5">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Normal      =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">list</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">draw =</span> rnorm,  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">mean =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>),</span>
+<span id="cb1-6">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Exponential =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">list</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">draw =</span> rexp,   <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">mean =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>),</span>
+<span id="cb1-7">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Lognormal   =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">list</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">draw =</span> rlnorm, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">mean =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">exp</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.5</span>))</span>
+<span id="cb1-8">)</span>
+<span id="cb1-9"></span>
+<span id="cb1-10">check_interval <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(pop, n) {</span>
+<span id="cb1-11">  x    <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">matrix</span>(pop<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">draw</span>(n <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> B), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">nrow =</span> B)</span>
+<span id="cb1-12">  xbar <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rowMeans</span>(x)</span>
+<span id="cb1-13">  s    <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sqrt</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rowSums</span>((x <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> xbar)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> (n <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>))</span>
+<span id="cb1-14">  half <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">qt</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.975</span>, n <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> s <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sqrt</span>(n)</span>
+<span id="cb1-15">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">n =</span> n,</span>
+<span id="cb1-16">             <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">covered   =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">abs</span>(xbar <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> pop<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>mean) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&lt;=</span> half),</span>
+<span id="cb1-17">             <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">too_low   =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(xbar <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> half <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&lt;</span> pop<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>mean),   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># interval lies below the true mean</span></span>
+<span id="cb1-18">             <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">too_high  =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(xbar <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> half <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;</span> pop<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>mean))   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># interval lies above it</span></span>
+<span id="cb1-19">}</span>
+<span id="cb1-20"></span>
+<span id="cb1-21">sizes   <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">20</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">30</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">50</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">200</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">500</span>)</span>
+<span id="cb1-22">results <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">do.call</span>(rbind, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">lapply</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">names</span>(populations), <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(p)</span>
+<span id="cb1-23">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">cbind</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">population =</span> p, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">do.call</span>(rbind, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">lapply</span>(sizes, check_interval, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">pop =</span> populations[[p]])))))</span>
+<span id="cb1-24">results<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>population <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">factor</span>(results<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>population, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">names</span>(populations))</span></code></pre></div>
+</details>
+</div>
+</section>
+<section id="what-happens-at-30" class="level2">
+<h2 class="anchored" data-anchor-id="what-happens-at-30">What happens at 30</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1">ends <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">population =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">factor</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">names</span>(cols), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">names</span>(cols)), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5.4</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">96.3</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">92.2</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">80.6</span>))</span>
+<span id="cb2-2">coverage_plot <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggplot</span>(results, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(n, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> covered, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> population)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb2-3">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_vline</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">xintercept =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">30</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#4a5f80"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb2-4">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_hline</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">yintercept =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">95</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linetype =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"dashed"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> ink, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linewidth =</span> .<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb2-5">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_line</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linewidth =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.1</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_point</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.6</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb2-6">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_text</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> ends, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(x, y, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">label =</span> population), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">hjust =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4.4</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fontface =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"bold"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb2-7">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_x_log10</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">breaks =</span> sizes) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_y_continuous</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">labels =</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(v) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">paste0</span>(v, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"%"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">limits =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">79</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">97.5</span>)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb2-8">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_colour_manual</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">values =</span> cols) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Sample size (log scale)"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Intervals containing the true mean"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> theme_blog</span>
+<span id="cb2-9">coverage_plot</span></code></pre></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-coverage" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Line chart of coverage by sample size. The normal population stays at 95 percent throughout. The exponential and lognormal start well below and rise slowly, and the lognormal is still below 95 percent at n = 500.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-coverage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://jokhrof-doha.github.io/posts/is-30-enough/index_files/figure-html/fig-coverage-1.png" class="img-fluid figure-img" alt="Line chart of coverage by sample size. The normal population stays at 95 percent throughout. The exponential and lognormal start well below and rise slowly, and the lognormal is still below 95 percent at n = 500." width="1480">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-coverage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: How often a 95% interval contains the true mean. The dashed line marks the promised 95%, and the vertical line marks n = 30.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>For normal data the promise holds at every sample size: 94.9% at <img src="https://latex.codecogs.com/png.latex?n%20=%2030">.</p>
+<p>For exponential data, coverage at 30 is 92.9%. That is not perfect, but many people would accept it.</p>
+<p>For lognormal data it is 87.9%. An interval we call 95% misses the true mean about 12 times in 100, more than twice as often as promised. Even at <img src="https://latex.codecogs.com/png.latex?n%20=%20500">, coverage reaches only 93.9%.</p>
+</section>
+<section id="the-misses-are-not-balanced" class="level2">
+<h2 class="anchored" data-anchor-id="the-misses-are-not-balanced">The misses are not balanced</h2>
+<p>A 95% interval should miss 2.5% of the time on each side. Here is where it actually misses at <img src="https://latex.codecogs.com/png.latex?n%20=%2030">.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">at30 <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">subset</span>(results, n <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">30</span>)</span>
+<span id="cb3-2">sides <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rbind</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">population =</span> at30<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>population, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">side =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Too low"</span>,  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">miss =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> at30<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>too_low),</span>
+<span id="cb3-3">               <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">population =</span> at30<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>population, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">side =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Too high"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">miss =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> at30<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>too_high))</span>
+<span id="cb3-4">sides<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>side <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">factor</span>(sides<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>side, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Too low"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Too high"</span>))</span>
+<span id="cb3-5"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggplot</span>(sides, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(side, miss, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> population)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb3-6">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_col</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">width =</span> .<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">58</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_hline</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">yintercept =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.5</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linetype =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"dashed"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> ink, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linewidth =</span> .<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb3-7">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_text</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">label =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pct</span>(miss)), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">vjust =</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>.<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">6</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> ink, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">facet_wrap</span>(<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span>population) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb3-8">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_fill_manual</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">values =</span> cols) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_y_continuous</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">labels =</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(v) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">paste0</span>(v, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"%"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">limits =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">14</span>)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb3-9">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Position of the interval relative to the true mean"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Share of samples"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> theme_blog</span></code></pre></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-sides" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Bar chart of misses at n = 30. The normal misses about 2.5 percent on each side. The exponential and lognormal miss mostly because the whole interval lies below the true mean.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sides-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://jokhrof-doha.github.io/posts/is-30-enough/index_files/figure-html/fig-sides-1.png" class="img-fluid figure-img" alt="Bar chart of misses at n = 30. The normal misses about 2.5 percent on each side. The exponential and lognormal miss mostly because the whole interval lies below the true mean." width="1480">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sides-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Where the 95% interval misses at n = 30. The dashed line marks the 2.5% expected on each side.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>With lognormal data, the whole interval lies below the true mean in 11.9% of samples, and above it in only 0.2%.</p>
+<p>The reason is simple. The mean of a skewed population depends on rare, large values. A sample of 30 often contains none of the largest ones. Its mean is then too small, and its standard deviation is too small as well. The interval is therefore in the wrong place and too narrow at the same time.</p>
+<p>If the data were hospital costs, we would tend to underestimate the average cost, and feel confident about it.</p>
+</section>
+<section id="what-to-do-instead" class="level2">
+<h2 class="anchored" data-anchor-id="what-to-do-instead">What to do instead</h2>
+<ul>
+<li><strong>Look at the data first.</strong> A histogram tells you more about whether 30 is enough than the number 30 does.</li>
+<li><strong>Ask how skewed the population is.</strong> The more skewed it is, the larger the sample you need. No single number works for every problem.</li>
+<li><strong>Be careful with the log transform.</strong> It can make the interval behave well, but it answers a different question: back-transformed, it describes the geometric mean and not the average.</li>
+<li><strong>Consider a bootstrap <em>t</em> interval.</strong> It adapts to skewness and often does better, although it cannot recover large values that the sample never saw. Hesterberg (2015) explains this clearly for students and teachers.</li>
+<li><strong>Simulate.</strong> The code above is short. Replace the population with one that resembles your own data, and see what your interval really delivers.</li>
+</ul>
+<blockquote class="blockquote">
+<p>The central limit theorem tells us that the normal curve is coming. It does not tell us that it has arrived.</p>
+</blockquote>
+</section>
+<section id="notes" class="level2">
+<h2 class="anchored" data-anchor-id="notes">Notes</h2>
+<p>Each point uses 20,000 simulated samples, so a coverage near 95% has a simulation standard error of about 0.15 percentage points. The lognormal has log-mean 0 and log-standard deviation 1.</p>
+<p>Hesterberg, T. C. (2015). What teachers should know about the bootstrap: Resampling in the undergraduate statistics curriculum. <em>The American Statistician</em>, 69(4), 371–386. <a href="https://doi.org/10.1080/00031305.2015.1089789">doi:10.1080/00031305.2015.1089789</a></p>
+
+
+</section>
+
+ ]]></description>
+  <guid>https://jokhrof-doha.github.io/posts/is-30-enough/</guid>
+  <pubDate>Mon, 28 Dec 2026 18:00:00 GMT</pubDate>
+  <media:content url="https://jokhrof-doha.github.io/posts/is-30-enough/thumbnail.png" medium="image" type="image/png" height="85" width="144"/>
+</item>
+</channel>
+</rss>

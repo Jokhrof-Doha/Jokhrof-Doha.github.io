@@ -1,0 +1,43 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    - about.qmd
+    - "posts/**/*.qmd"
+  resources:
+    - .nojekyll
+lang: en-GB
+website:
+  title: "Jokhrof Ahmed Doha"
+  description: "Notes on statistics, from a student of applied statistics and data science at the University of Dhaka."
+  site-url: https://jokhrof-doha.github.io
+  open-graph: true
+  search: true
+  navbar:
+    right:
+      - text: Posts
+        href: index.qmd
+      - text: About
+        href: about.qmd
+      - text: GitHub
+        href: https://github.com/Jokhrof-Doha
+  page-footer:
+    left: "Jokhrof Ahmed Doha, University of Dhaka"
+    right:
+      - text: RSS
+        href: index.xml
+format:
+  html:
+    theme:
+      light: [cosmo, theme-light.scss, theme.scss]
+      dark: [cosmo, theme-dark.scss, theme.scss]
+    toc: false
+    code-fold: true
+    code-summary: "Show the R code"
+    link-external-newwindow: true
+execute:
+  freeze: auto
+  echo: true
+  warning: false
+  message: false

@@ -1,0 +1,143 @@
+---
+title: "Is n = 30 really enough?"
+description: "The most familiar rule in introductory statistics works well for some data and quietly fails for others."
+date: 2026-12-29
+image: thumbnail.png
+image-alt: "Coverage of a 95 percent confidence interval rising with sample size for three populations"
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(ggplot2)
+bg <- "#0f1a2b"; ink <- "#eef3fa"; mut <- "#a3b3c9"; grid <- "#24344d"
+cols <- c(Normal = "#a3b3c9", Exponential = "#338ced", Lognormal = "#e76624")
+theme_blog <- theme_minimal(base_size = 13) + theme(
+  plot.background = element_rect(fill = bg, colour = NA), panel.background = element_rect(fill = bg, colour = NA),
+  panel.grid.minor = element_blank(), panel.grid.major.x = element_blank(), panel.grid.major.y = element_line(colour = grid),
+  text = element_text(colour = ink), axis.text = element_text(colour = mut), axis.title = element_text(colour = mut),
+  strip.text = element_text(colour = ink, face = "bold", hjust = 0), legend.position = "none", plot.margin = margin(16, 20, 12, 14))
+knitr::opts_chunk$set(dev = "ragg_png", dpi = 200, fig.width = 7.4, fig.height = 4.2)
+```
+
+Many of us learn it in our first statistics course: once a sample reaches 30, the central limit theorem takes over, and we may use the usual confidence interval for a mean.
+
+The theorem is true. The number 30 is not part of it. The theorem says what happens as $n$ grows without limit, and it does not say how quickly.
+
+So let us test the rule. A 95% confidence interval makes a promise we can check: over many samples, about 95% of the intervals should contain the true mean.
+
+## The test
+
+We draw many samples from a population whose mean we know, compute the usual interval each time, and count how often it contains the truth.
+
+$$\bar{x} \pm t_{0.975,\,n-1}\,\frac{s}{\sqrt{n}}$$
+
+We use three populations. The **normal** is symmetric. The **exponential** is skewed, like waiting times. The **lognormal** is more skewed still, with a long right tail that often resembles incomes or hospital costs.
+
+```{r}
+#| label: simulate
+set.seed(2026)
+B <- 20000   # samples for each setting
+
+populations <- list(
+  Normal      = list(draw = rnorm,  mean = 0),
+  Exponential = list(draw = rexp,   mean = 1),
+  Lognormal   = list(draw = rlnorm, mean = exp(0.5))
+)
+
+check_interval <- function(pop, n) {
+  x    <- matrix(pop$draw(n * B), nrow = B)
+  xbar <- rowMeans(x)
+  s    <- sqrt(rowSums((x - xbar)^2) / (n - 1))
+  half <- qt(0.975, n - 1) * s / sqrt(n)
+  data.frame(n = n,
+             covered   = mean(abs(xbar - pop$mean) <= half),
+             too_low   = mean(xbar + half < pop$mean),   # interval lies below the true mean
+             too_high  = mean(xbar - half > pop$mean))   # interval lies above it
+}
+
+sizes   <- c(5, 10, 20, 30, 50, 100, 200, 500)
+results <- do.call(rbind, lapply(names(populations), function(p)
+  cbind(population = p, do.call(rbind, lapply(sizes, check_interval, pop = populations[[p]])))))
+results$population <- factor(results$population, names(populations))
+```
+
+```{r}
+#| label: helpers
+#| include: false
+get <- function(p, size, col) 100 * results[results$population == p & results$n == size, col]
+pct <- function(x, d = 1) paste0(formatC(x, format = "f", digits = d), "%")
+```
+
+## What happens at 30
+
+```{r}
+#| label: fig-coverage
+#| fig-cap: "How often a 95% interval contains the true mean. The dashed line marks the promised 95%, and the vertical line marks n = 30."
+#| fig-alt: "Line chart of coverage by sample size. The normal population stays at 95 percent throughout. The exponential and lognormal start well below and rise slowly, and the lognormal is still below 95 percent at n = 500."
+#| code-fold: true
+ends <- data.frame(population = factor(names(cols), names(cols)), x = 5.4, y = c(96.3, 92.2, 80.6))
+coverage_plot <- ggplot(results, aes(n, 100 * covered, colour = population)) +
+  geom_vline(xintercept = 30, colour = "#4a5f80") +
+  geom_hline(yintercept = 95, linetype = "dashed", colour = ink, linewidth = .4) +
+  geom_line(linewidth = 1.1) + geom_point(size = 2.6) +
+  geom_text(data = ends, aes(x, y, label = population), hjust = 0, size = 4.4, fontface = "bold") +
+  scale_x_log10(breaks = sizes) + scale_y_continuous(labels = function(v) paste0(v, "%"), limits = c(79, 97.5)) +
+  scale_colour_manual(values = cols) + labs(x = "Sample size (log scale)", y = "Intervals containing the true mean") + theme_blog
+coverage_plot
+```
+
+For normal data the promise holds at every sample size: `r pct(get("Normal", 30, "covered"))` at $n = 30$.
+
+For exponential data, coverage at 30 is `r pct(get("Exponential", 30, "covered"))`. That is not perfect, but many people would accept it.
+
+For lognormal data it is `r pct(get("Lognormal", 30, "covered"))`. An interval we call 95% misses the true mean about `r round(100 - get("Lognormal", 30, "covered"))` times in 100, more than twice as often as promised. Even at $n = 500$, coverage reaches only `r pct(get("Lognormal", 500, "covered"))`.
+
+## The misses are not balanced
+
+A 95% interval should miss 2.5% of the time on each side. Here is where it actually misses at $n = 30$.
+
+```{r}
+#| label: fig-sides
+#| fig-cap: "Where the 95% interval misses at n = 30. The dashed line marks the 2.5% expected on each side."
+#| fig-alt: "Bar chart of misses at n = 30. The normal misses about 2.5 percent on each side. The exponential and lognormal miss mostly because the whole interval lies below the true mean."
+#| fig-height: 3.6
+#| code-fold: true
+at30 <- subset(results, n == 30)
+sides <- rbind(data.frame(population = at30$population, side = "Too low",  miss = 100 * at30$too_low),
+               data.frame(population = at30$population, side = "Too high", miss = 100 * at30$too_high))
+sides$side <- factor(sides$side, c("Too low", "Too high"))
+ggplot(sides, aes(side, miss, fill = population)) +
+  geom_col(width = .58) + geom_hline(yintercept = 2.5, linetype = "dashed", colour = ink, linewidth = .4) +
+  geom_text(aes(label = pct(miss)), vjust = -.6, colour = ink, size = 4) + facet_wrap(~population) +
+  scale_fill_manual(values = cols) + scale_y_continuous(labels = function(v) paste0(v, "%"), limits = c(0, 14)) +
+  labs(x = "Position of the interval relative to the true mean", y = "Share of samples") + theme_blog
+```
+
+With lognormal data, the whole interval lies below the true mean in `r pct(get("Lognormal", 30, "too_low"))` of samples, and above it in only `r pct(get("Lognormal", 30, "too_high"))`.
+
+The reason is simple. The mean of a skewed population depends on rare, large values. A sample of 30 often contains none of the largest ones. Its mean is then too small, and its standard deviation is too small as well. The interval is therefore in the wrong place and too narrow at the same time.
+
+If the data were hospital costs, we would tend to underestimate the average cost, and feel confident about it.
+
+## What to do instead
+
+- **Look at the data first.** A histogram tells you more about whether 30 is enough than the number 30 does.
+- **Ask how skewed the population is.** The more skewed it is, the larger the sample you need. No single number works for every problem.
+- **Be careful with the log transform.** It can make the interval behave well, but it answers a different question: back-transformed, it describes the geometric mean and not the average.
+- **Consider a bootstrap *t* interval.** It adapts to skewness and often does better, although it cannot recover large values that the sample never saw. Hesterberg (2015) explains this clearly for students and teachers.
+- **Simulate.** The code above is short. Replace the population with one that resembles your own data, and see what your interval really delivers.
+
+> The central limit theorem tells us that the normal curve is coming. It does not tell us that it has arrived.
+
+## Notes
+
+Each point uses `r format(B, big.mark = ",")` simulated samples, so a coverage near 95% has a simulation standard error of about `r formatC(100 * sqrt(.95 * .05 / B), format = "f", digits = 2)` percentage points. The lognormal has log-mean 0 and log-standard deviation 1.
+
+Hesterberg, T. C. (2015). What teachers should know about the bootstrap: Resampling in the undergraduate statistics curriculum. *The American Statistician*, 69(4), 371–386. [doi:10.1080/00031305.2015.1089789](https://doi.org/10.1080/00031305.2015.1089789)
+
+```{r}
+#| label: thumbnail
+#| include: false
+ggsave("thumbnail.png", coverage_plot + theme(axis.title = element_blank()), device = ragg::agg_png, width = 5.4, height = 3.2, dpi = 160)
+```
